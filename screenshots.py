@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageStat
 
 HERE = Path(__file__).resolve().parent
 APPS = 'vscode ghostty obsidian zed thymer neovim raycast'.split()
-ACCENTS = 'cobalt copper garnet malachite'.split()
+ACCENTS = 'poster brass enamel patina'.split()
 MODES = {'light': ('#e1e1e6', .8, (0, 0, 0, 80)), 'dark': ('#0f0f10', .55, (255, 255, 255, 80))}
 SQUARE = {'thymer': 32}  # captures with square corners, and the radius to round them to
 
@@ -63,10 +63,10 @@ for app in sys.argv[1:] or APPS:
             im = picture(app, f'{accent}-{mode}', (3200, 2000))
             im.save(out / f'{accent}-{mode}.webp', quality=90, method=6)
             im.resize((1920, 1200), Image.LANCZOS).save(site / f'{accent}-{mode}.webp', quality=82, method=6)
-    social = picture(app, 'cobalt-light', (2560, 1280), .82).resize((1280, 640), Image.LANCZOS)
+    social = picture(app, 'poster-light', (2560, 1280), .82).resize((1280, 640), Image.LANCZOS)
     social.save(out / 'social.jpg', quality=92)
     if app == 'vscode':
         social.save(HERE / 'social.jpg', quality=92)
     if app in ('obsidian', 'thymer'):  # these apps' directories read a PNG from the top of the repository
         size = (1536, 864) if app == 'obsidian' else (1920, 1200)
-        picture(app, 'cobalt-light', size, .82).save(out.parents[1] / 'screenshot.png', optimize=True)
+        picture(app, 'poster-light', size, .82).save(out.parents[1] / 'screenshot.png', optimize=True)
