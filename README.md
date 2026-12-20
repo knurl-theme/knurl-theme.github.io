@@ -11,7 +11,7 @@ Each app has eight, one for each accent in light and dark: a real window, center
 - `<accent>-<light|dark>.webp`, eight captures of the window
 - `background.jpg`, the photo
 
-Clone the app repositories next to this one and run `uv run --with pillow screenshots.py`, or name the apps to build. It writes:
+Clone the app repositories next to this one and run `uv run --with pillow screenshots.py`, or name the apps to build. It stops if a capture is in the wrong mode or repeats another one, and otherwise writes:
 
 - `docs/screenshots/<accent>-<light|dark>.webp` in the app's repository, for its README
 - `docs/screenshots/social.jpg`, for its social preview

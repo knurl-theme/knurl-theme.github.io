@@ -1,7 +1,7 @@
 """Builds every Knurl screenshot from the sources in each app's repository. See README.md."""
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageStat
 
 HERE = Path(__file__).resolve().parent
 APPS = 'vscode ghostty obsidian zed thymer neovim raycast'.split()
@@ -18,6 +18,18 @@ def window(app, source, theme, height):
         im = im.convert('RGB')
         im.putalpha(mask.resize(im.size, Image.LANCZOS))
     return im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
+
+
+def check(source):
+    """Stops on a capture that is in the wrong mode or repeats another one."""
+    seen = {}
+    for theme in (f'{accent}-{mode}' for accent in ACCENTS for mode in MODES):
+        im = Image.open(source / f'{theme}.webp').convert('RGB')
+        if (ImageStat.Stat(im.convert('L')).median[0] > 128) != theme.endswith('light'):
+            sys.exit(f'{source / theme}.webp is in the wrong mode')
+        if twin := seen.get(im.tobytes()):
+            sys.exit(f'{source / theme}.webp is the same picture as {twin}')
+        seen[im.tobytes()] = theme
 
 
 def picture(app, theme, size, share=.78):
@@ -44,6 +56,7 @@ def picture(app, theme, size, share=.78):
 
 for app in sys.argv[1:] or APPS:
     out, site = HERE.parent / app / 'docs/screenshots', HERE / app
+    check(out / 'source')
     site.mkdir(exist_ok=True)
     for accent in ACCENTS:
         for mode in MODES:
