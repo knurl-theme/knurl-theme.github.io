@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://knurl-theme.github.io/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#161617);--side:light-dark(#f5f5f7,#1d1d1f);--line:light-dark(#e1e1e6,#323235);--ink:light-dark(#1d1d1f,#ebebee);--body:light-dark(#323235,#d3d3d9);--quiet:light-dark(#5d5d62,#adadb3);--link:light-dark(#0063c9,#6eacff);--fill:#0171e3;--photo:.8}
 @media(prefers-color-scheme:dark){:root{--photo:.55}}
@@ -20,7 +20,7 @@
 :root:has(#malachite:checked){--link:light-dark(#15761f,#64bd65);--fill:#2a8630}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.w{max-width:1760px;margin:auto;padding-inline:max(5vw,16px)}
 header{padding-block:clamp(32px,5vw,72px) clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end;justify-content:space-between}
 h1,h2{color:var(--ink);font-weight:500;margin:0;line-height:1.1}
 h1{font-size:clamp(36px,5vw,52px)}h2{font-size:26px}
@@ -35,19 +35,15 @@ label span{display:flex;align-items:center;gap:8px;min-height:44px;padding-inlin
 label i{width:14px;height:14px;border-radius:50%;background:var(--c)}
 input:checked+span{background:var(--side);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 img{display:block;width:100%;height:auto}
-main{display:grid;gap:clamp(48px,6vw,96px);padding-bottom:clamp(40px,6vw,88px)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:clamp(32px,4vw,56px) clamp(20px,2.5vw,32px);padding-bottom:clamp(40px,6vw,88px)}
 .scene{position:relative;display:flex;align-items:center;justify-content:flex-end;aspect-ratio:16/10;padding-inline:4.5%;border-radius:10px;overflow:hidden;background:light-dark(#e1e1e6,#0f0f10)}
 article:nth-child(even) .scene{justify-content:flex-start}
 .photo{position:absolute;inset:0;height:100%;object-fit:cover;opacity:var(--photo)}
 .window{position:relative;width:64%;filter:drop-shadow(0 0 1px #0006) drop-shadow(0 14px 28px #0005)}
 article h2{margin-top:20px}article p{margin-top:6px}
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:12px}
-footer{color:var(--quiet);font-size:14px;padding-bottom:40px}footer p{max-width:none}footer a{color:inherit}
 .b{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding-inline:18px;border-radius:8px;background:var(--fill);color:#fff;text-decoration:none;font-weight:500}
 .s{margin-left:16px}
-code{font:14px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
-@media(max-width:640px){.more{grid-template-columns:minmax(0,1fr);gap:8px}}
-</style>
+@media(max-width:640px){</style>
 </head>
 <body>
 <header class="w">
@@ -60,9 +56,7 @@ code{font:14px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
 </fieldset>
 </header>
 <main class="w" id="ports">
-<div class="more"><div><h2>Code on your website</h2><p>Shiki, Astro and VitePress can read the Visual Studio Code themes. <a href="https://github.com/knurl-theme/vscode#use-on-a-website">See how to set it up</a>.</p></div><div><h2>Rex</h2><p>Rex uses the Ghostty themes. <a href="https://github.com/knurl-theme/ghostty#rex">Add them to Rex</a>.</p></div><div><h2>Missing an app?</h2><p><a href="https://github.com/knurl-theme/palette/issues/new?template=port.yml">Request a port</a> or <a href="https://github.com/knurl-theme/.github/blob/main/CONTRIBUTING.md">help make one</a>. Every version shares one <a href="https://github.com/knurl-theme/palette">palette</a>.</p></div></div>
 </main>
-<footer class="w"><p>Photos from Unsplash by <a href="https://unsplash.com/photos/leather-lounge-chair-in-cozy-room-qnYCGP8Xd0g">Clay Banks</a>, <a href="https://unsplash.com/photos/white-light-bulb-turned-on-in-a-dark-room-6oGtzpT6-W0">Patrick Robert Doyle</a>, <a href="https://unsplash.com/photos/a-black-lamp-on-a-white-table-next-to-a-green-wall-cGcFrQTQ3Jo">Steffen Petermann</a>, <a href="https://unsplash.com/photos/yellow-plastic-chair-DgQGKKLaVhY">John Schaidler</a>, <a href="https://unsplash.com/photos/desk-with-lamp-clock-and-teddy-bear-CpSLo20JAnI">Galih Jelih</a>, <a href="https://unsplash.com/photos/teal-and-black-typewriter-machine-4v9Kk01mEbY">Luca Onniboni</a>, <a href="https://unsplash.com/photos/a-starburst-chandelier-with-colorful-accents-cNmnF5jxOVs">Xiangkun ZHU</a>, styled with <a href="https://www.ascii-magic.com">ASCII Magic</a>.</p></footer>
 <script>
 {
 const ports=[
