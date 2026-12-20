@@ -23,7 +23,7 @@ Clone the app repositories next to this one and run `uv run --with pillow screen
 2. Pick an [Unsplash](https://unsplash.com) photo of a mid-century object that no other app uses. Blur it and give it a fine texture in [ASCII Magic](https://www.ascii-magic.com), so that the window stands out. Add its credit below.
 3. Save both as sources, add the app to `APPS` in `screenshots.py` and run it.
 4. Add the app to `index.html` and to the [organization page](https://github.com/knurl-theme/.github/blob/main/profile/README.md).
-5. In the app's repository, show `cobalt-light.webp` and `cobalt-dark.webp` in the README, set the website to this page, and upload `social.jpg` under **Settings**, **Social preview**.
+5. In the app's repository, show `poster-light.webp` and `poster-dark.webp` in the README, set the website to this page, and upload `social.jpg` under **Settings**, **Social preview**.
 
 ## Credits
 
