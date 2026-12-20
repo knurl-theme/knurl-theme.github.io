@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Knurl</title>
+<meta name="description" content="Mid-century modernism for the working desk. A light and dark theme with quiet grays and one accent.">
+<meta property="og:title" content="Knurl">
+<meta property="og:description" content="Mid-century modernism for the working desk. A light and dark theme for your apps.">
+<meta property="og:image" content="https://knurl-theme.github.io/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161617);--side:light-dark(#f5f5f7,#1d1d1f);--line:light-dark(#e1e1e6,#323235);--ink:light-dark(#1d1d1f,#ebebee);--body:light-dark(#323235,#d3d3d9);--quiet:light-dark(#5d5d62,#adadb3);--link:light-dark(#0063c9,#6eacff);--fill:#0171e3;--photo:.6}
+@media(prefers-color-scheme:dark){:root{--photo:.45}}
+:root[data-theme=light]{color-scheme:light;--photo:.6}:root[data-theme=dark]{color-scheme:dark;--photo:.45}
+:root:has(#copper:checked){--link:light-dark(#aa4900,#fa8c52);--fill:#be5611}
+:root:has(#garnet:checked){--link:light-dark(#c4204b,#ff8393);--fill:#cd2b52}
+:root:has(#malachite:checked){--link:light-dark(#15761f,#64bd65);--fill:#2a8630}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+header{padding-block:clamp(32px,5vw,72px) clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end;justify-content:space-between}
+h1,h2{color:var(--ink);font-weight:500;margin:0;line-height:1.1}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:26px}
+p{margin:12px 0 0;max-width:56ch}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,input:focus-visible+span{outline:2px solid var(--link);outline-offset:3px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px}
+legend{color:var(--quiet);font-size:14px;margin-bottom:4px}
+label{position:relative;cursor:pointer}
+input{position:absolute;opacity:0;inset:0}
+label span{display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;border-radius:8px}
+label i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+input:checked+span{background:var(--side);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+img{display:block;width:100%;height:auto}
+main{display:grid;gap:clamp(48px,6vw,96px);padding-bottom:clamp(40px,6vw,88px)}
+.scene{position:relative;display:flex;align-items:center;justify-content:flex-end;aspect-ratio:16/10;padding-inline:4.5%;border-radius:10px;overflow:hidden;background:light-dark(#e1e1e6,#0f0f10)}
+article:nth-child(even) .scene{justify-content:flex-start}
+.photo{position:absolute;inset:0;height:100%;object-fit:cover;opacity:var(--photo)}
+.window{position:relative;width:64%;filter:drop-shadow(0 0 1px #0006) drop-shadow(0 14px 28px #0005)}
+article h2{margin-top:20px}article p{margin-top:6px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:12px}
+footer{color:var(--quiet);font-size:14px;padding-bottom:40px}footer p{max-width:none}footer a{color:inherit}
+.b{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding-inline:18px;border-radius:8px;background:var(--fill);color:#fff;text-decoration:none;font-weight:500}
+.s{margin-left:16px}
+code{font:14px "IBM Plex Mono",monospace;overflow-wrap:anywhere}
+@media(max-width:640px){.more{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+</head>
+<body>
+<header class="w">
+<div><h1>Knurl</h1><p>Mid-century modernism for the working desk. A light and dark theme with quiet grays and one accent, for these apps.</p></div>
+<fieldset><legend>Accent</legend>
+<label><input type="radio" name="accent" id="cobalt" checked><span><i style="--c:#0171e3"></i>Cobalt</span></label>
+<label><input type="radio" name="accent" id="copper"><span><i style="--c:#be5611"></i>Copper</span></label>
+<label><input type="radio" name="accent" id="garnet"><span><i style="--c:#cd2b52"></i>Garnet</span></label>
+<label><input type="radio" name="accent" id="malachite"><span><i style="--c:#2a8630"></i>Malachite</span></label>
+</fieldset>
+</header>
+<main class="w" id="ports">
+<div class="more"><div><h2>Code on your website</h2><p>Shiki, Astro and VitePress can read the Visual Studio Code themes. <a href="https://github.com/knurl-theme/vscode#use-on-a-website">See how to set it up</a>.</p></div><div><h2>Rex</h2><p>Rex uses the Ghostty themes. <a href="https://github.com/knurl-theme/ghostty#rex">Add them to Rex</a>.</p></div><div><h2>Missing an app?</h2><p><a href="https://github.com/knurl-theme/palette/issues/new?template=port.yml">Request a port</a> or <a href="https://github.com/knurl-theme/.github/blob/main/CONTRIBUTING.md">help make one</a>. Every version shares one <a href="https://github.com/knurl-theme/palette">palette</a>.</p></div></div>
+</main>
+<footer class="w"><p>Photos from Unsplash by <a href="https://unsplash.com/photos/leather-lounge-chair-in-cozy-room-qnYCGP8Xd0g">Clay Banks</a>, <a href="https://unsplash.com/photos/a-black-lamp-on-a-white-table-next-to-a-green-wall-cGcFrQTQ3Jo">Steffen Petermann</a>, <a href="https://unsplash.com/photos/white-light-bulb-turned-on-in-a-dark-room-6oGtzpT6-W0">Patrick Robert Doyle</a>, <a href="https://unsplash.com/photos/a-group-of-three-chairs-sitting-next-to-each-other-Csq8SCnWZ9M">John Cameron</a>, <a href="https://unsplash.com/photos/black-and-white-analog-desk-clock-SRXx3jFexHw">Julian Hochgesang</a>, <a href="https://unsplash.com/photos/a-starburst-chandelier-with-colorful-accents-cNmnF5jxOVs">Xiangkun ZHU</a>, <a href="https://unsplash.com/photos/teal-and-black-typewriter-machine-4v9Kk01mEbY">Luca Onniboni</a>.</p></footer>
+<script>
+{
+const ports=[
+['vscode','Visual Studio Code','A code editor for almost any language.','https://marketplace.visualstudio.com/items?itemName=knurl-theme.knurl'],
+['ghostty','Ghostty','A terminal for Mac and Linux.','https://github.com/knurl-theme/ghostty#install'],
+['obsidian','Obsidian','A notes app for linked Markdown files.','https://community.obsidian.md/themes/knurl'],
+['zed','Zed','A code editor for writing code together.','https://github.com/knurl-theme/zed#install'],
+['thymer','Thymer','A planner for notes and tasks.','https://github.com/knurl-theme/thymer#install'],
+['neovim','Neovim','A text editor for the terminal.','https://github.com/knurl-theme/neovim#install'],
+['raycast','Raycast','A launcher for Mac and Windows.','https://github.com/knurl-theme/raycast#install']];
+const main=document.getElementById('ports');
+main.insertAdjacentHTML('afterbegin',ports.map(([id,name,text,url])=>`<article><div class="scene"><img class="photo" src="${id}-background.webp" alt=""><img class="window" id="${id}" alt=""></div><h2>${name}</h2><p>${text}</p><a class="b" href="${url}" aria-label="Install ${name}">Install</a><a class="s" href="https://github.com/knurl-theme/${id}" aria-label="${name} source">Source</a></article>`).join(''));
+const mode={cobalt:'Light',copper:'Dark',garnet:'Light',malachite:'Dark'};
+const show=()=>{
+  const a=document.querySelector('input:checked');
+  for(const [id,name] of ports){const i=document.getElementById(id);i.src=`${id}-${a.id}.webp`;i.alt=`${name} in Knurl ${a.parentNode.textContent} ${mode[a.id]}`}
+};
+document.querySelector('fieldset').addEventListener('change',show);
+show();
+addEventListener('load',()=>{for(const a in mode)for(const [id] of ports)new Image().src=`${id}-${a}.webp`});
+}
+</script>
+</body>
+</html>
