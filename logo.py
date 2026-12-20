@@ -70,16 +70,14 @@ def svg(inner, w=100, h=100):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n(w)} {n(h)}">{inner}</svg>\n'
 
 
-def mark_png(px, ink, face, acc, scale=1.0, tile=None, radius=0):
-    """The mark drawn at px pixels, 4x supersampled. scale shrinks it inside an optional tile."""
+def mark_png(px, ink, face, acc, scale=1.0):
+    """The mark drawn at px pixels on a transparent background, 4x supersampled. scale leaves a margin."""
     s = 4
     big = px * s
     u = big / 100 * scale
     o = big * (1 - scale) / 2
     P = lambda x, y: (o + x * u, o + y * u)
     im = Image.new('RGBA', (big, big), (0, 0, 0, 0))
-    if tile:
-        ImageDraw.Draw(im).rounded_rectangle((0, 0, big - 1, big - 1), radius * big / 100, tile)
     lines, line, rim, diamond = shapes(drawing(round(px * scale)))
     disc = Image.new('L', (big, big))
     ImageDraw.Draw(disc).ellipse((*P(6, 6), *P(94, 94)), 255)
@@ -162,7 +160,7 @@ def main():
             for size in DRAWINGS:
                 (OUT / f'mark/{tag}-{size}.svg').write_text(svg(mark_svg(size, c['ink'], c['face'], acc)))
             for px in (1024, 512, 180):
-                mark_png(px, c['ink'], c['face'], acc, .78, c['face'], 22.4).save(OUT / f'icon/{tag}-{px}.png')
+                mark_png(px, c['ink'], c['face'], acc, .92).save(OUT / f'icon/{tag}-{px}.png')
             ico = [mark_png(px, c['ink'], c['face'], acc) for px in (16, 32, 48)]
             ico[2].save(OUT / f'favicon/{tag}.ico', sizes=[(16, 16), (32, 32), (48, 48)], append_images=ico[:2])
             (OUT / f'lockup/{tag}.svg').write_text(lockup(font, name, mode))
