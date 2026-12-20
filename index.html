@@ -20,11 +20,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f8fa,#161819);--track:light-dark(#ebebee,#1d1d1f);--raised:light-dark(#ffffff,#3a3a3d);--ink:light-dark(#1d1d1f,#ebebee);--body:light-dark(#323235,#d3d3d9);--quiet:light-dark(#5d5d62,#adadb3);--link:light-dark(#931a00,#f39784);--fill:#c14c00}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#202020);--track:light-dark(#ebebeb,#2b2b2b);--raised:light-dark(#ffffff,#3a3a3a);--ink:light-dark(#1d1d1d,#ebebeb);--body:light-dark(#323232,#d4d4d4);--quiet:light-dark(#5d5d5d,#aeaeae);--link:light-dark(#9d1c00,#ff8f79);--fill:#ca5000}
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
-:root:has(#brass:checked){--bg:light-dark(#f5f8fa,#171a1c);--link:light-dark(#825901,#d0ac40);--fill:#9a620a}
-:root:has(#enamel:checked){--bg:light-dark(#f6f8fa,#14171b);--link:light-dark(#2447c5,#92aff0);--fill:#2d53ca}
-:root:has(#patina:checked){--bg:light-dark(#f5f8f8,#161b1a);--link:light-dark(#026864,#69beb8);--fill:#057567}
+:root:has(#brass:checked){--link:light-dark(#825901,#d5a901);--fill:#a16812}
+:root:has(#enamel:checked){--link:light-dark(#294ecd,#8aadfe);--fill:#3f6bec}
+:root:has(#patina:checked){--link:light-dark(#006a2e,#5cc678);--fill:#04873d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 header,main{width:min(100% - 2*max(5vw,16px),1568px);margin-inline:auto}
@@ -45,7 +45,7 @@ input:checked+span{background:var(--raised);color:var(--ink)}
 a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 input:focus-visible+span{outline:2px solid var(--link);outline-offset:-2px}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:clamp(32px,4vw,56px) clamp(20px,2.5vw,32px);padding-bottom:clamp(40px,6vw,88px)}
-img{display:block;width:100%;height:auto;border-radius:10px;background:light-dark(#e1e1e6,#0f0f10)}
+img{display:block;width:100%;height:auto;border-radius:10px;background:light-dark(#e1e1e1,#0f0f0f)}
 .links{display:flex;gap:4px;margin-top:12px}
 .links a{display:flex;align-items:center;min-height:44px}
 .install{padding-inline:18px;border-radius:8px;background:var(--fill);color:#fff;text-decoration:none;font-weight:500}
@@ -62,10 +62,10 @@ img{display:block;width:100%;height:auto;border-radius:10px;background:light-dar
 <div><h1>Knurl</h1><p>Mid-century modernism for the working desk. A light and dark theme for your favorite apps.</p></div>
 <form>
 <fieldset><legend>Theme</legend><div>
-<label><input type="radio" name="accent" id="poster" checked><span><i style="--c:#c14c00"></i>Poster</span></label>
-<label><input type="radio" name="accent" id="brass"><span><i style="--c:#9a620a"></i>Brass</span></label>
-<label><input type="radio" name="accent" id="enamel"><span><i style="--c:#2d53ca"></i>Enamel</span></label>
-<label><input type="radio" name="accent" id="patina"><span><i style="--c:#057567"></i>Patina</span></label>
+<label><input type="radio" name="accent" id="poster" checked><span><i style="--c:#ca5000"></i>Poster</span></label>
+<label><input type="radio" name="accent" id="brass"><span><i style="--c:#a16812"></i>Brass</span></label>
+<label><input type="radio" name="accent" id="enamel"><span><i style="--c:#3f6bec"></i>Enamel</span></label>
+<label><input type="radio" name="accent" id="patina"><span><i style="--c:#04873d"></i>Patina</span></label>
 </div></fieldset>
 <fieldset class="mode"><legend>Mode</legend><div>
 <label><input type="radio" name="mode" id="light"><span>Light</span></label>
@@ -126,7 +126,7 @@ const file=(app,{accent,mode})=>`${app.id}/${accent}-${mode}.webp`;
 const show=()=>{
   const now=theme();
   root.dataset.mode=now.mode;
-  document.querySelector('[name=theme-color]').content=now.mode==='dark'?'#161819':'#f5f8fa';
+  document.querySelector('[name=theme-color]').content=now.mode==='dark'?'#202020':'#ffffff';
   for(const app of apps){
     const img=app.querySelector('img');
     app.querySelector('source').srcset=img.src=file(app,now);
