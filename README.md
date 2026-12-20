@@ -2,7 +2,7 @@
 
 The page at [knurl-theme.github.io](https://knurl-theme.github.io). It shows every app [Knurl](https://github.com/knurl-theme) is available for.
 
-The page is one file, `index.html`. Each app has five pictures: `<app>-<accent>.webp` for each accent and `<app>-background.webp` behind them.
+The page is one file, `index.html`. Each app has nine pictures: `<app>-<accent>-<light|dark>.webp` for each theme and `<app>-background.webp` behind them.
 
 ## Credits
 
