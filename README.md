@@ -2,7 +2,7 @@
 
 The page at [knurl-theme.github.io](https://knurl-theme.github.io). It shows [Knurl](https://github.com/knurl-theme) in different apps, with a link to install each one.
 
-The page is one file, `index.html`. `screenshots.py` makes its pictures, and the ones in every app's repository.
+The page is one file, `index.html`. `screenshots.py` makes its pictures, and the ones in every app's repository. `logo.py` makes the logo.
 
 ## Screenshots
 
@@ -24,6 +24,20 @@ Clone the app repositories next to this one and run `uv run --with pillow screen
 3. Save both as sources, add the app to `APPS` in `screenshots.py` and run it.
 4. Add the app to `index.html` and to the [organization page](https://github.com/knurl-theme/.github/blob/main/profile/README.md).
 5. In the app's repository, show `poster-light.webp` and `poster-dark.webp` in the README, set the website to this page, and upload `social.jpg` under **Settings**, **Social preview**.
+
+## Logo
+
+A knurled disc: a crosshatch with one diamond in the theme's main color. Poster is the main logo; each app can use its own theme's. The hatch opens up as the mark shrinks, so there are three drawings: `large` from 48 px, `medium` for 24 and 32 px, and `small` for 16 px.
+
+Clone the [palette](https://github.com/knurl-theme/palette) next to this repository and run `uv run --with pillow --with fonttools logo.py`. It takes every color from `palette.json`, outlines the name in IBM Plex Sans Medium, and writes, for each theme in light and dark:
+
+- `logo/mark/`, the mark in all three drawings, as SVG
+- `logo/icon/`, the app icon at 1024, 512 and 180 px
+- `logo/favicon/`, an `.ico`, and an SVG that follows the system's light or dark mode
+- `logo/lockup/`, the mark beside the name, as SVG
+- `logo/social/`, a 1280×640 card
+
+It also writes this page's `favicon.svg`, `favicon.ico` and `icon.png` in Poster.
 
 ## Credits
 
