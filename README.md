@@ -32,7 +32,7 @@ A knurled disc: a crosshatch with one diamond in the theme's main color. Poster 
 Clone the [palette](https://github.com/knurl-theme/palette) next to this repository and run `uv run --with pillow --with fonttools logo.py`. It takes every color from `palette.json`, outlines the name in IBM Plex Sans Medium, and writes, for each theme in light and dark:
 
 - `logo/mark/`, the mark in all three drawings, as SVG
-- `logo/icon/`, the app icon at 1024, 512 and 180 px
+- `logo/icon/`, the mark on a transparent background at 1024, 512 and 180 px, for app icons and avatars
 - `logo/favicon/`, an `.ico`, and an SVG that follows the system's light or dark mode
 - `logo/lockup/`, the mark beside the name, as SVG
 - `logo/social/`, a 1280×640 card
