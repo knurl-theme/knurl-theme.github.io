@@ -10,4 +10,4 @@ Photos from Unsplash by [Clay Banks](https://unsplash.com/photos/leather-lounge-
 
 ## License
 
-[MIT](LICENSE). The background photos are from [Unsplash](https://unsplash.com/license), styled with [ASCII Magic](https://www.ascii-magic.com). The page credits each photographer.
+[MIT](LICENSE). The photos are under the [Unsplash license](https://unsplash.com/license).
