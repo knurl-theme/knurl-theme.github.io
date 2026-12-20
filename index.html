@@ -28,13 +28,14 @@ p{margin:12px 0 0;max-width:56ch}
 a{color:var(--link);text-underline-offset:3px}
 a:focus-visible,input:focus-visible+span{outline:2px solid var(--link);outline-offset:3px}
 form{display:flex;flex-wrap:wrap;gap:16px 32px}
-fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px}
-legend{color:var(--quiet);font-size:14px;margin-bottom:4px}
+fieldset{border:0;padding:0;margin:0}
+fieldset div{display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--side);box-shadow:inset 0 0 0 1px var(--line)}
+legend{padding:0;color:var(--quiet);font-size:14px;margin-bottom:6px}
 label{position:relative;cursor:pointer}
 input{position:absolute;opacity:0;inset:0}
 label span{display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;border-radius:8px}
 label i{width:14px;height:14px;border-radius:50%;background:var(--c)}
-input:checked+span{background:var(--side);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+input:checked+span{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 img{display:block;width:100%;height:auto}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:clamp(32px,4vw,56px) clamp(20px,2.5vw,32px);padding-bottom:clamp(40px,6vw,88px)}
 .scene{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:light-dark(#e1e1e6,#0f0f10)}
@@ -43,22 +44,23 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),
 article h2{margin-top:20px}article p{margin-top:6px}
 .b{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding-inline:18px;border-radius:8px;background:var(--fill);color:#fff;text-decoration:none;font-weight:500}
 .s{margin-left:16px}
+@media(max-width:480px){fieldset div{display:grid;grid-template-columns:1fr 1fr}fieldset{width:100%}}
 </style>
 </head>
 <body>
 <header class="w">
 <div><h1>Knurl</h1><p>Mid-century modernism for the working desk. A light and dark theme for your favorite apps.</p></div>
 <form>
-<fieldset><legend>Accent</legend>
+<fieldset><legend>Accent</legend><div>
 <label><input type="radio" name="accent" id="cobalt" checked><span><i style="--c:#0171e3"></i>Cobalt</span></label>
 <label><input type="radio" name="accent" id="copper"><span><i style="--c:#be5611"></i>Copper</span></label>
 <label><input type="radio" name="accent" id="garnet"><span><i style="--c:#cd2b52"></i>Garnet</span></label>
 <label><input type="radio" name="accent" id="malachite"><span><i style="--c:#2a8630"></i>Malachite</span></label>
-</fieldset>
-<fieldset><legend>Mode</legend>
+</div></fieldset>
+<fieldset><legend>Mode</legend><div>
 <label><input type="radio" name="mode" id="light"><span>Light</span></label>
 <label><input type="radio" name="mode" id="dark"><span>Dark</span></label>
-</fieldset>
+</div></fieldset>
 </form>
 </header>
 <main class="w" id="ports">
