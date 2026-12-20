@@ -3,52 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Knurl</title>
+<title>Knurl, a light and dark theme for your favorite apps</title>
 <meta name="description" content="Mid-century modernism for the working desk. A light and dark theme for your favorite apps.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Knurl">
 <meta property="og:description" content="Mid-century modernism for the working desk. A light and dark theme for your favorite apps.">
+<meta property="og:url" content="https://knurl-theme.github.io/">
 <meta property="og:image" content="https://knurl-theme.github.io/social.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Visual Studio Code in Knurl Cobalt Light">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://knurl-theme.github.io/">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161617);--side:light-dark(#f5f5f7,#1d1d1f);--line:light-dark(#e1e1e6,#323235);--ink:light-dark(#1d1d1f,#ebebee);--body:light-dark(#323235,#d3d3d9);--quiet:light-dark(#5d5d62,#adadb3);--link:light-dark(#0063c9,#6eacff);--fill:#0171e3;--photo:.8}
-@media(prefers-color-scheme:dark){:root{--photo:.55}}
-:root[data-theme=light]{color-scheme:light;--photo:.8}:root[data-theme=dark]{color-scheme:dark;--photo:.55}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161617);--track:light-dark(#ebebee,#1d1d1f);--raised:light-dark(#ffffff,#3a3a3d);--ink:light-dark(#1d1d1f,#ebebee);--body:light-dark(#323235,#d3d3d9);--quiet:light-dark(#5d5d62,#adadb3);--link:light-dark(#0063c9,#6eacff);--fill:#0171e3}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 :root:has(#copper:checked){--link:light-dark(#aa4900,#fa8c52);--fill:#be5611}
 :root:has(#garnet:checked){--link:light-dark(#c4204b,#ff8393);--fill:#cd2b52}
 :root:has(#malachite:checked){--link:light-dark(#15761f,#64bd65);--fill:#2a8630}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1760px;margin:auto;padding-inline:max(5vw,16px)}
-header{padding-block:clamp(32px,5vw,72px) clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end;justify-content:space-between}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header,main{width:min(100% - 2*max(5vw,16px),1568px);margin-inline:auto}
+header{padding-block:clamp(32px,5vw,72px) clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between}
 h1,h2{color:var(--ink);font-weight:500;margin:0;line-height:1.1}
-h1{font-size:clamp(36px,5vw,52px)}h2{font-size:26px}
-p{margin:12px 0 0;max-width:56ch}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible,input:focus-visible+span{outline:2px solid var(--link);outline-offset:3px}
+h1{font-size:clamp(36px,5vw,52px);letter-spacing:-.02em;margin-left:-.06em}h2{font-size:26px;margin-top:20px}
+p{margin:6px 0 0}
+header p{margin-top:12px;max-width:48ch;text-wrap:balance}
 form{display:flex;flex-wrap:wrap;gap:16px 32px}
 fieldset{border:0;padding:0;margin:0}
-fieldset div{display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--side);box-shadow:inset 0 0 0 1px var(--line)}
+fieldset div{display:flex;padding:4px;border-radius:12px;background:var(--track)}
 legend{padding:0;color:var(--quiet);font-size:14px;margin-bottom:6px}
-label{position:relative;cursor:pointer}
+label{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 input{position:absolute;opacity:0;inset:0}
-label span{display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;border-radius:8px}
+label span{display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px;border-radius:8px;color:var(--quiet)}
 label i{width:14px;height:14px;border-radius:50%;background:var(--c)}
-input:checked+span{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-img{display:block;width:100%;height:auto}
+input:checked+span{background:var(--raised);color:var(--ink)}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+input:focus-visible+span{outline:2px solid var(--link);outline-offset:-2px}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:clamp(32px,4vw,56px) clamp(20px,2.5vw,32px);padding-bottom:clamp(40px,6vw,88px)}
-.scene{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:light-dark(#e1e1e6,#0f0f10)}
-.photo{position:absolute;inset:0;height:100%;object-fit:cover;opacity:var(--photo)}
-.window{position:absolute;inset:0;margin:auto;width:auto;height:78%;filter:drop-shadow(0 0 1px #0006) drop-shadow(0 14px 28px #0005)}
-article h2{margin-top:20px}article p{margin-top:6px}
-.b{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding-inline:18px;border-radius:8px;background:var(--fill);color:#fff;text-decoration:none;font-weight:500}
-.s{margin-left:16px}
-@media(max-width:480px){fieldset div{display:grid;grid-template-columns:1fr 1fr}fieldset{width:100%}}
+img{display:block;width:100%;height:auto;border-radius:10px;background:light-dark(#e1e1e6,#0f0f10)}
+.links{display:flex;gap:4px;margin-top:12px}
+.links a{display:flex;align-items:center;min-height:44px}
+.install{padding-inline:18px;border-radius:8px;background:var(--fill);color:#fff;text-decoration:none;font-weight:500}
+.source{padding-inline:12px;color:var(--link);text-underline-offset:3px}
+.install:active{scale:.97}
+@media(hover:hover){.install:hover{background:color-mix(in oklab,var(--fill),#000 12%)}.source:hover,label:hover span{color:var(--ink)}}
+@media(prefers-reduced-motion:no-preference){.install{transition:scale .15s ease-out}}
+@media(max-width:620px){form,fieldset{width:100%}fieldset div{display:grid;grid-template-columns:1fr 1fr}.mode span{justify-content:center}}
+@media(forced-colors:active){label i,input:checked+span{forced-color-adjust:none}input:checked+span{background:Highlight;color:HighlightText}}
 </style>
 </head>
 <body>
-<header class="w">
+<header>
 <div><h1>Knurl</h1><p>Mid-century modernism for the working desk. A light and dark theme for your favorite apps.</p></div>
 <form>
 <fieldset><legend>Accent</legend><div>
@@ -57,40 +67,80 @@ article h2{margin-top:20px}article p{margin-top:6px}
 <label><input type="radio" name="accent" id="garnet"><span><i style="--c:#cd2b52"></i>Garnet</span></label>
 <label><input type="radio" name="accent" id="malachite"><span><i style="--c:#2a8630"></i>Malachite</span></label>
 </div></fieldset>
-<fieldset><legend>Mode</legend><div>
+<fieldset class="mode"><legend>Mode</legend><div>
 <label><input type="radio" name="mode" id="light"><span>Light</span></label>
 <label><input type="radio" name="mode" id="dark"><span>Dark</span></label>
 </div></fieldset>
 </form>
 </header>
-<main class="w" id="ports">
+<main>
+<article id="vscode">
+<picture><source media="(prefers-color-scheme:dark)" srcset="vscode/cobalt-dark.webp"><img src="vscode/cobalt-light.webp" width="1920" height="1200" alt="Visual Studio Code in Knurl Cobalt"></picture>
+<h2>Visual Studio Code</h2>
+<p>A code editor for almost any language.</p>
+<div class="links"><a class="install" href="https://marketplace.visualstudio.com/items?itemName=knurl-theme.knurl" aria-label="Install Visual Studio Code">Install</a><a class="source" href="https://github.com/knurl-theme/vscode" aria-label="Visual Studio Code source">Source</a></div>
+</article>
+<article id="ghostty">
+<picture><source media="(prefers-color-scheme:dark)" srcset="ghostty/cobalt-dark.webp"><img src="ghostty/cobalt-light.webp" width="1920" height="1200" alt="Ghostty in Knurl Cobalt"></picture>
+<h2>Ghostty</h2>
+<p>A terminal for Mac and Linux.</p>
+<div class="links"><a class="install" href="https://github.com/knurl-theme/ghostty#install" aria-label="Install Ghostty">Install</a><a class="source" href="https://github.com/knurl-theme/ghostty" aria-label="Ghostty source">Source</a></div>
+</article>
+<article id="obsidian">
+<picture><source media="(prefers-color-scheme:dark)" srcset="obsidian/cobalt-dark.webp"><img src="obsidian/cobalt-light.webp" width="1920" height="1200" alt="Obsidian in Knurl Cobalt"></picture>
+<h2>Obsidian</h2>
+<p>A notes app for linked Markdown files.</p>
+<div class="links"><a class="install" href="https://community.obsidian.md/themes/knurl" aria-label="Install Obsidian">Install</a><a class="source" href="https://github.com/knurl-theme/obsidian" aria-label="Obsidian source">Source</a></div>
+</article>
+<article id="zed">
+<picture><source media="(prefers-color-scheme:dark)" srcset="zed/cobalt-dark.webp"><img src="zed/cobalt-light.webp" width="1920" height="1200" alt="Zed in Knurl Cobalt" loading="lazy"></picture>
+<h2>Zed</h2>
+<p>A code editor for writing code together.</p>
+<div class="links"><a class="install" href="https://github.com/knurl-theme/zed#install" aria-label="Install Zed">Install</a><a class="source" href="https://github.com/knurl-theme/zed" aria-label="Zed source">Source</a></div>
+</article>
+<article id="thymer">
+<picture><source media="(prefers-color-scheme:dark)" srcset="thymer/cobalt-dark.webp"><img src="thymer/cobalt-light.webp" width="1920" height="1200" alt="Thymer in Knurl Cobalt" loading="lazy"></picture>
+<h2>Thymer</h2>
+<p>A planner for notes and tasks.</p>
+<div class="links"><a class="install" href="https://github.com/knurl-theme/thymer#install" aria-label="Install Thymer">Install</a><a class="source" href="https://github.com/knurl-theme/thymer" aria-label="Thymer source">Source</a></div>
+</article>
+<article id="neovim">
+<picture><source media="(prefers-color-scheme:dark)" srcset="neovim/cobalt-dark.webp"><img src="neovim/cobalt-light.webp" width="1920" height="1200" alt="Neovim in Knurl Cobalt" loading="lazy"></picture>
+<h2>Neovim</h2>
+<p>A text editor for the terminal.</p>
+<div class="links"><a class="install" href="https://github.com/knurl-theme/neovim#install" aria-label="Install Neovim">Install</a><a class="source" href="https://github.com/knurl-theme/neovim" aria-label="Neovim source">Source</a></div>
+</article>
+<article id="raycast">
+<picture><source media="(prefers-color-scheme:dark)" srcset="raycast/cobalt-dark.webp"><img src="raycast/cobalt-light.webp" width="1920" height="1200" alt="Raycast in Knurl Cobalt" loading="lazy"></picture>
+<h2>Raycast</h2>
+<p>A launcher for Mac and Windows.</p>
+<div class="links"><a class="install" href="https://github.com/knurl-theme/raycast#install" aria-label="Install Raycast">Install</a><a class="source" href="https://github.com/knurl-theme/raycast" aria-label="Raycast source">Source</a></div>
+</article>
 </main>
 <script>
 {
-const ports=[
-['vscode','Visual Studio Code','A code editor for almost any language.','https://marketplace.visualstudio.com/items?itemName=knurl-theme.knurl'],
-['ghostty','Ghostty','A terminal for Mac and Linux.','https://github.com/knurl-theme/ghostty#install'],
-['obsidian','Obsidian','A notes app for linked Markdown files.','https://community.obsidian.md/themes/knurl'],
-['zed','Zed','A code editor for writing code together.','https://github.com/knurl-theme/zed#install'],
-['thymer','Thymer','A planner for notes and tasks.','https://github.com/knurl-theme/thymer#install'],
-['neovim','Neovim','A text editor for the terminal.','https://github.com/knurl-theme/neovim#install'],
-['raycast','Raycast','A launcher for Mac and Windows.','https://github.com/knurl-theme/raycast#install']];
-const main=document.getElementById('ports');
-main.insertAdjacentHTML('afterbegin',ports.map(([id,name,text,url])=>`<article><div class="scene"><img class="photo" src="${id}-background.webp" alt=""><img class="window" id="${id}" alt=""></div><h2>${name}</h2><p>${text}</p><a class="b" href="${url}" aria-label="Install ${name}">Install</a><a class="s" href="https://github.com/knurl-theme/${id}" aria-label="${name} source">Source</a></article>`).join(''));
 const form=document.querySelector('form'),root=document.documentElement,dark=matchMedia('(prefers-color-scheme:dark)');
-const picked=name=>form.querySelector(`[name=${name}]:checked`);
+const apps=[...document.querySelectorAll('article')];
+const theme=()=>({accent:form.querySelector('[name=accent]:checked').id,mode:form.querySelector('[name=mode]:checked').id});
+const file=(app,{accent,mode})=>`${app.id}/${accent}-${mode}.webp`;
 const show=()=>{
-  const accent=picked('accent'),mode=picked('mode');
-  root.dataset.theme=mode.id;
-  for(const [id,name] of ports){const i=document.getElementById(id);i.src=`${id}-${accent.id}-${mode.id}.webp`;i.alt=`${name} in Knurl ${accent.parentNode.textContent} ${mode.parentNode.textContent}`}
+  const now=theme();
+  root.dataset.mode=now.mode;
+  document.querySelector('[name=theme-color]').content=now.mode==='dark'?'#161617':'#ffffff';
+  for(const app of apps){
+    const img=app.querySelector('img');
+    app.querySelector('source').srcset=img.src=file(app,now);
+    img.alt=`${app.querySelector('h2').textContent} in Knurl ${now.accent[0].toUpperCase()+now.accent.slice(1)} ${now.mode==='dark'?'Dark':'Light'}`;
+  }
 };
-const follow=()=>{document.getElementById(dark.matches?'dark':'light').checked=true;show()};
-dark.addEventListener('change',follow);
-form.addEventListener('change',show);
+const follow=()=>{document.getElementById(localStorage.mode||(dark.matches?'dark':'light')).checked=true;show()};
+document.getElementById(localStorage.accent||'cobalt').checked=true;
 follow();
-addEventListener('load',()=>{
-  const now=picked('mode').id,other=now=='dark'?'light':'dark';
-  for(const [id] of ports){new Image().src=`${id}-${picked('accent').id}-${other}.webp`;for(const a of form.accent)new Image().src=`${id}-${a.id}-${now}.webp`}
+dark.addEventListener('change',follow);
+form.addEventListener('change',e=>{localStorage[e.target.name]=e.target.id;show()});
+form.addEventListener('pointerover',e=>{
+  const input=e.target.closest('label')?.control;
+  if(input&&!input.checked)for(const app of apps)new Image().src=file(app,{...theme(),[input.name]:input.id});
 });
 }
 </script>

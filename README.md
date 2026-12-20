@@ -1,8 +1,29 @@
 # Knurl website
 
-The page at [knurl-theme.github.io](https://knurl-theme.github.io). It shows every app [Knurl](https://github.com/knurl-theme) is available for.
+The page at [knurl-theme.github.io](https://knurl-theme.github.io). It shows [Knurl](https://github.com/knurl-theme) in different apps, with a link to install each one.
 
-The page is one file, `index.html`. Each app has nine pictures: `<app>-<accent>-<light|dark>.webp` for each theme and `<app>-background.webp` behind them.
+The page is one file, `index.html`. `screenshots.py` makes its pictures, and the ones in every app's repository.
+
+## Screenshots
+
+Each app has eight, one for each accent in light and dark: a real window, centered on a quiet photo of a mid-century object. Their sources are in the app's repository, in `docs/screenshots/source`:
+
+- `<accent>-<light|dark>.webp`, eight captures of the window
+- `background.jpg`, the photo
+
+Clone the app repositories next to this one and run `uv run --with pillow screenshots.py`, or name the apps to build. It writes:
+
+- `docs/screenshots/<accent>-<light|dark>.webp` in the app's repository, for its README
+- `docs/screenshots/social.jpg`, for its social preview
+- `<app>/` here, for this page
+
+## Add an app
+
+1. Capture the app's own window in all eight themes, at retina size, without its shadow. Show the same content each time and nothing personal. If the window is see-through, put a plain white or `#1d1d1f` sheet behind it.
+2. Pick an [Unsplash](https://unsplash.com) photo of a mid-century object that no other app uses. Blur it and give it a fine texture in [ASCII Magic](https://www.ascii-magic.com), so that the window stands out. Add its credit below.
+3. Save both as sources, add the app to `APPS` in `screenshots.py` and run it.
+4. Add the app to `index.html` and to the [organization page](https://github.com/knurl-theme/.github/blob/main/profile/README.md).
+5. In the app's repository, show `cobalt-light.webp` and `cobalt-dark.webp` in the README, set the website to this page, and upload `social.jpg` under **Settings**, **Social preview**.
 
 ## Credits
 
