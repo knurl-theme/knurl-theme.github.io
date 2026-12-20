@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://knurl-theme.github.io/social.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Visual Studio Code in Knurl Cobalt Light">
+<meta property="og:image:alt" content="Visual Studio Code in Knurl Poster Light">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://knurl-theme.github.io/">
 <link rel="icon" href="icon.png">
@@ -20,11 +20,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161617);--track:light-dark(#ebebee,#1d1d1f);--raised:light-dark(#ffffff,#3a3a3d);--ink:light-dark(#1d1d1f,#ebebee);--body:light-dark(#323235,#d3d3d9);--quiet:light-dark(#5d5d62,#adadb3);--link:light-dark(#0063c9,#6eacff);--fill:#0171e3}
+:root{color-scheme:light dark;--bg:light-dark(#f5f8fa,#161819);--track:light-dark(#ebebee,#1d1d1f);--raised:light-dark(#ffffff,#3a3a3d);--ink:light-dark(#1d1d1f,#ebebee);--body:light-dark(#323235,#d3d3d9);--quiet:light-dark(#5d5d62,#adadb3);--link:light-dark(#931a00,#f39784);--fill:#c14c00}
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
-:root:has(#copper:checked){--link:light-dark(#aa4900,#fa8c52);--fill:#be5611}
-:root:has(#garnet:checked){--link:light-dark(#c4204b,#ff8393);--fill:#cd2b52}
-:root:has(#malachite:checked){--link:light-dark(#15761f,#64bd65);--fill:#2a8630}
+:root:has(#brass:checked){--bg:light-dark(#f5f8fa,#171a1c);--link:light-dark(#825901,#d0ac40);--fill:#9a620a}
+:root:has(#enamel:checked){--bg:light-dark(#f6f8fa,#14171b);--link:light-dark(#2447c5,#92aff0);--fill:#2d53ca}
+:root:has(#patina:checked){--bg:light-dark(#f5f8f8,#161b1a);--link:light-dark(#026864,#69beb8);--fill:#057567}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 header,main{width:min(100% - 2*max(5vw,16px),1568px);margin-inline:auto}
@@ -61,11 +61,11 @@ img{display:block;width:100%;height:auto;border-radius:10px;background:light-dar
 <header>
 <div><h1>Knurl</h1><p>Mid-century modernism for the working desk. A light and dark theme for your favorite apps.</p></div>
 <form>
-<fieldset><legend>Accent</legend><div>
-<label><input type="radio" name="accent" id="cobalt" checked><span><i style="--c:#0171e3"></i>Cobalt</span></label>
-<label><input type="radio" name="accent" id="copper"><span><i style="--c:#be5611"></i>Copper</span></label>
-<label><input type="radio" name="accent" id="garnet"><span><i style="--c:#cd2b52"></i>Garnet</span></label>
-<label><input type="radio" name="accent" id="malachite"><span><i style="--c:#2a8630"></i>Malachite</span></label>
+<fieldset><legend>Theme</legend><div>
+<label><input type="radio" name="accent" id="poster" checked><span><i style="--c:#c14c00"></i>Poster</span></label>
+<label><input type="radio" name="accent" id="brass"><span><i style="--c:#9a620a"></i>Brass</span></label>
+<label><input type="radio" name="accent" id="enamel"><span><i style="--c:#2d53ca"></i>Enamel</span></label>
+<label><input type="radio" name="accent" id="patina"><span><i style="--c:#057567"></i>Patina</span></label>
 </div></fieldset>
 <fieldset class="mode"><legend>Mode</legend><div>
 <label><input type="radio" name="mode" id="light"><span>Light</span></label>
@@ -75,43 +75,43 @@ img{display:block;width:100%;height:auto;border-radius:10px;background:light-dar
 </header>
 <main>
 <article id="vscode">
-<picture><source media="(prefers-color-scheme:dark)" srcset="vscode/cobalt-dark.webp"><img src="vscode/cobalt-light.webp" width="1920" height="1200" alt="Visual Studio Code in Knurl Cobalt"></picture>
+<picture><source media="(prefers-color-scheme:dark)" srcset="vscode/poster-dark.webp"><img src="vscode/poster-light.webp" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster"></picture>
 <h2>Visual Studio Code</h2>
 <p>A code editor for almost any language.</p>
 <div class="links"><a class="install" href="https://marketplace.visualstudio.com/items?itemName=knurl-theme.knurl" aria-label="Install Visual Studio Code">Install</a><a class="source" href="https://github.com/knurl-theme/vscode" aria-label="Visual Studio Code source">Source</a></div>
 </article>
 <article id="ghostty">
-<picture><source media="(prefers-color-scheme:dark)" srcset="ghostty/cobalt-dark.webp"><img src="ghostty/cobalt-light.webp" width="1920" height="1200" alt="Ghostty in Knurl Cobalt"></picture>
+<picture><source media="(prefers-color-scheme:dark)" srcset="ghostty/poster-dark.webp"><img src="ghostty/poster-light.webp" width="1920" height="1200" alt="Ghostty in Knurl Poster"></picture>
 <h2>Ghostty</h2>
 <p>A terminal for Mac and Linux.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/ghostty#install" aria-label="Install Ghostty">Install</a><a class="source" href="https://github.com/knurl-theme/ghostty" aria-label="Ghostty source">Source</a></div>
 </article>
 <article id="obsidian">
-<picture><source media="(prefers-color-scheme:dark)" srcset="obsidian/cobalt-dark.webp"><img src="obsidian/cobalt-light.webp" width="1920" height="1200" alt="Obsidian in Knurl Cobalt"></picture>
+<picture><source media="(prefers-color-scheme:dark)" srcset="obsidian/poster-dark.webp"><img src="obsidian/poster-light.webp" width="1920" height="1200" alt="Obsidian in Knurl Poster"></picture>
 <h2>Obsidian</h2>
 <p>A notes app for linked Markdown files.</p>
 <div class="links"><a class="install" href="https://community.obsidian.md/themes/knurl" aria-label="Install Obsidian">Install</a><a class="source" href="https://github.com/knurl-theme/obsidian" aria-label="Obsidian source">Source</a></div>
 </article>
 <article id="zed">
-<picture><source media="(prefers-color-scheme:dark)" srcset="zed/cobalt-dark.webp"><img src="zed/cobalt-light.webp" width="1920" height="1200" alt="Zed in Knurl Cobalt" loading="lazy"></picture>
+<picture><source media="(prefers-color-scheme:dark)" srcset="zed/poster-dark.webp"><img src="zed/poster-light.webp" width="1920" height="1200" alt="Zed in Knurl Poster" loading="lazy"></picture>
 <h2>Zed</h2>
 <p>A code editor for writing code together.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/zed#install" aria-label="Install Zed">Install</a><a class="source" href="https://github.com/knurl-theme/zed" aria-label="Zed source">Source</a></div>
 </article>
 <article id="thymer">
-<picture><source media="(prefers-color-scheme:dark)" srcset="thymer/cobalt-dark.webp"><img src="thymer/cobalt-light.webp" width="1920" height="1200" alt="Thymer in Knurl Cobalt" loading="lazy"></picture>
+<picture><source media="(prefers-color-scheme:dark)" srcset="thymer/poster-dark.webp"><img src="thymer/poster-light.webp" width="1920" height="1200" alt="Thymer in Knurl Poster" loading="lazy"></picture>
 <h2>Thymer</h2>
 <p>A planner for notes and tasks.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/thymer#install" aria-label="Install Thymer">Install</a><a class="source" href="https://github.com/knurl-theme/thymer" aria-label="Thymer source">Source</a></div>
 </article>
 <article id="neovim">
-<picture><source media="(prefers-color-scheme:dark)" srcset="neovim/cobalt-dark.webp"><img src="neovim/cobalt-light.webp" width="1920" height="1200" alt="Neovim in Knurl Cobalt" loading="lazy"></picture>
+<picture><source media="(prefers-color-scheme:dark)" srcset="neovim/poster-dark.webp"><img src="neovim/poster-light.webp" width="1920" height="1200" alt="Neovim in Knurl Poster" loading="lazy"></picture>
 <h2>Neovim</h2>
 <p>A text editor for the terminal.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/neovim#install" aria-label="Install Neovim">Install</a><a class="source" href="https://github.com/knurl-theme/neovim" aria-label="Neovim source">Source</a></div>
 </article>
 <article id="raycast">
-<picture><source media="(prefers-color-scheme:dark)" srcset="raycast/cobalt-dark.webp"><img src="raycast/cobalt-light.webp" width="1920" height="1200" alt="Raycast in Knurl Cobalt" loading="lazy"></picture>
+<picture><source media="(prefers-color-scheme:dark)" srcset="raycast/poster-dark.webp"><img src="raycast/poster-light.webp" width="1920" height="1200" alt="Raycast in Knurl Poster" loading="lazy"></picture>
 <h2>Raycast</h2>
 <p>A launcher for Mac and Windows.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/raycast#install" aria-label="Install Raycast">Install</a><a class="source" href="https://github.com/knurl-theme/raycast" aria-label="Raycast source">Source</a></div>
@@ -126,7 +126,7 @@ const file=(app,{accent,mode})=>`${app.id}/${accent}-${mode}.webp`;
 const show=()=>{
   const now=theme();
   root.dataset.mode=now.mode;
-  document.querySelector('[name=theme-color]').content=now.mode==='dark'?'#161617':'#ffffff';
+  document.querySelector('[name=theme-color]').content=now.mode==='dark'?'#161819':'#f5f8fa';
   for(const app of apps){
     const img=app.querySelector('img');
     app.querySelector('source').srcset=img.src=file(app,now);
@@ -134,7 +134,7 @@ const show=()=>{
   }
 };
 const follow=()=>{document.getElementById(localStorage.mode||(dark.matches?'dark':'light')).checked=true;show()};
-document.getElementById(localStorage.accent||'cobalt').checked=true;
+(document.getElementById(localStorage.accent)||document.getElementById('poster')).checked=true;
 follow();
 dark.addEventListener('change',follow);
 form.addEventListener('change',e=>{localStorage[e.target.name]=e.target.id;show()});
