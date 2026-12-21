@@ -29,7 +29,7 @@ Clone the app repositories next to this one and run `uv run --with pillow screen
 
 A knurled disc: a crosshatch with one diamond in the theme's main color. Poster is the main logo; each app can use its own theme's. The hatch opens up as the mark shrinks, so there are three drawings: `large` from 48 px, `medium` for 24 and 32 px, and `small` for 16 px.
 
-Clone the [palette](https://github.com/knurl-theme/palette) next to this repository and run `uv run --with pillow --with fonttools logo.py`. It takes every color from `palette.json`, outlines the name in IBM Plex Sans Medium, and writes, for each theme in light and dark:
+Clone the [palette](https://github.com/knurl-theme/palette) next to this repository and run `uv run --with pillow --with fonttools logo.py`. It takes every color from `palette.json`, outlines the name in Geist Medium, and writes, for each theme in light and dark:
 
 - `logo/mark/`, the mark in all three drawings, as SVG
 - `logo/icon/`, the mark on a transparent background at 1024, 512 and 180 px, for app icons and avatars
