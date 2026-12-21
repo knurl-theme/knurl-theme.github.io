@@ -58,11 +58,15 @@ for app in sys.argv[1:] or APPS:
     out, site = HERE.parent / app / 'docs/screenshots', HERE / app
     check(out / 'source')
     site.mkdir(exist_ok=True)
+    pair = Image.new('RGB', (3200, 1000))
     for accent in ACCENTS:
         for mode in MODES:
             im = picture(app, f'{accent}-{mode}', (3200, 2000))
             im.save(out / f'{accent}-{mode}.webp', quality=90, method=6)
             im.resize((1920, 1200), Image.LANCZOS).save(site / f'{accent}-{mode}.webp', quality=82, method=6)
+            if accent == 'poster':
+                pair.paste(im.resize((1600, 1000), Image.LANCZOS), (0 if mode == 'light' else 1600, 0))
+    pair.save(site / 'readme.webp', quality=82, method=6)  # Poster light | Poster dark, for the app's README
     social = picture(app, 'poster-light', (2560, 1280), .82).resize((1280, 640), Image.LANCZOS)
     social.save(out / 'social.jpg', quality=92)
     if app == 'vscode':

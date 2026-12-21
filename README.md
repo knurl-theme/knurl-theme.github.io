@@ -13,9 +13,9 @@ Each app has eight, one for each accent in light and dark: a real window, center
 
 Clone the app repositories next to this one and run `uv run --with pillow screenshots.py`, or name the apps to build. It stops if a capture is in the wrong mode or repeats another one, and otherwise writes:
 
-- `docs/screenshots/<accent>-<light|dark>.webp` in the app's repository, for its README
+- `docs/screenshots/<accent>-<light|dark>.webp` in the app's repository
 - `docs/screenshots/social.jpg`, for its social preview
-- `<app>/` here, for this page
+- `<app>/` here, for this page, plus `<app>/readme.webp`: Poster light and dark side by side, for the app's README
 
 ## Add an app
 
@@ -23,7 +23,7 @@ Clone the app repositories next to this one and run `uv run --with pillow screen
 2. Pick an [Unsplash](https://unsplash.com) photo of a mid-century object that no other app uses. Blur it and give it a fine texture in [ASCII Magic](https://www.ascii-magic.com), so that the window stands out. Add its credit below.
 3. Save both as sources, add the app to `APPS` in `screenshots.py` and run it.
 4. Add the app to `index.html` and to the [organization page](https://github.com/knurl-theme/.github/blob/main/profile/README.md).
-5. In the app's repository, show `poster-light.webp` and `poster-dark.webp` in the README, set the website to this page, and upload `social.jpg` under **Settings**, **Social preview**.
+5. In the app's repository, show `https://knurl-theme.github.io/<app>/readme.webp` in the README with a link to `https://knurl-theme.github.io/#<app>`, set the website to this page, and upload `social.jpg` under **Settings**, **Social preview**.
 
 ## Logo
 
