@@ -12,8 +12,8 @@ from fontTools.pens.transformPen import TransformPen
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'logo'
 PALETTE = json.loads((HERE.parent / 'palette/palette.json').read_text())
-PLEX = ('https://github.com/IBM/plex/releases/download/%40ibm%2Fplex-sans%401.1.0/ibm-plex-sans.zip',
-        'ibm-plex-sans/fonts/complete/ttf/IBMPlexSans-Medium.ttf')
+GEIST = ('https://github.com/vercel/geist-font/releases/download/v1.10.0/geist-font-v1.10.0.zip',
+         'geist-font/Geist/ttf/Geist-Medium.ttf')
 ACCENTS = 'poster brass enamel patina'.split()
 MAIN = 'poster'
 GRAY = {k: v['hex'] for k, v in PALETTE['gray'].items()}
@@ -92,9 +92,9 @@ def mark_png(px, ink, face, acc, scale=1.0):
     return im.resize((px, px), Image.LANCZOS)
 
 
-def plex():
-    with urllib.request.urlopen(PLEX[0]) as r:
-        return zipfile.ZipFile(io.BytesIO(r.read())).read(PLEX[1])
+def geist():
+    with urllib.request.urlopen(GEIST[0]) as r:
+        return zipfile.ZipFile(io.BytesIO(r.read())).read(GEIST[1])
 
 
 def outline(font, text, size, track=-0.02):
@@ -149,7 +149,7 @@ def favicon(name):
 
 
 def main():
-    ttf = plex()
+    ttf = geist()
     font = TTFont(io.BytesIO(ttf))
     for folder in ('mark', 'icon', 'favicon', 'lockup', 'social'):
         (OUT / folder).mkdir(parents=True, exist_ok=True)
