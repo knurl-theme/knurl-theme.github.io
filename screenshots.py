@@ -64,6 +64,8 @@ for app in sys.argv[1:] or APPS:
             im = picture(app, f'{accent}-{mode}', (3200, 2000))
             im.save(out / f'{accent}-{mode}.webp', quality=90, method=6)
             im.resize((1920, 1200), Image.LANCZOS).save(site / f'{accent}-{mode}.webp', quality=82, method=6)
+            im.resize((960, 600), Image.LANCZOS).save(site / f'{accent}-{mode}-960.webp', quality=82, method=6)
+            im.save(site / f'{accent}-{mode}-full.webp', quality=86, method=6)  # the lightbox, 1:1 on a 2x screen
             if accent == 'poster':
                 pair.paste(im.resize((1600, 1000), Image.LANCZOS), (0 if mode == 'light' else 1600, 0))
     pair.save(site / 'readme.webp', quality=82, method=6)  # Poster light | Poster dark, for the app's README

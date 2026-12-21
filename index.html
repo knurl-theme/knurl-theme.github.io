@@ -55,6 +55,20 @@ img{display:block;width:100%;height:auto;border-radius:10px;background:light-dar
 .install:active{scale:.97}
 @media(hover:hover){.install:hover{background:color-mix(in oklab,var(--fill),#000 12%)}.source:hover,label:hover span{color:var(--ink)}}
 @media(prefers-reduced-motion:no-preference){.install{transition:scale .15s ease-out}}
+.shot{display:block;width:100%;padding:0;border:0;border-radius:10px;background:none;cursor:zoom-in}
+.shot:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+html:has(dialog[open]){overflow:hidden}
+dialog{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:56px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border:0;background:var(--bg);color:var(--body)}
+dialog[open]{display:grid;place-items:center;align-content:center;gap:12px}
+dialog::backdrop{background:var(--bg)}
+dialog img{width:min(100%,1600px,(100dvh - 120px)*1.6);aspect-ratio:16/10}
+dialog p{margin:0;color:var(--quiet);font-size:14px}
+dialog button{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:var(--track);color:var(--ink);font:inherit;font-size:22px;line-height:1;cursor:pointer}
+dialog button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.close{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right))}
+.prev,.next{top:50%;translate:0 -50%}.prev{left:max(6px,env(safe-area-inset-left))}.next{right:max(6px,env(safe-area-inset-right))}
+@media(max-width:620px){.prev,.next{top:auto;bottom:max(6px,env(safe-area-inset-bottom));translate:none}dialog{padding-bottom:64px}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:fade .15s ease-out}@keyframes fade{from{opacity:0}}}
 @media(max-width:620px){form,fieldset{width:100%}fieldset div{display:grid;grid-template-columns:1fr 1fr}.mode span{justify-content:center}}
 @media(forced-colors:active){label i,input:checked+span{forced-color-adjust:none}input:checked+span{background:Highlight;color:HighlightText}}
 </style>
@@ -77,73 +91,76 @@ img{display:block;width:100%;height:auto;border-radius:10px;background:light-dar
 </header>
 <main>
 <article id="vscode">
-<picture><source media="(prefers-color-scheme:dark)" srcset="vscode/poster-dark.webp"><img src="vscode/poster-light.webp" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster"></picture>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="vscode/poster-dark-960.webp 960w, vscode/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="vscode/poster-light.webp" srcset="vscode/poster-light-960.webp 960w, vscode/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster"></picture></button>
 <h2>Visual Studio Code</h2>
 <p>A code editor for almost any language.</p>
 <div class="links"><a class="install" href="https://marketplace.visualstudio.com/items?itemName=knurl-theme.knurl" aria-label="Install Visual Studio Code">Install</a><a class="source" href="https://github.com/knurl-theme/vscode" aria-label="Visual Studio Code source">Source</a></div>
 </article>
 <article id="ghostty">
-<picture><source media="(prefers-color-scheme:dark)" srcset="ghostty/poster-dark.webp"><img src="ghostty/poster-light.webp" width="1920" height="1200" alt="Ghostty in Knurl Poster"></picture>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="ghostty/poster-dark-960.webp 960w, ghostty/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="ghostty/poster-light.webp" srcset="ghostty/poster-light-960.webp 960w, ghostty/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Ghostty in Knurl Poster"></picture></button>
 <h2>Ghostty</h2>
 <p>A terminal for Mac and Linux.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/ghostty#install" aria-label="Install Ghostty">Install</a><a class="source" href="https://github.com/knurl-theme/ghostty" aria-label="Ghostty source">Source</a></div>
 </article>
 <article id="obsidian">
-<picture><source media="(prefers-color-scheme:dark)" srcset="obsidian/poster-dark.webp"><img src="obsidian/poster-light.webp" width="1920" height="1200" alt="Obsidian in Knurl Poster"></picture>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="obsidian/poster-dark-960.webp 960w, obsidian/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="obsidian/poster-light.webp" srcset="obsidian/poster-light-960.webp 960w, obsidian/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Obsidian in Knurl Poster"></picture></button>
 <h2>Obsidian</h2>
 <p>A notes app for linked Markdown files.</p>
 <div class="links"><a class="install" href="https://community.obsidian.md/themes/knurl" aria-label="Install Obsidian">Install</a><a class="source" href="https://github.com/knurl-theme/obsidian" aria-label="Obsidian source">Source</a></div>
 </article>
 <article id="zed">
-<picture><source media="(prefers-color-scheme:dark)" srcset="zed/poster-dark.webp"><img src="zed/poster-light.webp" width="1920" height="1200" alt="Zed in Knurl Poster" loading="lazy"></picture>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="zed/poster-dark-960.webp 960w, zed/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="zed/poster-light.webp" srcset="zed/poster-light-960.webp 960w, zed/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Zed in Knurl Poster" loading="lazy"></picture></button>
 <h2>Zed</h2>
 <p>A code editor for writing code together.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/zed#install" aria-label="Install Zed">Install</a><a class="source" href="https://github.com/knurl-theme/zed" aria-label="Zed source">Source</a></div>
 </article>
 <article id="thymer">
-<picture><source media="(prefers-color-scheme:dark)" srcset="thymer/poster-dark.webp"><img src="thymer/poster-light.webp" width="1920" height="1200" alt="Thymer in Knurl Poster" loading="lazy"></picture>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="thymer/poster-dark-960.webp 960w, thymer/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="thymer/poster-light.webp" srcset="thymer/poster-light-960.webp 960w, thymer/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Thymer in Knurl Poster" loading="lazy"></picture></button>
 <h2>Thymer</h2>
 <p>A planner for notes and tasks.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/thymer#install" aria-label="Install Thymer">Install</a><a class="source" href="https://github.com/knurl-theme/thymer" aria-label="Thymer source">Source</a></div>
 </article>
 <article id="neovim">
-<picture><source media="(prefers-color-scheme:dark)" srcset="neovim/poster-dark.webp"><img src="neovim/poster-light.webp" width="1920" height="1200" alt="Neovim in Knurl Poster" loading="lazy"></picture>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="neovim/poster-dark-960.webp 960w, neovim/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="neovim/poster-light.webp" srcset="neovim/poster-light-960.webp 960w, neovim/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Neovim in Knurl Poster" loading="lazy"></picture></button>
 <h2>Neovim</h2>
 <p>A text editor for the terminal.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/neovim#install" aria-label="Install Neovim">Install</a><a class="source" href="https://github.com/knurl-theme/neovim" aria-label="Neovim source">Source</a></div>
 </article>
 <article id="raycast">
-<picture><source media="(prefers-color-scheme:dark)" srcset="raycast/poster-dark.webp"><img src="raycast/poster-light.webp" width="1920" height="1200" alt="Raycast in Knurl Poster" loading="lazy"></picture>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="raycast/poster-dark-960.webp 960w, raycast/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="raycast/poster-light.webp" srcset="raycast/poster-light-960.webp 960w, raycast/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Raycast in Knurl Poster" loading="lazy"></picture></button>
 <h2>Raycast</h2>
 <p>A launcher for Mac and Windows.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/raycast#install" aria-label="Install Raycast">Install</a><a class="source" href="https://github.com/knurl-theme/raycast" aria-label="Raycast source">Source</a></div>
 </article>
 <article id="sublime">
-<picture><source media="(prefers-color-scheme:dark)" srcset="sublime/poster-dark.webp"><img src="sublime/poster-light.webp" width="1920" height="1200" alt="Sublime Text in Knurl Poster" loading="lazy"></picture>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="sublime/poster-dark-960.webp 960w, sublime/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="sublime/poster-light.webp" srcset="sublime/poster-light-960.webp 960w, sublime/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Sublime Text in Knurl Poster" loading="lazy"></picture></button>
 <h2>Sublime Text</h2>
 <p>A code editor that opens fast. The same themes work in bat and delta.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/sublime#sublime-text" aria-label="Install Sublime Text">Install</a><a class="source" href="https://github.com/knurl-theme/sublime" aria-label="Sublime Text source">Source</a></div>
 </article>
 <article id="jetbrains">
-<picture><source media="(prefers-color-scheme:dark)" srcset="jetbrains/poster-dark.webp"><img src="jetbrains/poster-light.webp" width="1920" height="1200" alt="IntelliJ IDEA in Knurl Poster" loading="lazy"></picture>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="jetbrains/poster-dark-960.webp 960w, jetbrains/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="jetbrains/poster-light.webp" srcset="jetbrains/poster-light-960.webp 960w, jetbrains/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="IntelliJ IDEA in Knurl Poster" loading="lazy"></picture></button>
 <h2>JetBrains IDEs</h2>
 <p>IntelliJ IDEA, PyCharm, WebStorm and the rest of the family.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/jetbrains#install" aria-label="Install for JetBrains IDEs">Install</a><a class="source" href="https://github.com/knurl-theme/jetbrains" aria-label="JetBrains IDEs source">Source</a></div>
 </article>
 </main>
+<dialog aria-label="Screenshot"><img alt="" width="1600" height="1000"><p aria-live="polite"></p><button class="close" type="button" aria-label="Close">×</button><button class="prev" type="button" aria-label="Previous theme">‹</button><button class="next" type="button" aria-label="Next theme">›</button></dialog>
 <script>
 {
 const form=document.querySelector('form'),root=document.documentElement,dark=matchMedia('(prefers-color-scheme:dark)');
 const apps=[...document.querySelectorAll('article')];
 const theme=()=>({accent:form.querySelector('[name=accent]:checked').id,mode:form.querySelector('[name=mode]:checked').id});
-const file=(app,{accent,mode})=>`${app.id}/${accent}-${mode}.webp`;
+const file=(app,{accent,mode})=>`${app.id}/${accent}-${mode}`;
 const show=()=>{
   const now=theme();
   root.dataset.mode=now.mode;
   document.querySelector('[name=theme-color]').content=now.mode==='dark'?'#202020':'#ffffff';
   for(const app of apps){
     const img=app.querySelector('img');
-    app.querySelector('source').srcset=img.src=file(app,now);
+    const base=file(app,now);
+    app.querySelector('source').srcset=img.srcset=`${base}-960.webp 960w, ${base}.webp 1920w`;
+    img.src=`${base}.webp`;
     img.alt=`${app.querySelector('h2').textContent} in Knurl ${now.accent[0].toUpperCase()+now.accent.slice(1)} ${now.mode==='dark'?'Dark':'Light'}`;
   }
 };
@@ -152,9 +169,47 @@ const follow=()=>{document.getElementById(localStorage.mode||(dark.matches?'dark
 follow();
 dark.addEventListener('change',follow);
 form.addEventListener('change',e=>{localStorage[e.target.name]=e.target.id;show()});
+const box=document.querySelector('dialog'),big=box.querySelector('img'),caption=box.querySelector('p');
+const themes=['poster','brass','enamel','patina'].flatMap(accent=>['light','dark'].map(mode=>({accent,mode})));
+const name=s=>s[0].toUpperCase()+s.slice(1);
+let opener,app,at;
+const view=i=>{
+  at=(i+themes.length)%themes.length;
+  const t=themes[at],base=file(app,t),title=app.querySelector('h2').textContent;
+  big.src=`${base}.webp`;
+  big.alt=`${title} in Knurl ${name(t.accent)} ${name(t.mode)}`;
+  caption.textContent=`${big.alt}, ${at+1} of ${themes.length}`;
+  const full=new Image();
+  full.src=`${base}-full.webp`;
+  full.decode().then(()=>{if(at===themes.indexOf(t)&&box.open)big.src=full.src},()=>{});
+};
+for(const shot of document.querySelectorAll('.shot'))shot.addEventListener('click',()=>{
+  opener=shot;app=shot.closest('article');
+  const now=theme();
+  view(themes.findIndex(t=>t.accent===now.accent&&t.mode===now.mode));
+  box.showModal();
+});
+box.addEventListener('close',()=>opener?.focus());
+box.addEventListener('click',e=>{
+  if(e.target===box||e.target.matches('.close'))box.close();
+  else if(e.target.matches('.prev'))view(at-1);
+  else if(e.target.matches('.next'))view(at+1);
+});
+box.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')view(at-1);
+  else if(e.key==='ArrowRight')view(at+1);
+});
+let touch;
+box.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+box.addEventListener('touchmove',e=>{if(e.touches.length>1)touch=null},{passive:true});
+box.addEventListener('touchend',e=>{
+  if(!touch||(visualViewport?.scale??1)>1.01)return;
+  const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)view(dx<0?at+1:at-1);
+});
 form.addEventListener('pointerover',e=>{
   const input=e.target.closest('label')?.control;
-  if(input&&!input.checked)for(const app of apps)new Image().src=file(app,{...theme(),[input.name]:input.id});
+  if(input&&!input.checked)for(const app of apps)new Image().src=`${file(app,{...theme(),[input.name]:input.id})}.webp`;
 });
 }
 </script>

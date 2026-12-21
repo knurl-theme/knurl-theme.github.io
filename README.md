@@ -15,7 +15,7 @@ Clone the app repositories next to this one and run `uv run --with pillow screen
 
 - `docs/screenshots/<accent>-<light|dark>.webp` in the app's repository
 - `docs/screenshots/social.jpg`, for its social preview
-- `<app>/` here, for this page, plus `<app>/readme.webp`: Poster light and dark side by side, for the app's README
+- `<app>/` here, for this page: each picture at 1920 and 960 px wide, and `-full` at 3200 px for the lightbox, plus `<app>/readme.webp`: Poster light and dark side by side, for the app's README
 
 ## Add an app
 
