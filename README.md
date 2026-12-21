@@ -41,7 +41,7 @@ It also writes this page's `favicon.svg`, `favicon.ico` and `icon.png` in Poster
 
 ## Credits
 
-Photos from Unsplash by [Clay Banks](https://unsplash.com/photos/leather-lounge-chair-in-cozy-room-qnYCGP8Xd0g), [Patrick Robert Doyle](https://unsplash.com/photos/white-light-bulb-turned-on-in-a-dark-room-6oGtzpT6-W0), [Steffen Petermann](https://unsplash.com/photos/a-black-lamp-on-a-white-table-next-to-a-green-wall-cGcFrQTQ3Jo), [John Schaidler](https://unsplash.com/photos/yellow-plastic-chair-DgQGKKLaVhY), [Galih Jelih](https://unsplash.com/photos/desk-with-lamp-clock-and-teddy-bear-CpSLo20JAnI), [Luca Onniboni](https://unsplash.com/photos/teal-and-black-typewriter-machine-4v9Kk01mEbY), [Xiangkun ZHU](https://unsplash.com/photos/a-starburst-chandelier-with-colorful-accents-cNmnF5jxOVs), styled with [ASCII Magic](https://www.ascii-magic.com).
+Photos from Unsplash by [Clay Banks](https://unsplash.com/photos/leather-lounge-chair-in-cozy-room-qnYCGP8Xd0g), [Patrick Robert Doyle](https://unsplash.com/photos/white-light-bulb-turned-on-in-a-dark-room-6oGtzpT6-W0), [Steffen Petermann](https://unsplash.com/photos/a-black-lamp-on-a-white-table-next-to-a-green-wall-cGcFrQTQ3Jo), [John Schaidler](https://unsplash.com/photos/yellow-plastic-chair-DgQGKKLaVhY), [Galih Jelih](https://unsplash.com/photos/desk-with-lamp-clock-and-teddy-bear-CpSLo20JAnI), [Luca Onniboni](https://unsplash.com/photos/teal-and-black-typewriter-machine-4v9Kk01mEbY), [Xiangkun ZHU](https://unsplash.com/photos/a-starburst-chandelier-with-colorful-accents-cNmnF5jxOVs), [Bernd Dittrich](https://unsplash.com/photos/vintage-record-player-with-wooden-accents-and-grilles-zmfYr3x_WG0), styled with [ASCII Magic](https://www.ascii-magic.com).
 
 ## License
 
