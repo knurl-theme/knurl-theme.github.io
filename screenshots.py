@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent
 APPS = 'vscode ghostty obsidian zed thymer neovim raycast sublime jetbrains'.split()
 ACCENTS = 'poster brass enamel patina'.split()
 MODES = {'light': ('#e1e1e6', .8, (0, 0, 0, 80)), 'dark': ('#0f0f10', .55, (255, 255, 255, 80))}
-SQUARE = {'thymer': 32}  # captures with square corners, and the radius to round them to
+SQUARE = {}  # captures with square corners, and the radius to round them to
 
 
 def window(app, source, theme, height):
