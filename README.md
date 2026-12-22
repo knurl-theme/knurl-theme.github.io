@@ -15,7 +15,9 @@ Clone the app repositories next to this one and run `uv run --with pillow screen
 
 - `docs/screenshots/<accent>-<light|dark>.webp` in the app's repository
 - `docs/screenshots/social.jpg`, for its social preview
-- `<app>/` here, for this page: each picture at 1920 and 960 px wide, and `-full` at 3200 px for the lightbox, plus `<app>/readme.webp`: Poster light and dark side by side, for the app's README
+- `<app>/` here, for this page: `-full.webp`, the window at its captured pixels on a 16:10 picture built around it, lossless, for the lightbox; `.avif` and `-quarter.avif`, its exact half and quarter, for the grid; and `readme.webp`, Poster light and dark side by side at half size, for the app's README
+
+Text stays sharp because no window pixel is ever resampled by an odd factor: the lightbox shows `-full` one pixel per screen pixel, and the smaller sizes average whole 2×2 and 4×4 blocks. Nothing with text uses 4:2:0 chroma, which smears colored glyph edges: `-full` is lossless and the AVIFs are 4:4:4.
 
 ## Add an app
 

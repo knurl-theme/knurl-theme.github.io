@@ -1,4 +1,5 @@
 """Builds every Knurl screenshot from the sources in each app's repository. See README.md."""
+import math
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageStat
@@ -8,16 +9,20 @@ APPS = 'vscode ghostty obsidian zed thymer neovim raycast sublime jetbrains'.spl
 ACCENTS = 'poster brass enamel patina'.split()
 MODES = {'light': ('#e1e1e6', .8, (0, 0, 0, 80)), 'dark': ('#0f0f10', .55, (255, 255, 255, 80))}
 SQUARE = {}  # captures with square corners, and the radius to round them to
+SHARE = .78  # the window's height on its 16:10 picture
+STEP = (96, 60)  # native pictures are whole steps of 16:10, so a half, a quarter and a third are whole pixels
 
 
-def window(app, source, theme, height):
+def window(app, source, theme, height=None):
+    """The app's window as captured, or resized to height pixels."""
     im = Image.open(source / f'{theme}.webp')
     if app in SQUARE:
         mask = Image.new('L', (im.width * 4, im.height * 4))
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, mask.width - 1, mask.height - 1), SQUARE[app] * 4, 255)
         im = im.convert('RGB')
         im.putalpha(mask.resize(im.size, Image.LANCZOS))
-    return im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
+    im = im.convert('RGBA')
+    return im if height is None else im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
 
 
 def check(source):
@@ -32,8 +37,23 @@ def check(source):
         seen[im.tobytes()] = theme
 
 
-def picture(app, theme, size, share=.78):
-    """The app's window, centered on its photo."""
+def picture(app, theme, size, share=SHARE):
+    """The app's window resized to fit a picture of a fixed size, for previews that need one."""
+    front = window(app, HERE.parent / app / 'docs/screenshots/source', theme, round(size[1] * share))
+    return compose(app, theme, size, front, ((size[0] - front.width) // 2, (size[1] - front.height) // 2))
+
+
+def native(app, theme):
+    """The window pixel for pixel, on a 16:10 picture built around it: no pixel of it is resampled.
+    It sits on a multiple of 4 pixels, so the half and quarter sizes average whole 2x2 and 4x4 blocks."""
+    front = window(app, HERE.parent / app / 'docs/screenshots/source', theme)
+    k = math.ceil(max(front.height / SHARE / STEP[1], front.width / .9 / STEP[0]))
+    size = (STEP[0] * k, STEP[1] * k)
+    return compose(app, theme, size, front, ((size[0] - front.width) // 8 * 4, (size[1] - front.height) // 8 * 4))
+
+
+def compose(app, theme, size, front, at):
+    """front at position at on the app's photo, with a soft shadow and a fine edge."""
     source = HERE.parent / app / 'docs/screenshots/source'
     base, strength, edge = MODES[theme.split('-')[1]]
     (w, h), photo = size, Image.open(source / 'background.jpg')
@@ -41,16 +61,14 @@ def picture(app, theme, size, share=.78):
     photo = photo.resize((round(photo.width * scale), round(photo.height * scale)), Image.LANCZOS)
     x, y = (photo.width - w) // 2, (photo.height - h) // 2
     im = Image.blend(Image.new('RGB', size, base), photo.crop((x, y, x + w, y + h)), strength)
-    front = window(app, source, theme, round(h * share))
-    x, y = (w - front.width) // 2, (h - front.height) // 2
     shape = Image.new('L', size)
-    shape.paste(front.getchannel('A'), (x, y))
+    shape.paste(front.getchannel('A'), at)
     shadow = Image.new('L', size)
-    shadow.paste(front.getchannel('A'), (x, y + round(h * .018)))
+    shadow.paste(front.getchannel('A'), (at[0], at[1] + round(h * .018)))
     im.paste((0, 0, 0), (0, 0), shadow.filter(ImageFilter.GaussianBlur(h * .03)).point(lambda v: v * .4))
     line = shape.filter(ImageFilter.MaxFilter(2 * max(1, round(h / 1000)) + 1))
     im.paste(edge[:3], (0, 0), line.point(lambda v: v * edge[3] // 255))
-    im.paste(front, (x, y), front)
+    im.paste(front, at, front)
     return im
 
 
@@ -58,17 +76,25 @@ for app in sys.argv[1:] or APPS:
     out, site = HERE.parent / app / 'docs/screenshots', HERE / app
     check(out / 'source')
     site.mkdir(exist_ok=True)
-    pair = Image.new('RGB', (3200, 1000))
+    pair = []
     for accent in ACCENTS:
         for mode in MODES:
-            im = picture(app, f'{accent}-{mode}', (3200, 2000))
-            im.save(out / f'{accent}-{mode}.webp', quality=90, method=6)
-            im.resize((1920, 1200), Image.LANCZOS).save(site / f'{accent}-{mode}.webp', quality=82, method=6)
-            im.resize((960, 600), Image.LANCZOS).save(site / f'{accent}-{mode}-960.webp', quality=82, method=6)
-            im.save(site / f'{accent}-{mode}-full.webp', quality=86, method=6)  # the lightbox, 1:1 on a 2x screen
+            theme = f'{accent}-{mode}'
+            picture(app, theme, (3200, 2000)).save(out / f'{theme}.webp', quality=90, method=6)
+            # For this page: the window at its captured pixels for the lightbox, lossless, then exact halves and
+            # quarters for the grid (box filter: each pixel averages a whole block). The grid sizes are AVIF with
+            # full chroma (4:4:4): a quarter of the lossless size, and colored text keeps its edges, unlike 4:2:0.
+            full = native(app, theme)
+            half = full.reduce(2)
+            full.save(site / f'{theme}-full.webp', lossless=True, method=6)
+            half.save(site / f'{theme}.avif', quality=92, subsampling='4:4:4', speed=4)
+            full.reduce(4).save(site / f'{theme}-quarter.avif', quality=92, subsampling='4:4:4', speed=4)
             if accent == 'poster':
-                pair.paste(im.resize((1600, 1000), Image.LANCZOS), (0 if mode == 'light' else 1600, 0))
-    pair.save(site / 'readme.webp', quality=82, method=6)  # Poster light | Poster dark, for the app's README
+                pair.append(half)
+    readme = Image.new('RGB', (pair[0].width * 2, pair[0].height))
+    readme.paste(pair[0], (0, 0))
+    readme.paste(pair[1], (pair[0].width, 0))
+    readme.save(site / 'readme.webp', lossless=True, method=6)  # Poster light | Poster dark, for the app's README
     social = picture(app, 'poster-light', (2560, 1280), .82).resize((1280, 640), Image.LANCZOS)
     social.save(out / 'social.jpg', quality=92)
     if app == 'vscode':
