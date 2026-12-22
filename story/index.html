@@ -120,6 +120,9 @@ img{display:block;width:100%;height:auto}
 @media(max-width:760px){.bake{grid-template-columns:1fr}}
 @media(max-width:420px){.panes{grid-template-columns:1fr}}
 
+
+/* Bakeoff field: flat render, lens and fade baked in */
+.field img{display:block;width:100%;height:auto}
 /* Braun swatches */
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:28px clamp(12px,1.6vw,20px);margin:0;padding:0;list-style:none}
 .swatches li{margin:0;padding:0;font-size:.72rem;line-height:1.4;color:var(--quiet)}
@@ -183,11 +186,15 @@ dialog[data-single] :is(.prev,.next){display:none}
 <figcaption id="nine-caption">Knurl Poster in every app.</figcaption>
 </figure>
 <p>Most of the window is gray, the way most of a Braun radio is, and a single color marks what you act on: keywords, links, buttons and the selection. Knurl has four themes, named after mid-century materials (Poster, Brass, Enamel and Patina), and switching between them changes that one color and nothing else, in light or dark. Underneath, I work out every color in <a href="https://oklch.com">OKLCH</a>, a color space where lightness follows how bright a color looks to your eye, which is what lets every code color sit at the same weight.</p>
-<h2>Taste, with the labels off</h2>
+<h2>Measuring my own taste</h2>
+<figure class="field-fig wide" aria-label="The bakeoff">
+<div class="field"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/bakeoff-grid-dark-1344.webp 1344w, /story/bakeoff-grid-dark-2688.webp 2688w" sizes="(min-width:1100px) 1100px, 100vw"><img src="/story/bakeoff-grid-light-2688.webp" srcset="/story/bakeoff-grid-light-1344.webp 1344w, /story/bakeoff-grid-light-2688.webp 2688w" sizes="(min-width:1100px) 1100px, 100vw" width="2688" height="1441" alt="A dense grid of thousands of tiny code windows, each in a slightly different palette" data-base="bakeoff-grid" data-w="1344,2688" data-title="A dense grid of thousands of tiny code windows, each in a slightly different palette" loading="lazy"></picture></div>
+<figcaption>The bakeoff.</figcaption>
+</figure>
 <p>The color theory gave me a set of fair options. Choosing between them was harder, because I don’t fully trust my own eye. After an hour of looking at grays they all start to look fine, and I know I lean toward whatever I made most recently.</p>
 <p>I hid the names instead. Each round showed the same code twice, side by side, with one small difference, and sometimes the other side was a popular modern theme. I picked the one that read better for contrast, accessibility and feel, and then the next pair came up. I did 600 of these over a lot of long evenings, squinting at differences between grays that most people would call identical and trying to work out why some color combinations felt right to me and others didn’t.</p>
 <figure class="bake">
-<div class="round" role="img" aria-label="Recreated bakeoff round: the same code twice, with Patina’s main color in teal on the left and green on the right, judged on contrast, accessibility and feel">
+<div class="round" role="img" aria-label="A bakeoff round: the same code twice, with Patina’s main color in teal on the left and green on the right, judged on contrast, accessibility and feel">
 <div class="round-top"><strong>A or B?</strong><span>Names hidden</span></div>
 <div class="panes" aria-hidden="true"><pre class="pane teal" data-name="A"><span class="c">// Rank notes by links.</span>
 <span class="k">export function</span> <span class="f">rank</span>(notes: <span class="t">Note</span>[]) {
@@ -205,7 +212,7 @@ dialog[data-single] :is(.prev,.next){display:none}
 <div class="round-foot" aria-hidden="true"><div class="axes"><span>Contrast</span><span>Accessibility</span><span>Feel</span></div><div class="keys"><span>A</span><span>B</span></div></div>
 </div>
 
-<figcaption>How a round looked, recreated: the same code twice, one small difference, names hidden.</figcaption>
+<figcaption>A bakeoff round.</figcaption>
 </figure>
 <p>It didn’t always agree with me. I went in certain that a warm gray would feel more mid-century, and with the labels off I picked neutral gray 58 times out of 63. Patina began as teal, a color I’ve never liked, and I was glad to see green beat it almost every time.</p>
 <h2>Checking against Braun</h2>
@@ -247,7 +254,7 @@ const sources=(img,{accent,mode})=>{
   const [small,large]=d.w.split(','),base=`/story/${d.base}-${mode}`;
   return{srcset:`${base}-${small}.webp ${small}w, ${base}-${large}.webp ${large}w`,src:`${base}-${large}.webp`,big:`${base}-${large}.webp`};
 };
-const imgs=[...document.querySelectorAll('.shot img')];
+const imgs=[...document.querySelectorAll('.shot img, img[data-base]')];
 const label=(img,t)=>img.dataset.app?`${img.dataset.title} in Knurl ${name(img.dataset.accent||t.accent)} ${name(t.mode)}`:img.dataset.title;
 const show=()=>{
   const now=theme();
