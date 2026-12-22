@@ -42,3 +42,8 @@ img{display:block;width:100%;height:auto;border-radius:10px;background:light-dar
 .shot:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 @media(max-width:620px){.tools,form,fieldset{width:100%}fieldset div{display:grid;grid-template-columns:1fr 1fr}.mode span{justify-content:center}}
 @media(forced-colors:active){label i,input:checked+span{forced-color-adjust:none}input:checked+span{background:Highlight;color:HighlightText}}
+/* Crossfades for a new mode or accent (theme-script.ts) and between lightbox pictures (Gallery.tsx): the
+   browser's own root crossfade, at each one's pace. Clicks go through to the page while one runs. */
+::view-transition{pointer-events:none}
+:root[data-vt=mode]::view-transition-old(root),:root[data-vt=mode]::view-transition-new(root){animation-duration:300ms;animation-timing-function:ease-out}
+:root[data-vt=accent]::view-transition-old(root),:root[data-vt=accent]::view-transition-new(root){animation-duration:220ms;animation-timing-function:ease-out}

@@ -58,18 +58,21 @@ function prerender(): Plugin {
   };
 }
 
-export default defineConfig(({ isSsrBuild }) => ({
-  // In the browser React is Preact's compat layer, a tenth of its size. Prerendering uses React.
+export default defineConfig({
+  // React is Preact's compat layer, a tenth of its size, in the browser and when prerendering,
+  // so the prerendered figures are exactly what the browser hydrates. Ramka is bundled into the
+  // prerenderer so it gets Preact too.
   resolve: {
-    alias: isSsrBuild
-      ? []
-      : [
-          { find: /^react-dom\/client$/, replacement: 'preact/compat/client' },
-          { find: /^react-dom$/, replacement: 'preact/compat' },
-          { find: /^react$/, replacement: 'preact/compat' },
-          { find: /^react\/jsx-runtime$/, replacement: 'preact/jsx-runtime' },
-        ],
+    alias: [
+      { find: /^react-dom\/client$/, replacement: 'preact/compat/client' },
+      { find: /^react-dom\/server$/, replacement: 'preact/compat/server' },
+      { find: /^react-dom$/, replacement: 'preact/compat' },
+      { find: /^react$/, replacement: 'preact/compat' },
+      { find: /^react\/jsx-runtime$/, replacement: 'preact/jsx-runtime' },
+      { find: /^react\/jsx-dev-runtime$/, replacement: 'preact/jsx-dev-runtime' },
+    ],
   },
+  ssr: { noExternal: ['@ramka/react'] },
   appType: 'mpa',
   plugins: [react(), sizes(), prerender()],
   // The CSS ships as written: it targets current browsers (light-dark(), :has()), which a
@@ -84,4 +87,4 @@ export default defineConfig(({ isSsrBuild }) => ({
       },
     },
   },
-}));
+});

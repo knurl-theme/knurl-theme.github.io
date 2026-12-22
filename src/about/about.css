@@ -27,7 +27,12 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50
 label{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 input{position:absolute;opacity:0;inset:0;margin:0}
 label span{display:grid;place-items:center;min-width:40px;min-height:40px;padding-inline:10px;border-radius:7px;color:var(--quiet);font-size:.78rem}
-.accent label span{padding:0}
+.accent label span,.mode label span{padding:0}
+/* The compact picker is dots: the accents, and white and black for the modes, each ringed so it shows on its own color.
+   The input reaches 2px past the 40px dot button, for a 44px tap target. */
+fieldset input{inset:-2px}
+.mode label i{background:#fff;box-shadow:inset 0 0 0 1px rgb(128 128 128/.6)}
+.mode label:last-child i{background:#000}
 label i{width:12px;height:12px;border-radius:50%;background:var(--c)}
 label b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 input:checked+span{background:var(--raised);color:var(--ink)}
@@ -41,9 +46,11 @@ article>.wide{grid-column:wide}
 .head{grid-column:wide;padding-block:clamp(80px,13vw,184px) clamp(48px,7vw,88px)}
 h1{margin:0;color:var(--ink);font-weight:500;font-size:clamp(2rem,1.5rem + 1.4vw,2.6rem);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
 .lede{max-width:var(--measure);margin:clamp(20px,2.5vw,28px) 0 0;color:var(--quiet);font-size:1.1rem;line-height:1.6;text-wrap:pretty}
-.knurl{height:16px;margin-block:0 clamp(48px,7vw,88px);background:repeating-linear-gradient(45deg,var(--rule) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,var(--rule) 0 1px,transparent 1px 7px);position:relative}
-.knurl.end{margin-block:clamp(56px,8vw,96px) 0}
-.knurl.end::after{content:"";position:absolute;right:12%;top:50%;width:10px;height:10px;background:var(--fill);translate:0 -50%;rotate:45deg}
+/* The knurled rule (About.tsx's Rule) spans the page so its left edge is at 0 and its center lands on a whole pixel,
+   then is clipped to the wide column, which sits in the middle of the page. */
+article>.knurl{grid-column:full;position:relative;height:16px;margin-block:0 clamp(48px,7vw,88px);overflow:clip;clip-path:inset(0 max(var(--gutter),(100% - var(--measure) - 24rem)/2))}
+.knurl svg{position:absolute;top:0;left:round(down,50%,1px);margin-left:-2000px;display:block}
+article>.knurl.end{margin-block:clamp(56px,8vw,96px) 0}
 .lede2{margin:0 0 clamp(56px,8vw,96px);grid-column:wide;max-width:var(--measure);color:var(--quiet);font-size:1.1rem;line-height:1.6;text-wrap:pretty}
 h2{margin:2.8em 0 0;color:var(--ink);font-weight:500;font-size:1.3rem;line-height:1.25;letter-spacing:0;text-wrap:balance}
 p,ul,article>pre{margin:1em 0 0}
@@ -96,11 +103,12 @@ img{display:block;width:100%;height:auto}
    the middle (--d) and its srcset has exactly that width at 1x, 2x and 3x. CSS 3D turns each tile by its offset
    (--x, --y) and sets the edges back; the two middle tiles stay flat, so they stay pixel-sharp. The outer ring fades
    into the page (the mask sits on the wrapper). Every tile is painted in its own paper color, so a late image never
-   leaves a hole. Static, no animation. */
+   leaves a hole. Static, no animation. The tiles set back sit behind the grid's own plane in 3D, so only the
+   tiles take clicks, never the grid. */
 article>.bleed{grid-column:full}
 .bowl{--base:216px;--gap:10px;--k:1;display:flex;justify-content:center;overflow:clip;padding-block:24px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 50%,transparent 100%)}
-.bulge{display:grid;grid-template-columns:repeat(9,auto);place-items:center;gap:var(--gap);flex:none;perspective:1400px;transform-style:preserve-3d}
-.bulge .tile{width:round(calc(var(--base) * (1 - .18 * var(--d))),1px);background:var(--paper);backface-visibility:hidden;transform:rotateY(calc(var(--x) * 18deg * var(--k))) rotateX(calc(var(--y) * -14deg * var(--k))) translateZ(calc((var(--x) * var(--x) + var(--y) * var(--y)) / -2 * 60px * var(--k)))}
+.bulge{pointer-events:none;display:grid;grid-template-columns:repeat(9,auto);place-items:center;gap:var(--gap);flex:none;perspective:1400px;transform-style:preserve-3d}
+.bulge .tile{pointer-events:auto;width:round(calc(var(--base) * (1 - .18 * var(--d))),1px);background:var(--paper);backface-visibility:hidden;transform:rotateY(calc(var(--x) * 18deg * var(--k))) rotateX(calc(var(--y) * -14deg * var(--k))) translateZ(calc((var(--x) * var(--x) + var(--y) * var(--y)) / -2 * 60px * var(--k)))}
 .bulge .tile.center{transform:none}
 .bulge .tile img{display:block;width:100%;height:auto;border-radius:0;background:var(--paper);box-shadow:0 0 0 1px var(--track)}
 @media(max-width:1199px){.bowl{--base:clamp(140px,18vw,216px)}}
@@ -116,3 +124,8 @@ article>.bleed{grid-column:full}
 .swatches span:not(.chip){display:block}
 .de{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 @media(forced-colors:active){label i,.chip,.meter span{forced-color-adjust:none}input:checked+span{background:Highlight;color:HighlightText}}
+/* Crossfades for a new mode or accent (theme-script.ts) and between lightbox pictures (Gallery.tsx): the
+   browser's own root crossfade, at each one's pace. Clicks go through to the page while one runs. */
+::view-transition{pointer-events:none}
+:root[data-vt=mode]::view-transition-old(root),:root[data-vt=mode]::view-transition-new(root){animation-duration:300ms;animation-timing-function:ease-out}
+:root[data-vt=accent]::view-transition-old(root),:root[data-vt=accent]::view-transition-new(root){animation-duration:220ms;animation-timing-function:ease-out}
