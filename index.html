@@ -48,6 +48,8 @@ a:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 input:focus-visible+span{outline:2px solid var(--link);outline-offset:-2px}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:clamp(32px,4vw,56px) clamp(20px,2.5vw,32px);padding-bottom:clamp(40px,6vw,88px)}
 img{display:block;width:100%;height:auto;border-radius:10px;background:light-dark(#e1e1e1,#0f0f0f)}
+/* Whole pixels: a width in steps of 8 keeps the 16:10 height whole too */
+.shot img{width:round(down,100%,8px)}
 .links{display:flex;gap:4px;margin-top:12px}
 .links a{display:flex;align-items:center;min-height:44px}
 .install{padding-inline:18px;border-radius:8px;background:var(--fill);color:#fff;text-decoration:none;font-weight:500}
@@ -58,16 +60,18 @@ img{display:block;width:100%;height:auto;border-radius:10px;background:light-dar
 .shot{display:block;width:100%;padding:0;border:0;border-radius:10px;background:none;cursor:zoom-in}
 .shot:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 html:has(dialog[open]){overflow:hidden}
-dialog{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:56px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border:0;background:var(--bg);color:var(--body)}
-dialog[open]{display:grid;place-items:center;align-content:center;gap:12px}
+dialog{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--body);overflow:hidden}
+dialog[open]{display:grid;grid-template-rows:56px 1fr}
 dialog::backdrop{background:var(--bg)}
-dialog img{width:min(100%,1600px,(100dvh - 120px)*1.6);aspect-ratio:16/10}
-dialog p{margin:0;color:var(--quiet);font-size:14px}
+/* The lightbox shows each picture pixel for pixel on the screen, at a whole-pixel place; it scrolls when bigger */
+.stage{overflow:auto;overscroll-behavior:contain}
+dialog img{max-width:none;border-radius:0;background:none}
+dialog p{margin:0;padding-inline:max(16px,env(safe-area-inset-left)) 64px;align-self:center;color:var(--quiet);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 dialog button{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:var(--track);color:var(--ink);font:inherit;font-size:22px;line-height:1;cursor:pointer}
 dialog button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .close{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right))}
 .prev,.next{top:50%;translate:0 -50%}.prev{left:max(6px,env(safe-area-inset-left))}.next{right:max(6px,env(safe-area-inset-right))}
-@media(max-width:620px){.prev,.next{top:auto;bottom:max(6px,env(safe-area-inset-bottom));translate:none}dialog{padding-bottom:64px}}
+@media(max-width:620px){.prev,.next{top:auto;bottom:max(6px,env(safe-area-inset-bottom));translate:none}}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:fade .15s ease-out}@keyframes fade{from{opacity:0}}}
 @media(max-width:620px){form,fieldset{width:100%}fieldset div{display:grid;grid-template-columns:1fr 1fr}.mode span{justify-content:center}}
 @media(forced-colors:active){label i,input:checked+span{forced-color-adjust:none}input:checked+span{background:Highlight;color:HighlightText}}
@@ -90,62 +94,62 @@ dialog button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 </form>
 </header>
 <main>
-<article id="vscode">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="vscode/poster-dark-960.webp 960w, vscode/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="vscode/poster-light.webp" srcset="vscode/poster-light-960.webp 960w, vscode/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster"></picture></button>
+<article id="vscode" data-width="3264">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="vscode/poster-dark-quarter.avif 816w, vscode/poster-dark.avif 1632w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw"><img src="vscode/poster-light.avif" srcset="vscode/poster-light-quarter.avif 816w, vscode/poster-light.avif 1632w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw" width="1632" height="1020" alt="Visual Studio Code in Knurl Poster"></picture></button>
 <h2>Visual Studio Code</h2>
 <p>A code editor for almost any language.</p>
 <div class="links"><a class="install" href="https://marketplace.visualstudio.com/items?itemName=knurl-theme.knurl" aria-label="Install Visual Studio Code">Install</a><a class="source" href="https://github.com/knurl-theme/vscode" aria-label="Visual Studio Code source">Source</a></div>
 </article>
-<article id="ghostty">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="ghostty/poster-dark-960.webp 960w, ghostty/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="ghostty/poster-light.webp" srcset="ghostty/poster-light-960.webp 960w, ghostty/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Ghostty in Knurl Poster"></picture></button>
+<article id="ghostty" data-width="3072">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="ghostty/poster-dark-quarter.avif 768w, ghostty/poster-dark.avif 1536w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw"><img src="ghostty/poster-light.avif" srcset="ghostty/poster-light-quarter.avif 768w, ghostty/poster-light.avif 1536w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw" width="1536" height="960" alt="Ghostty in Knurl Poster"></picture></button>
 <h2>Ghostty</h2>
 <p>A terminal for Mac and Linux.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/ghostty#install" aria-label="Install Ghostty">Install</a><a class="source" href="https://github.com/knurl-theme/ghostty" aria-label="Ghostty source">Source</a></div>
 </article>
-<article id="obsidian">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="obsidian/poster-dark-960.webp 960w, obsidian/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="obsidian/poster-light.webp" srcset="obsidian/poster-light-960.webp 960w, obsidian/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Obsidian in Knurl Poster"></picture></button>
+<article id="obsidian" data-width="3264">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="obsidian/poster-dark-quarter.avif 816w, obsidian/poster-dark.avif 1632w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw"><img src="obsidian/poster-light.avif" srcset="obsidian/poster-light-quarter.avif 816w, obsidian/poster-light.avif 1632w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw" width="1632" height="1020" alt="Obsidian in Knurl Poster"></picture></button>
 <h2>Obsidian</h2>
 <p>A notes app for linked Markdown files.</p>
 <div class="links"><a class="install" href="https://community.obsidian.md/themes/knurl" aria-label="Install Obsidian">Install</a><a class="source" href="https://github.com/knurl-theme/obsidian" aria-label="Obsidian source">Source</a></div>
 </article>
-<article id="zed">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="zed/poster-dark-960.webp 960w, zed/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="zed/poster-light.webp" srcset="zed/poster-light-960.webp 960w, zed/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Zed in Knurl Poster" loading="lazy"></picture></button>
+<article id="zed" data-width="4512">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="zed/poster-dark-quarter.avif 1128w, zed/poster-dark.avif 2256w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw"><img src="zed/poster-light.avif" srcset="zed/poster-light-quarter.avif 1128w, zed/poster-light.avif 2256w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw" width="2256" height="1410" alt="Zed in Knurl Poster" loading="lazy"></picture></button>
 <h2>Zed</h2>
 <p>A code editor for writing code together.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/zed#install" aria-label="Install Zed">Install</a><a class="source" href="https://github.com/knurl-theme/zed" aria-label="Zed source">Source</a></div>
 </article>
-<article id="thymer">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="thymer/poster-dark-960.webp 960w, thymer/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="thymer/poster-light.webp" srcset="thymer/poster-light-960.webp 960w, thymer/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Thymer in Knurl Poster" loading="lazy"></picture></button>
+<article id="thymer" data-width="3360">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="thymer/poster-dark-quarter.avif 840w, thymer/poster-dark.avif 1680w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw"><img src="thymer/poster-light.avif" srcset="thymer/poster-light-quarter.avif 840w, thymer/poster-light.avif 1680w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw" width="1680" height="1050" alt="Thymer in Knurl Poster" loading="lazy"></picture></button>
 <h2>Thymer</h2>
 <p>A planner for notes and tasks.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/thymer#install" aria-label="Install Thymer">Install</a><a class="source" href="https://github.com/knurl-theme/thymer" aria-label="Thymer source">Source</a></div>
 </article>
-<article id="neovim">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="neovim/poster-dark-960.webp 960w, neovim/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="neovim/poster-light.webp" srcset="neovim/poster-light-960.webp 960w, neovim/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Neovim in Knurl Poster" loading="lazy"></picture></button>
+<article id="neovim" data-width="2976">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="neovim/poster-dark-quarter.avif 744w, neovim/poster-dark.avif 1488w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw"><img src="neovim/poster-light.avif" srcset="neovim/poster-light-quarter.avif 744w, neovim/poster-light.avif 1488w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw" width="1488" height="930" alt="Neovim in Knurl Poster" loading="lazy"></picture></button>
 <h2>Neovim</h2>
 <p>A text editor for the terminal.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/neovim#install" aria-label="Install Neovim">Install</a><a class="source" href="https://github.com/knurl-theme/neovim" aria-label="Neovim source">Source</a></div>
 </article>
-<article id="raycast">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="raycast/poster-dark-960.webp 960w, raycast/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="raycast/poster-light.webp" srcset="raycast/poster-light-960.webp 960w, raycast/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Raycast in Knurl Poster" loading="lazy"></picture></button>
+<article id="raycast" data-width="2016">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="raycast/poster-dark-quarter.avif 504w, raycast/poster-dark.avif 1008w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw"><img src="raycast/poster-light.avif" srcset="raycast/poster-light-quarter.avif 504w, raycast/poster-light.avif 1008w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw" width="1008" height="630" alt="Raycast in Knurl Poster" loading="lazy"></picture></button>
 <h2>Raycast</h2>
 <p>A launcher for Mac and Windows.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/raycast#install" aria-label="Install Raycast">Install</a><a class="source" href="https://github.com/knurl-theme/raycast" aria-label="Raycast source">Source</a></div>
 </article>
-<article id="sublime">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="sublime/poster-dark-960.webp 960w, sublime/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="sublime/poster-light.webp" srcset="sublime/poster-light-960.webp 960w, sublime/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="Sublime Text in Knurl Poster" loading="lazy"></picture></button>
+<article id="sublime" data-width="4512">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="sublime/poster-dark-quarter.avif 1128w, sublime/poster-dark.avif 2256w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw"><img src="sublime/poster-light.avif" srcset="sublime/poster-light-quarter.avif 1128w, sublime/poster-light.avif 2256w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw" width="2256" height="1410" alt="Sublime Text in Knurl Poster" loading="lazy"></picture></button>
 <h2>Sublime Text</h2>
 <p>A code editor that opens fast. The same themes work in bat and delta.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/sublime#sublime-text" aria-label="Install Sublime Text">Install</a><a class="source" href="https://github.com/knurl-theme/sublime" aria-label="Sublime Text source">Source</a></div>
 </article>
-<article id="jetbrains">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="jetbrains/poster-dark-960.webp 960w, jetbrains/poster-dark.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw"><img src="jetbrains/poster-light.webp" srcset="jetbrains/poster-light-960.webp 960w, jetbrains/poster-light.webp 1920w" sizes="(min-width:1100px) 50vw, 100vw" width="1920" height="1200" alt="IntelliJ IDEA in Knurl Poster" loading="lazy"></picture></button>
+<article id="jetbrains" data-width="4128">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="jetbrains/poster-dark-quarter.avif 1032w, jetbrains/poster-dark.avif 2064w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw"><img src="jetbrains/poster-light.avif" srcset="jetbrains/poster-light-quarter.avif 1032w, jetbrains/poster-light.avif 2064w" sizes="(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw" width="2064" height="1290" alt="IntelliJ IDEA in Knurl Poster" loading="lazy"></picture></button>
 <h2>JetBrains IDEs</h2>
 <p>IntelliJ IDEA, PyCharm, WebStorm and the rest of the family.</p>
 <div class="links"><a class="install" href="https://github.com/knurl-theme/jetbrains#install" aria-label="Install for JetBrains IDEs">Install</a><a class="source" href="https://github.com/knurl-theme/jetbrains" aria-label="JetBrains IDEs source">Source</a></div>
 </article>
 </main>
-<dialog aria-label="Screenshot"><img alt="" width="1600" height="1000"><p aria-live="polite"></p><button class="close" type="button" aria-label="Close">×</button><button class="prev" type="button" aria-label="Previous theme">‹</button><button class="next" type="button" aria-label="Next theme">›</button></dialog>
+<dialog aria-label="Screenshot"><p aria-live="polite"></p><div class="stage"><img alt=""></div><button class="close" type="button" aria-label="Close">×</button><button class="prev" type="button" aria-label="Previous theme">‹</button><button class="next" type="button" aria-label="Next theme">›</button></dialog>
 <script>
 {
 const form=document.querySelector('form'),root=document.documentElement,dark=matchMedia('(prefers-color-scheme:dark)');
@@ -159,8 +163,9 @@ const show=()=>{
   for(const app of apps){
     const img=app.querySelector('img');
     const base=file(app,now);
-    app.querySelector('source').srcset=img.srcset=`${base}-960.webp 960w, ${base}.webp 1920w`;
-    img.src=`${base}.webp`;
+    const w=app.dataset.width;
+    app.querySelector('source').srcset=img.srcset=`${base}-quarter.avif ${w/4}w, ${base}.avif ${w/2}w`;
+    img.src=`${base}.avif`;
     img.alt=`${app.querySelector('h2').textContent} in Knurl ${now.accent[0].toUpperCase()+now.accent.slice(1)} ${now.mode==='dark'?'Dark':'Light'}`;
   }
 };
@@ -169,16 +174,24 @@ const follow=()=>{document.getElementById(localStorage.mode||(dark.matches?'dark
 follow();
 dark.addEventListener('change',follow);
 form.addEventListener('change',e=>{localStorage[e.target.name]=e.target.id;show()});
-const box=document.querySelector('dialog'),big=box.querySelector('img'),caption=box.querySelector('p');
+const box=document.querySelector('dialog'),stage=box.querySelector('.stage'),big=box.querySelector('img'),caption=box.querySelector('p');
 const themes=['poster','brass','enamel','patina'].flatMap(accent=>['light','dark'].map(mode=>({accent,mode})));
 const name=s=>s[0].toUpperCase()+s.slice(1);
 let opener,app,at;
 const view=i=>{
   at=(i+themes.length)%themes.length;
   const t=themes[at],base=file(app,t),title=app.querySelector('h2').textContent;
-  big.src=`${base}.webp`;
   big.alt=`${title} in Knurl ${name(t.accent)} ${name(t.mode)}`;
   caption.textContent=`${big.alt}, ${at+1} of ${themes.length}`;
+  // -full is the window at its captured pixels (2x); 1x screens get the exact half. Either is shown at one
+  // picture pixel per screen pixel: the sizes are whole steps of 96x60, so dividing by 1, 1.5, 2 or 3 stays whole.
+  const dpr=devicePixelRatio,sharp=dpr>=1.5,px=app.dataset.width/(sharp?1:2);
+  const w=Number.isInteger(px/dpr)?px/dpr:Math.round(px/dpr/8)*8,h=w*10/16;
+  big.style.width=`${w}px`;big.style.height=`${h}px`;
+  big.style.margin=`${Math.max(16,Math.floor((stage.clientHeight-h)/2))}px ${Math.max(16,Math.floor((stage.clientWidth-w)/2))}px`;
+  stage.scrollTo(Math.floor((stage.scrollWidth-stage.clientWidth)/2),Math.floor((stage.scrollHeight-stage.clientHeight)/2));
+  big.src=`${base}.avif`;
+  if(!sharp)return;
   const full=new Image();
   full.src=`${base}-full.webp`;
   full.decode().then(()=>{if(at===themes.indexOf(t)&&box.open)big.src=full.src},()=>{});
@@ -186,12 +199,13 @@ const view=i=>{
 for(const shot of document.querySelectorAll('.shot'))shot.addEventListener('click',()=>{
   opener=shot;app=shot.closest('article');
   const now=theme();
-  view(themes.findIndex(t=>t.accent===now.accent&&t.mode===now.mode));
   box.showModal();
+  view(themes.findIndex(t=>t.accent===now.accent&&t.mode===now.mode));
 });
 box.addEventListener('close',()=>opener?.focus());
+addEventListener('resize',()=>{if(box.open)view(at)});
 box.addEventListener('click',e=>{
-  if(e.target===box||e.target.matches('.close'))box.close();
+  if(e.target===box||e.target===stage||e.target.matches('.close'))box.close();
   else if(e.target.matches('.prev'))view(at-1);
   else if(e.target.matches('.next'))view(at+1);
 });
@@ -203,13 +217,13 @@ let touch;
 box.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
 box.addEventListener('touchmove',e=>{if(e.touches.length>1)touch=null},{passive:true});
 box.addEventListener('touchend',e=>{
-  if(!touch||(visualViewport?.scale??1)>1.01)return;
+  if(!touch||(visualViewport?.scale??1)>1.01||stage.scrollWidth>stage.clientWidth)return;
   const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)view(dx<0?at+1:at-1);
 });
 form.addEventListener('pointerover',e=>{
   const input=e.target.closest('label')?.control;
-  if(input&&!input.checked)for(const app of apps)new Image().src=`${file(app,{...theme(),[input.name]:input.id})}.webp`;
+  if(input&&!input.checked)for(const app of apps)new Image().src=`${file(app,{...theme(),[input.name]:input.id})}.avif`;
 });
 }
 </script>
