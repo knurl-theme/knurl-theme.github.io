@@ -58,7 +58,7 @@ input:focus-visible+span{outline:2px solid var(--link);outline-offset:-2px}
 article{display:grid;grid-template-columns:[full-start] minmax(var(--gutter),1fr) [wide-start] minmax(0,12rem) [text-start] min(var(--measure),100% - 2*var(--gutter)) [text-end] minmax(0,12rem) [wide-end] minmax(var(--gutter),1fr) [full-end];padding-bottom:clamp(64px,10vw,140px)}
 article>*{grid-column:text}
 article>.wide{grid-column:wide}
-.head{grid-column:wide;padding-block:clamp(80px,13vw,184px) clamp(20px,2.5vw,28px)}
+.head{grid-column:wide;padding-block:clamp(80px,13vw,184px) clamp(48px,7vw,88px)}
 h1{margin:0;color:var(--ink);font-weight:500;font-size:clamp(2rem,1.5rem + 1.4vw,2.6rem);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
 .lede{max-width:var(--measure);margin:clamp(20px,2.5vw,28px) 0 0;color:var(--quiet);font-size:1.1rem;line-height:1.6;text-wrap:pretty}
 .knurl{height:16px;margin-block:0 clamp(48px,7vw,88px);background:repeating-linear-gradient(45deg,var(--rule) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,var(--rule) 0 1px,transparent 1px 7px);position:relative}
@@ -121,7 +121,7 @@ img{display:block;width:100%;height:auto}
 @media(max-width:420px){.panes{grid-template-columns:1fr}}
 
 /* Braun swatches */
-.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:28px clamp(12px,1.6vw,20px);margin:0;padding:0;list-style:none}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:28px clamp(12px,1.6vw,20px);margin:0;padding:0;list-style:none}
 .swatches li{margin:0;padding:0;font-size:.72rem;line-height:1.4;color:var(--quiet)}
 .chip{display:block;aspect-ratio:2/1;margin-bottom:10px;border-radius:4px;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);box-shadow:inset 0 0 0 1px light-dark(rgb(0 0 0/.06),rgb(255 255 255/.04))}
 .swatches b{display:block;color:var(--body);font-weight:400;font-size:.75rem}
@@ -163,9 +163,8 @@ dialog[data-single] :is(.prev,.next){display:none}
 <article>
 <header class="head">
 <h1>Measuring my own taste</h1>
-<p class="lede">I wanted my screen to feel like a Braun radio: gray and white, quiet, with color where it means something, like the power button. Not louder. Calmer, and the same in every app I open.</p>
+<p class="lede">I wanted a theme that could be a calm, standard place across all my apps. I had a Braun radio in mind, gray and white and quiet, with color where it means something, like the power button. I also wanted that calm everywhere I look, so moving from the editor to the terminal to my notes would never change the mood. That became Knurl, four color themes named after mid-century materials, each in light and dark.</p>
 </header>
-<p class="lede2">That turned into Knurl, four color themes named after mid-century materials. Poster, Brass, Enamel and Patina, each in light and dark.</p>
 <div class="knurl wide" role="presentation"></div>
 <figure class="wide">
 <div class="nine">
@@ -182,11 +181,11 @@ dialog[data-single] :is(.prev,.next){display:none}
 <figcaption id="nine-caption">Knurl Poster in every app.</figcaption>
 </figure>
 <h2>Gray first</h2>
-<p>Most of the window is gray. One color takes the keywords, links, buttons and selection, and that color is the whole difference between the four themes. Poster is the vermilion of a print in two colors. Brass is a warm ochre. Enamel is blue, like a painted sign. Patina is the green that copper turns.</p>
-<p>The type is Geist, and code is in Geist Mono.</p>
+<p>Most of the window stays gray, and one color carries the keywords, links, buttons and selection. Switching themes changes that one color and leaves the rest alone. Each theme takes its name from a material with that color, so Poster is the vermilion of a print in two inks, and Patina is the green that copper turns with time. Brass is a warm ochre, and Enamel has the blue of a painted sign. For type I use Geist in the interface and Geist Mono for code.</p>
 <h2>Not trusting my eye</h2>
-<p>Picking grays is strange work. After an hour they all look fine, and I end up choosing whatever I saw last, or whatever I’d already decided I wanted.</p>
-<p>I took the names off. Each round put two versions of the same code side by side, with one small difference between them and nothing to say which was which. Sometimes the other side was a popular modern theme. I looked at contrast, accessibility and feel, picked one, and the next pair came up. I did that 600 times. It took a long time.</p>
+<p>The colors came out of a long run of blind rounds. After an hour of looking at grays they all start to look fine to me, and I end up picking what I saw last or what I had already made up my mind about.</p>
+<p>Each round put two versions of the same code side by side, with the names hidden and one small change between them. Sometimes the other side was a popular modern theme. I picked the one that did better on contrast, accessibility and feel, and then the next pair came up.</p>
+<p>I did that 600 times, over long and exacting evenings. Most of the time went into telling apart grays that were nearly the same, and into trying to work out why some color pairs and some syntax spoke to me while others left me cold.</p>
 <figure class="bake">
 <div class="round" role="img" aria-label="Recreated bakeoff round: the same code twice, with Patina’s main color in teal on the left and green on the right, judged on contrast, accessibility and feel">
 <div class="round-top"><strong>A or B?</strong><span>Names hidden</span></div>
@@ -208,9 +207,10 @@ dialog[data-single] :is(.prev,.next){display:none}
 
 <figcaption>How a round looked, recreated: the same code twice, one small difference, names hidden.</figcaption>
 </figure>
-<p>The round I remember is the gray. I was sure a warm gray would feel more mid-century, like old plastic that has spent years in the sun. Neutral gray won 58 times out of 63. That was my own taste, with the labels off, telling me I was wrong.</p>
+<p>The result I remember best is the gray. I was sure a warm gray would feel more mid-century, like old plastic that has sat in the sun for years. Neutral gray won 58 times out of 63, which was my own taste, with the labels off, telling me I was wrong.</p>
+<p>Patina went the other way. It started out teal, a color I can’t stand, and green won 11 of 12 rounds against it, so that one felt less like a surprise and more like a relief.</p>
 <h2>Equal weight</h2>
-<p>Two colors that look alike in strength in a hex picker often aren’t on screen. A yellow glows and a blue sinks. Knurl works out every color in <a href="https://oklch.com">OKLCH</a>, a color space where lightness is close to how bright a color looks, so the code colors can all sit at the same weight. Nothing shouts, and the shape of the code comes through.</p>
+<p>Two colors can look as strong as each other in a hex picker and still act differently on screen, where a yellow glows and a blue sinks. Knurl works out every color in <a href="https://oklch.com">OKLCH</a>, where lightness is close to how bright a color looks to you. That lets all the code colors sit at the same weight, so what you notice is the shape of the code and not one loud word.</p>
 <figure class="wide">
 <div class="four">
 <button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/poster-dark-960.webp 960w, /vscode/poster-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/poster-light.webp" srcset="/vscode/poster-light-960.webp 960w, /vscode/poster-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster" data-app="vscode" data-title="Visual Studio Code" data-accent="poster" loading="lazy"></picture></button>
@@ -221,44 +221,23 @@ dialog[data-single] :is(.prev,.next){display:none}
 <figcaption>One VS Code window in all four themes.</figcaption>
 </figure>
 <h2>What Braun had already done</h2>
-<p>Afterward I wanted to know if “mid-century” meant more than a mood. I sampled photos of Braun products and Dieter Rams’s color swatches and laid them next to Knurl.</p>
+<p>Afterward I wanted to know if “mid-century” meant more than a mood. I sampled colors from photos of Braun products and Dieter Rams’s swatches, and laid them next to Knurl’s colors.</p>
 <figure class="wide">
-<ul class="swatches" aria-label="Braun and RAL samples next to the nearest Knurl colors">
-<li><span class="chip" style="--a:#e7e5e2;--b:#e1e1e1"></span><b>SK 4 control panel</b><span>gray-91</span><span class="de">ΔE 0.014</span></li>
-<li><span class="chip" style="--a:#eeebe5;--b:#ebebeb"></span><b>SK 55 body</b><span>gray-94</span><span class="de">ΔE 0.009</span></li>
-<li><span class="chip" style="--a:#eaebe5;--b:#ebebeb"></span><b>T 3 body</b><span>gray-94</span><span class="de">ΔE 0.008</span></li>
-<li><span class="chip" style="--a:#ebece6;--b:#ebebeb"></span><b>PS 2 body</b><span>gray-94</span><span class="de">ΔE 0.008</span></li>
-<li><span class="chip" style="--a:#dbdcd7;--b:#e1e1e1"></span><b>RT 20 body</b><span>gray-91</span><span class="de">ΔE 0.019</span></li>
-<li><span class="chip" style="--a:#dbdbcf;--b:#d4d4d4"></span><b>DR06 panel</b><span>gray-87</span><span class="de">ΔE 0.024</span></li>
-<li><span class="chip" style="--a:#babdbc;--b:#bababa"></span><b>SK 4 deck plate</b><span>gray-79</span><span class="de">ΔE 0.008</span></li>
-<li><span class="chip" style="--a:#d2d4d1;--b:#d4d4d4"></span><b>T 3 grille</b><span>gray-87</span><span class="de">ΔE 0.005</span></li>
-<li><span class="chip" style="--a:#9f9e99;--b:#a1a1a1"></span><b>SK 55 grille</b><span>gray-71</span><span class="de">ΔE 0.013</span></li>
-<li><span class="chip" style="--a:#817978;--b:#808080"></span><b>audio 2 speaker</b><span>gray-60</span><span class="de">ΔE 0.020</span></li>
-<li><span class="chip" style="--a:#a6734c;--b:#a16812"></span><b>SK 4 elm end</b><span>brass button</span><span class="de">ΔE 0.051</span></li>
-<li><span class="chip" style="--a:#a67d68;--b:#868686"></span><b>SK 55 wood end</b><span>gray-62</span><span class="de">ΔE 0.060</span></li>
-<li><span class="chip" style="--a:#997446;--b:#a16812"></span><b>RT 20 wood top</b><span>brass button</span><span class="de">ΔE 0.043</span></li>
-<li><span class="chip" style="--a:#bc3a17;--b:#aa4900"></span><b>PS 2 record label</b><span>signal orange light</span><span class="de">ΔE 0.045</span></li>
-<li><span class="chip" style="--a:#ed8008;--b:#fa8c52"></span><b>DR06 ED8008 orange</b><span>signal orange dark</span><span class="de">ΔE 0.053</span></li>
-<li><span class="chip" style="--a:#ed3f1c;--b:#d05a00"></span><b>DR06 ED3F1C vermilion</b><span>cursor</span><span class="de">ΔE 0.068</span></li>
-<li><span class="chip" style="--a:#bf1b1b;--b:#cd1526"></span><b>DR06 BF1B1B red</b><span>signal red light</span><span class="de">ΔE 0.030</span></li>
-<li><span class="chip" style="--a:#736b1e;--b:#7f5d00"></span><b>DR06 736B1E olive</b><span>code type (gold) light</span><span class="de">ΔE 0.040</span></li>
-<li><span class="chip" style="--a:#d9d2c6;--b:#d4d4d4"></span><b>DR06 D9D2C6 off-white</b><span>gray-87</span><span class="de">ΔE 0.018</span></li>
-<li><span class="chip" style="--a:#ddded4;--b:#e1e1e1"></span><b>RAL 9002 grey white (606)</b><span>gray-91</span><span class="de">ΔE 0.019</span></li>
-<li><span class="chip" style="--a:#f7f9ef;--b:#f5f5f5"></span><b>RAL 9010 pure white</b><span>gray-97</span><span class="de">ΔE 0.015</span></li>
-<li><span class="chip" style="--a:#c63927;--b:#cd1526"></span><b>RAL 2002 blood orange (FM)</b><span>signal red light</span><span class="de">ΔE 0.037</span></li>
-<li><span class="chip" style="--a:#cb8e00;--b:#cca539"></span><b>RAL 1005 honey yellow (phono)</b><span>signal yellow dark</span><span class="de">ΔE 0.056</span></li>
-<li><span class="chip" style="--a:#276235;--b:#006a2e"></span><b>RAL 6002 leaf green (power)</b><span>patina link light</span><span class="de">ΔE 0.034</span></li>
-<li><span class="chip" style="--a:#746643;--b:#7f5d00"></span><b>RAL 7008 khaki grey (606)</b><span>code type (gold) light</span><span class="de">ΔE 0.051</span></li>
+<ul class="swatches" aria-label="Braun colors next to their nearest Knurl match">
+<li><span class="chip" style="--a:#e7e5e2;--b:#e1e1e1"></span><b>Braun SK 4 panel</b><span>Knurl light gray</span></li>
+<li><span class="chip" style="--a:#babdbc;--b:#bababa"></span><b>Braun SK 4 deck</b><span>Knurl mid gray</span></li>
+<li><span class="chip" style="--a:#276235;--b:#006a2e"></span><b>Braun leaf green</b><span>Patina</span></li>
+<li><span class="chip" style="--a:#cb8e00;--b:#a16812"></span><b>Braun honey yellow</b><span>Brass</span></li>
+<li><span class="chip" style="--a:#c63927;--b:#cd1526"></span><b>Braun blood orange</b><span>Knurl error red</span></li>
 </ul>
-<figcaption>Braun and RAL samples next to the nearest Knurl colors. Each chip shows the sample on the left and Knurl on the right. ΔE is the distance between them in OKLab.</figcaption>
+<figcaption>Braun on the left of each chip, Knurl on the right.</figcaption>
 </figure>
-<p>The grays nearly touch. Braun’s whites have a trace of yellow-green in them, the warmth the blind rounds had turned down.</p>
-<p>Braun’s audio color chart gave its buttons blood orange, honey yellow and leaf green (<a href="https://rams-foundation.org/magazine/texts/colors/">Rams Foundation</a>). Knurl’s error red, Brass and Patina’s green sit almost on top of them. I hadn’t seen that chart when I picked those colors.</p>
+<p>The grays nearly touch. The one gap is a trace of yellow-green in Braun’s whites, the same warmth the blind rounds had already turned down.</p>
+<p>Braun’s audio color chart gave its buttons blood orange, honey yellow and leaf green (<a href="https://rams-foundation.org/magazine/texts/colors/">Rams Foundation</a>). Knurl’s error red, Brass and Patina’s green sit right next to them, which was a nice thing to find after the fact.</p>
 <h2>Every app on the desk</h2>
-<p>Each app gets the same four themes, so a string in Zed is the same blue as a string in Neovim, and a link in my notes looks like a link in the editor. Underneath, every theme reads one shared palette file, so they stay that way.</p>
-<p>Moving from the editor to the terminal to my notes, nothing changes but the words.</p>
+<p>Every app gets the same four themes, so a string in Zed is the same blue as a string in Neovim. A link in my notes looks like a link in the editor, too. Under the hood they all read one shared palette file, which keeps them in step. Now when I move from the editor to the terminal to my notes, the words change and the room stays the same.</p>
 <h2>Where to get it</h2>
-<p>Knurl is free and MIT licensed. Install steps for each app are on <a href="/">the site</a>. The palette is at <a href="https://github.com/knurl-theme/palette">github.com/knurl-theme/palette</a>, with notes on adding an app.</p>
+<p>Knurl is free and MIT licensed, and <a href="/">the site</a> has install steps for each app. The palette lives at <a href="https://github.com/knurl-theme/palette">github.com/knurl-theme/palette</a>, along with notes on adding an app.</p>
 <div class="knurl end wide" role="presentation"></div>
 </article>
 <dialog aria-label="Image"><img alt=""><p aria-live="polite"></p><button class="close" type="button" aria-label="Close">×</button><button class="prev" type="button" aria-label="Previous image">‹</button><button class="next" type="button" aria-label="Next image">›</button></dialog>
