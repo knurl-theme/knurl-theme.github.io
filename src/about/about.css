@@ -31,7 +31,7 @@ label span{display:grid;place-items:center;min-width:40px;min-height:40px;paddin
 /* The compact picker is dots: the accents, and white and black for the modes, each ringed so it shows on its own color.
    The input reaches 2px past the 40px dot button, for a 44px tap target. */
 fieldset input{inset:-2px}
-.mode label i{background:#fff;box-shadow:inset 0 0 0 1px rgb(128 128 128/.6)}
+.mode label i{background:#fff;box-shadow:0 0 0 1px light-dark(rgb(0 0 0/.2),rgb(255 255 255/.3))}
 .mode label:last-child i{background:#000}
 label i{width:12px;height:12px;border-radius:50%;background:var(--c)}
 label b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
