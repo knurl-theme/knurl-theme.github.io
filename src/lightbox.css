@@ -1,0 +1,21 @@
+/* The lightbox (Ramka parts), in the page's own colors: the page's background, track-gray buttons, quiet caption */
+.lb-backdrop{position:fixed;inset:0;background:var(--bg);opacity:calc(1 - var(--lightbox-pull-progress,0)*.6)}
+.lb{position:fixed;inset:0;display:flex;flex-direction:column;color:var(--body);outline:0;overscroll-behavior:contain}
+@media(prefers-reduced-motion:no-preference){.lb-backdrop,.lb{transition:opacity .15s ease-out}@starting-style{.lb-backdrop[data-open],.lb[data-open]{opacity:0}}}
+.lb-backdrop[data-pulling]{transition:none}
+.lb-slides{flex:1;scrollbar-width:none}
+.lb-slides::-webkit-scrollbar{display:none}
+.lb-slide{flex:0 0 100%;min-width:100%;height:100%;padding:56px max(16px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.lb-box{width:100%;height:100%}
+.lb-zoom{cursor:zoom-in}
+.lb-media{border-radius:8px;overflow:hidden}
+.lb-media img{display:block;width:100%;height:auto;border-radius:0;background:light-dark(#e1e1e1,#0f0f0f);user-select:none;-webkit-user-select:none}
+.lb-caption{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));padding-inline:64px;text-align:center;color:var(--quiet);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-button{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:var(--track);color:var(--ink);font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.lb-button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.lb .close{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right))}
+.lb :is(.prev,.next){top:50%;translate:0 -50%}
+.lb .prev{left:max(6px,env(safe-area-inset-left))}
+.lb .next{right:max(6px,env(safe-area-inset-right))}
+.lb[data-zoomed] :is(.prev,.next,.lb-caption){opacity:0;pointer-events:none}
+@media(max-width:620px){.lb :is(.prev,.next){top:auto;bottom:max(6px,env(safe-area-inset-bottom));translate:none}.lb-slide{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.lb-caption{bottom:calc(58px + env(safe-area-inset-bottom))}}
