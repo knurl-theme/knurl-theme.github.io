@@ -4,12 +4,12 @@ The page at [knurl-theme.github.io](https://knurl-theme.github.io). It shows [Kn
 
 The site is built with [Vite](https://vite.dev), React and TypeScript, and every page is prerendered to plain HTML: it reads fine without JavaScript. The pages are components in `src/`: the home page in `src/home/`, the About page in `src/about/`. A small script, `src/theme-script.ts`, runs the theme picker and is inlined in each page. React and the lightbox ([Ramka](https://ramka.dev), on Preact's compat layer) load only when someone opens a picture.
 
-`screenshots.py` makes the pictures, and the ones in every app's repository. `logo.py` makes the logo. The app pictures aren't kept here: the [deploy workflow](.github/workflows/deploy.yml) builds them from the app repositories and publishes the site on every push to `main`.
+`screenshots.py` makes every app picture, and `logo.py` makes the logo. The app pictures aren't kept here or in the app repositories, which keep only their sources: the [deploy workflow](.github/workflows/deploy.yml) builds them from those sources and publishes the site on every push to `main`.
 
 To work on the site, clone the app repositories next to this one, then:
 
 ```sh
-uv run --with pillow screenshots.py   # the app pictures, into public/ and each app's repository
+uv run --with pillow screenshots.py   # the app pictures, into public/
 npm install
 npm run dev       # a live preview
 npm run build     # the site, in dist/
@@ -23,11 +23,14 @@ Each app has eight, one for each accent in light and dark: a real window, center
 - `<accent>-<light|dark>.webp`, eight captures of the window
 - `background.jpg`, the photo
 
-Clone the app repositories next to this one and run `uv run --with pillow screenshots.py`, or name the apps to build. It stops if a capture is in the wrong mode or repeats another one, and otherwise writes:
+Clone the app repositories next to this one and run `uv run --with pillow screenshots.py`, or name the apps to build. It stops if a capture is in the wrong mode or repeats another one, and otherwise writes into `public/<app>/`, which the site publishes at `https://knurl-theme.github.io/<app>/`:
 
-- `docs/screenshots/<accent>-<light|dark>.webp` in the app's repository
-- `docs/screenshots/social.jpg`, for its social preview; Visual Studio Code's is also this site's `public/social.jpg`
-- `public/<app>/` here, for this site: `-full.webp`, the window at its captured pixels on a 16:10 picture built around it, lossless, for the lightbox; `.avif` and `-quarter.avif`, its exact half and quarter, for the grid; and `readme.webp`, Poster light and dark side by side at half size, for the app's README
+- `<accent>-<light|dark>-full.webp`, the window at its captured pixels on a 16:10 picture built around it, lossless, for the lightbox; `.avif` and `-quarter.avif`, its exact half and quarter, for the grid
+- `readme.webp`, Poster light and dark side by side at half size, for the app's README
+- `social.jpg`, 1280×640, for the app repository's social preview; Visual Studio Code's is also this site's `public/social.jpg`
+- `screenshot.png`, for Obsidian and Thymer only: their theme directories read it from the top of the app's repository, so that's the one picture an app repository commits
+
+It writes nothing into the app repositories.
 
 Text stays sharp because no window pixel is ever resampled by an odd factor: the lightbox shows `-full` one pixel per screen pixel, and the smaller sizes average whole 2×2 and 4×4 blocks. Nothing with text uses 4:2:0 chroma, which smears colored glyph edges: `-full` is lossless and the AVIFs are 4:4:4.
 
@@ -35,9 +38,9 @@ Text stays sharp because no window pixel is ever resampled by an odd factor: the
 
 1. Capture the app's own window in all eight themes, at retina size, without its shadow. Show the same content each time and nothing personal. If the window is see-through, put a plain white or `#1d1d1f` sheet behind it.
 2. Pick an [Unsplash](https://unsplash.com) photo of a mid-century object that no other app uses. Blur it and give it a fine texture in [ASCII Magic](https://www.ascii-magic.com), so that the window stands out. Add its credit below.
-3. Save both as sources, add the app to `APPS` in `screenshots.py` and run it. Commit the app repository's new pictures there; this repository keeps none.
+3. Save both as sources in the app's repository, add the app to `APPS` in `screenshots.py` and run it to check the pictures. Commit only the sources; neither repository keeps what it builds.
 4. Add the app to `src/home/apps.ts` and to the [organization page](https://github.com/knurl-theme/.github/blob/main/profile/README.md). Pushing to `main` publishes it.
-5. In the app's repository, show `https://knurl-theme.github.io/<app>/readme.webp` in the README with a link to `https://knurl-theme.github.io/#<app>`, set the website to this page, and upload `social.jpg` under **Settings**, **Social preview**.
+5. In the app's repository, show `https://knurl-theme.github.io/<app>/readme.webp` in the README with a link to `https://knurl-theme.github.io/#<app>`, set the website to this page, and, once the site is published, download `https://knurl-theme.github.io/<app>/social.jpg` and upload it under **Settings**, **Social preview**. Do the same whenever the app's sources change. For Obsidian and Thymer, also copy `public/<app>/screenshot.png` to the top of the app's repository then.
 
 ## Logo
 
