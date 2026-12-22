@@ -23,7 +23,7 @@ export function Home() {
           <p>Mid-century modernism for the working desk. A light and dark theme for your favorite apps.</p>
         </div>
         <div className="tools">
-          <form data-preload="">
+          <form>
             <fieldset>
               <legend>Theme</legend>
               <div>

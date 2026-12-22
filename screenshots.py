@@ -74,11 +74,6 @@ def compose(app, theme, size, front, at):
     return im
 
 
-# --site builds only this page's pictures, into public/: what the deploy workflow runs. Without it, the
-# app repositories' pictures are rebuilt too.
-SITE_ONLY = '--site' in sys.argv
-
-
 def build(app):
     out, site = HERE.parent / app / 'docs/screenshots', PUBLIC / app
     site.mkdir(parents=True, exist_ok=True)
@@ -86,8 +81,7 @@ def build(app):
     for accent in ACCENTS:
         for mode in MODES:
             theme = f'{accent}-{mode}'
-            if not SITE_ONLY:
-                picture(app, theme, (3200, 2000)).save(out / f'{theme}.webp', quality=90, method=6)
+            picture(app, theme, (3200, 2000)).save(out / f'{theme}.webp', quality=90, method=6)
             # For this page: the window at its captured pixels for the lightbox, lossless, then exact halves and
             # quarters for the grid (box filter: each pixel averages a whole block). The grid sizes are AVIF with
             # full chroma (4:4:4): a quarter of the lossless size, and colored text keeps its edges, unlike 4:2:0.
@@ -102,8 +96,6 @@ def build(app):
     readme.paste(pair[0], (0, 0))
     readme.paste(pair[1], (pair[0].width, 0))
     readme.save(site / 'readme.webp', lossless=True, method=6)  # Poster light | Poster dark, for the app's README
-    if SITE_ONLY:
-        return
     social = picture(app, 'poster-light', (2560, 1280), .82).resize((1280, 640), Image.LANCZOS)
     social.save(out / 'social.jpg', quality=92)
     if app == 'vscode':
@@ -114,7 +106,7 @@ def build(app):
 
 
 if __name__ == '__main__':
-    apps = [a for a in sys.argv[1:] if a != '--site'] or APPS
+    apps = sys.argv[1:] or APPS
     for app in apps:
         check(HERE.parent / app / 'docs/screenshots/source')
     with ProcessPoolExecutor() as pool:  # one app per core

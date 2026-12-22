@@ -11,7 +11,7 @@ from fontTools.pens.transformPen import TransformPen
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE / 'public'
-OUT = PUBLIC / 'logo'
+OUT = HERE / 'logo'  # the logo in every theme, kept here and not published
 PALETTE = json.loads((HERE.parent / 'palette/palette.json').read_text())
 GEIST = ('https://github.com/vercel/geist-font/releases/download/v1.10.0/geist-font-v1.10.0.zip',
          'geist-font/Geist/ttf/Geist-Medium.ttf')
@@ -166,10 +166,13 @@ def main():
             ico[2].save(OUT / f'favicon/{tag}.ico', sizes=[(16, 16), (32, 32), (48, 48)], append_images=ico[:2])
             (OUT / f'lockup/{tag}.svg').write_text(lockup(font, name, mode))
             social(ttf, name, mode).save(OUT / f'social/{tag}.png')
-    # this page's own icons, in the main accent
+    # what the site publishes, in the main accent: its own icons, and the lockup on the organization page
     (PUBLIC / 'favicon.svg').write_text(favicon(MAIN))
     (PUBLIC / 'favicon.ico').write_bytes((OUT / f'favicon/{MAIN}-light.ico').read_bytes())
     Image.open(OUT / f'icon/{MAIN}-light-180.png').save(PUBLIC / 'icon.png')
+    (PUBLIC / 'logo/lockup').mkdir(parents=True, exist_ok=True)
+    for mode in MODES:
+        (PUBLIC / f'logo/lockup/{MAIN}-{mode}.svg').write_bytes((OUT / f'lockup/{MAIN}-{mode}.svg').read_bytes())
 
 
 if __name__ == '__main__':

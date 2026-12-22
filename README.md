@@ -9,7 +9,7 @@ The site is built with [Vite](https://vite.dev), React and TypeScript, and every
 To work on the site, clone the app repositories next to this one, then:
 
 ```sh
-uv run --with pillow screenshots.py --site   # the app pictures, into public/
+uv run --with pillow screenshots.py   # the app pictures, into public/ and each app's repository
 npm install
 npm run dev       # a live preview
 npm run build     # the site, in dist/
@@ -26,8 +26,8 @@ Each app has eight, one for each accent in light and dark: a real window, center
 Clone the app repositories next to this one and run `uv run --with pillow screenshots.py`, or name the apps to build. It stops if a capture is in the wrong mode or repeats another one, and otherwise writes:
 
 - `docs/screenshots/<accent>-<light|dark>.webp` in the app's repository
-- `docs/screenshots/social.jpg`, for its social preview
-- `public/<app>/` here, for this site (only these with `--site`): `-full.webp`, the window at its captured pixels on a 16:10 picture built around it, lossless, for the lightbox; `.avif` and `-quarter.avif`, its exact half and quarter, for the grid; and `readme.webp`, Poster light and dark side by side at half size, for the app's README
+- `docs/screenshots/social.jpg`, for its social preview; Visual Studio Code's is also this site's `public/social.jpg`
+- `public/<app>/` here, for this site: `-full.webp`, the window at its captured pixels on a 16:10 picture built around it, lossless, for the lightbox; `.avif` and `-quarter.avif`, its exact half and quarter, for the grid; and `readme.webp`, Poster light and dark side by side at half size, for the app's README
 
 Text stays sharp because no window pixel is ever resampled by an odd factor: the lightbox shows `-full` one pixel per screen pixel, and the smaller sizes average whole 2×2 and 4×4 blocks. Nothing with text uses 4:2:0 chroma, which smears colored glyph edges: `-full` is lossless and the AVIFs are 4:4:4.
 
@@ -43,15 +43,15 @@ Text stays sharp because no window pixel is ever resampled by an odd factor: the
 
 A knurled disc: a crosshatch with one diamond in the theme's main color. Poster is the main logo; each app can use its own theme's. The hatch opens up as the mark shrinks, so there are three drawings: `large` from 48 px, `medium` for 24 and 32 px, and `small` for 16 px.
 
-Clone the [palette](https://github.com/knurl-theme/palette) next to this repository and run `uv run --with pillow --with fonttools logo.py`. It takes every color from `palette.json`, outlines the name in Geist Medium, and writes, for each theme in light and dark:
+Clone the [palette](https://github.com/knurl-theme/palette) next to this repository and run `uv run --with pillow --with fonttools logo.py`. It takes every color from `palette.json`, outlines the name in Geist Medium, and writes, for each theme in light and dark, into `logo/` (kept here, not published):
 
-- `public/logo/mark/`, the mark in all three drawings, as SVG
-- `public/logo/icon/`, the mark on a transparent background at 1024, 512 and 180 px, for app icons and avatars
-- `public/logo/favicon/`, an `.ico`, and an SVG that follows the system's light or dark mode
-- `public/logo/lockup/`, the mark beside the name, as SVG
-- `public/logo/social/`, a 1280×640 card
+- `logo/mark/`, the mark in all three drawings, as SVG
+- `logo/icon/`, the mark on a transparent background at 1024, 512 and 180 px, for app icons and avatars
+- `logo/favicon/`, an `.ico`, and an SVG that follows the system's light or dark mode
+- `logo/lockup/`, the mark beside the name, as SVG
+- `logo/social/`, a 1280×640 card
 
-It also writes the site's `public/favicon.svg`, `favicon.ico` and `icon.png` in Poster.
+The site publishes only what it and the organization page use, in Poster: `public/favicon.svg`, `favicon.ico`, `icon.png` and `public/logo/lockup/`.
 
 ## Credits
 
