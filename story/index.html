@@ -76,7 +76,6 @@ article>pre{grid-column:wide;justify-self:center;width:min(100%,var(--measure) +
 
 /* Figures */
 figure{margin:clamp(40px,5vw,64px) 0 clamp(8px,1vw,16px)}
-figcaption{margin-top:14px;color:var(--quiet);font-size:.8rem;line-height:1.5;text-wrap:pretty;max-width:var(--measure)}
 img{display:block;width:100%;height:auto}
 .shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px}
 .shot img{border-radius:6px;background:light-dark(#e1e1e1,#0f0f0f)}
@@ -95,12 +94,6 @@ img{display:block;width:100%;height:auto}
 @media(max-width:560px){.tally tr{display:grid;grid-template-columns:1fr auto;gap:8px 16px;padding-block:12px}.tally tr+tr{border-top:1px solid var(--track)}.tally tr+tr>*{border-top:0}.tally th,.tally td{padding:0;width:auto}.tally th{grid-column:1/-1}.tally td:last-child{padding:0;width:auto;align-self:center}.tally td:nth-child(2){align-self:center}}
 
 
-/* Bakeoff round, recreated */
-.bake{display:block}
-.round{padding:clamp(14px,2vw,24px);border-radius:12px;background:var(--plate);user-select:none;-webkit-user-select:none}
-.round-top,.round-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;font-size:.72rem;color:var(--quiet)}
-.round-top strong{font-size:.8rem;font-weight:400;color:var(--ink)}
-.round-foot{margin-top:14px}
 .axes{display:flex;gap:6px}
 .axes span{padding:3px 8px;border-radius:5px;background:var(--track);color:var(--body)}
 .keys{display:flex;gap:6px}
@@ -111,18 +104,13 @@ img{display:block;width:100%;height:auto}
 .pane .c{color:light-dark(#6f6f6f,#989898);font-style:italic}.pane .s{color:light-dark(#1f60c5,#72a9ff)}.pane .n{color:light-dark(#ad3374,#f285b6)}.pane .t{color:light-dark(#815e00,#d3a01d)}.pane .m{color:light-dark(#027064,#06baa6)}.pane .f{color:light-dark(#b33b00,#f78c5b)}
 .pane .k{color:var(--k)}
 .teal{--k:light-dark(oklch(45.8% .1 190),oklch(74.5% .12 190))}.green{--k:light-dark(#006a2e,#5cc678)}
-.bake .tally th{width:auto}
-.bake .tally tr{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding-block:10px}
-.bake .tally tr+tr{border-top:1px solid var(--track)}.bake .tally tr+tr>*{border-top:0}
-.bake .tally th,.bake .tally td,.bake .tally td:last-child{padding:0;width:auto}
-.bake .tally th{grid-column:1/-1;font-size:.75rem;color:var(--quiet)}
-.bake .tally td{align-self:center}
-@media(max-width:760px){.bake{grid-template-columns:1fr}}
 @media(max-width:420px){.panes{grid-template-columns:1fr}}
 
 
 /* Bakeoff field: flat render, lens and fade baked in */
 .field img{display:block;width:100%;height:auto}
+.cover-wrap{position:relative}
+.shot.cover{position:absolute;inset:0;z-index:1;width:auto;height:auto;border-radius:12px}
 /* Braun swatches */
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:28px clamp(12px,1.6vw,20px);margin:0;padding:0;list-style:none}
 .swatches li{margin:0;padding:0;font-size:.72rem;line-height:1.4;color:var(--quiet)}
@@ -166,9 +154,8 @@ dialog[data-single] :is(.prev,.next){display:none}
 <article>
 <header class="head">
 <h1>Mid-century modernism for the working desk</h1>
-<p class="lede">For as long as I’ve cared about how my computer looks, I’ve been chasing the same feeling. It started with type. I kept moving my editor and my notes to Swiss grotesques, Inter for a while, then Söhne, then Geist, because they made the screen feel less like software and more like a well-set page. Somewhere along the way I realized that what I wanted was the feeling of a Dieter Rams object, something so considered that you stop noticing it and just use it. The best tools disappear, and what’s left is room to think.</p>
-<p class="lede">Fonts only get you part of the way there. Color does most of the work, and that’s where I kept getting stuck. I’ve tried more themes than I can remember, and each one was close in some places and loud in others. A yellow would glow while the blue next to it was hard to read, or the editor would feel calm and the terminal beside it wouldn’t. Hardly any of them treated accessibility as something to get right, and almost none tried to make their colors look equally bright, which turns out to be the difference between code you can read at a glance and code where one token keeps calling for your attention.</p>
-<p class="lede">That’s how Knurl started, with a short brief: a calm, Swiss-feeling space that looks the same in every app I open.</p>
+<p class="lede">I have a habit of changing themes. I’ve cycled my editor through more of them than I’d like to admit, and each one promised that this time the screen would finally feel finished. Most of them were good in their own way, but none of them added up to a calm desk, because each app went its own way and the color always asked for a little more attention than I wanted to give.</p>
+<p class="lede">I wanted the feeling of a Dieter Rams radio, gray and white, with one orange switch that tells you where to put your finger. Objects that good stop asking for your attention. They do their job and leave you to yours, which is all I really ask of the tools on my desk.</p>
 </header>
 <div class="knurl wide" role="presentation"></div>
 <figure class="wide">
@@ -183,41 +170,19 @@ dialog[data-single] :is(.prev,.next){display:none}
 <button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/thymer/poster-dark-960.webp 960w, /thymer/poster-dark.webp 1920w" sizes="(min-width:1100px) 25vw, 33vw"><img src="/thymer/poster-light.webp" srcset="/thymer/poster-light-960.webp 960w, /thymer/poster-light.webp 1920w" sizes="(min-width:1100px) 25vw, 33vw" width="1920" height="1200" alt="Thymer in Knurl Poster" data-app="thymer" data-title="Thymer"></picture></button>
 <button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/raycast/poster-dark-960.webp 960w, /raycast/poster-dark.webp 1920w" sizes="(min-width:1100px) 25vw, 33vw"><img src="/raycast/poster-light.webp" srcset="/raycast/poster-light-960.webp 960w, /raycast/poster-light.webp 1920w" sizes="(min-width:1100px) 25vw, 33vw" width="1920" height="1200" alt="Raycast in Knurl Poster" data-app="raycast" data-title="Raycast"></picture></button>
 </div>
-<figcaption id="nine-caption">Knurl Poster in every app.</figcaption>
 </figure>
-<p>Most of the window is gray, the way most of a Braun radio is, and a single color marks what you act on: keywords, links, buttons and the selection. Knurl has four themes, named after mid-century materials (Poster, Brass, Enamel and Patina), and switching between them changes that one color and nothing else, in light or dark. Underneath, I work out every color in <a href="https://oklch.com">OKLCH</a>, a color space where lightness follows how bright a color looks to your eye, which is what lets every code color sit at the same weight.</p>
+<p>Knurl is my go at that. Most of the window is gray, and the theme’s one color marks what you act on, like keywords and links. I named the four themes after mid-century materials. Poster is the vermilion of a two-color print and Patina is the green that copper turns, while Brass and Enamel are what they sound like. Each comes in light and dark, and each looks the same in the editor as it does in the terminal and my notes.</p>
 <h2>Measuring my own taste</h2>
+<p>I don’t entirely trust my eye. Give me an hour with two grays and I’ll find reasons to love both, usually in favor of whichever one I made last. So I hid the labels.</p>
+<p>Each round put the same code on screen twice, side by side, with one small difference between them, and sometimes the rival was a popular modern theme. I picked whichever read better, and the next pair came up. I did that six hundred times, over evenings that ran well past when I meant to stop, squinting at grays most people would swear were identical and trying to put into words why one pairing of keyword and string felt right while another set my teeth on edge.</p>
 <figure class="field-fig wide" aria-label="The bakeoff">
-<div class="field"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/bakeoff-grid-dark-1344.webp 1344w, /story/bakeoff-grid-dark-2688.webp 2688w" sizes="(min-width:1100px) 1100px, 100vw"><img src="/story/bakeoff-grid-light-2688.webp" srcset="/story/bakeoff-grid-light-1344.webp 1344w, /story/bakeoff-grid-light-2688.webp 2688w" sizes="(min-width:1100px) 1100px, 100vw" width="2688" height="1441" alt="A dense grid of thousands of tiny code windows, each in a slightly different palette" data-base="bakeoff-grid" data-w="1344,2688" data-title="A dense grid of thousands of tiny code windows, each in a slightly different palette" loading="lazy"></picture></div>
-<figcaption>The bakeoff.</figcaption>
+<button class="shot field" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/bakeoff-grid-dark-1092.webp 1092w, /story/bakeoff-grid-dark-2184.webp 2184w" sizes="(min-width:1100px) 1100px, 100vw"><img src="/story/bakeoff-grid-light-2184.webp" srcset="/story/bakeoff-grid-light-1092.webp 1092w, /story/bakeoff-grid-light-2184.webp 2184w" sizes="(min-width:1100px) 1100px, 100vw" width="2204" height="1016" alt="The bakeoff: dozens of code windows, each in a slightly different palette" data-base="bakeoff-grid" data-w="1092,2184" data-title="The bakeoff: dozens of code windows, each in a slightly different palette" loading="lazy"></picture></button>
 </figure>
-<p>The color theory gave me a set of fair options. Choosing between them was harder, because I don’t fully trust my own eye. After an hour of looking at grays they all start to look fine, and I know I lean toward whatever I made most recently.</p>
-<p>I hid the names instead. Each round showed the same code twice, side by side, with one small difference, and sometimes the other side was a popular modern theme. I picked the one that read better for contrast, accessibility and feel, and then the next pair came up. I did 600 of these over a lot of long evenings, squinting at differences between grays that most people would call identical and trying to work out why some color combinations felt right to me and others didn’t.</p>
-<figure class="bake">
-<div class="round" role="img" aria-label="A bakeoff round: the same code twice, with Patina’s main color in teal on the left and green on the right, judged on contrast, accessibility and feel">
-<div class="round-top"><strong>A or B?</strong><span>Names hidden</span></div>
-<div class="panes" aria-hidden="true"><pre class="pane teal" data-name="A"><span class="c">// Rank notes by links.</span>
-<span class="k">export function</span> <span class="f">rank</span>(notes: <span class="t">Note</span>[]) {
-  <span class="k">const</span> max = <span class="n">25</span>;
-  <span class="k">return</span> notes
-    .<span class="f">filter</span>((n) =&gt; n.<span class="m">title</span> !== <span class="s">""</span>)
-    .<span class="f">slice</span>(<span class="n">0</span>, max);
-}</pre><pre class="pane green" data-name="B"><span class="c">// Rank notes by links.</span>
-<span class="k">export function</span> <span class="f">rank</span>(notes: <span class="t">Note</span>[]) {
-  <span class="k">const</span> max = <span class="n">25</span>;
-  <span class="k">return</span> notes
-    .<span class="f">filter</span>((n) =&gt; n.<span class="m">title</span> !== <span class="s">""</span>)
-    .<span class="f">slice</span>(<span class="n">0</span>, max);
-}</pre></div>
-<div class="round-foot" aria-hidden="true"><div class="axes"><span>Contrast</span><span>Accessibility</span><span>Feel</span></div><div class="keys"><span>A</span><span>B</span></div></div>
-</div>
-
-<figcaption>A bakeoff round.</figcaption>
-</figure>
-<p>It didn’t always agree with me. I went in certain that a warm gray would feel more mid-century, and with the labels off I picked neutral gray 58 times out of 63. Patina began as teal, a color I’ve never liked, and I was glad to see green beat it almost every time.</p>
+<p>The rounds had opinions of their own. I went in convinced that a warm gray would feel more mid-century, like the case of an old radio, but neutral gray won 58 times out of 63. Patina, meanwhile, started life as teal, a color I have never managed to love. Green won 11 of 12 rounds against it, and I did not shed a tear.</p>
 <h2>Checking against Braun</h2>
-<p>Once the palette had settled, I went back to the objects that inspired it and sampled colors from photos of Braun products. The grays came out close to Knurl’s, and Braun’s own button colors, a leaf green, a honey yellow and a blood orange, landed right beside Patina, Brass and the red Knurl uses for errors. It was nice to find that the blind rounds had arrived somewhere Rams had already been.</p>
+<p>When the palette finally settled, I went back to the source. I sampled colors from photographs of Braun products and laid them beside Knurl’s, and the grays nearly touched. Braun’s audio chart, which gave its buttons a leaf green, a honey yellow and a blood orange, had landed beside Patina, Brass and the red Knurl keeps for errors. Six hundred rounds later, I had walked into Rams’s workshop through the back door.</p>
 <figure class="wide">
+<div class="cover-wrap"><button class="shot cover" type="button" aria-haspopup="dialog" data-render="braun" aria-label="Braun colors next to their nearest Knurl match"></button>
 <ul class="swatches" aria-label="Braun colors next to their nearest Knurl match">
 <li><span class="chip" style="--a:#e7e5e2;--b:#e1e1e1"></span><b>Braun SK 4 panel</b><span>Knurl light gray</span></li>
 <li><span class="chip" style="--a:#babdbc;--b:#bababa"></span><b>Braun SK 4 deck</b><span>Knurl mid gray</span></li>
@@ -225,20 +190,19 @@ dialog[data-single] :is(.prev,.next){display:none}
 <li><span class="chip" style="--a:#cb8e00;--b:#a16812"></span><b>Braun honey yellow</b><span>Brass</span></li>
 <li><span class="chip" style="--a:#c63927;--b:#cd1526"></span><b>Braun blood orange</b><span>Knurl error red</span></li>
 </ul>
-<figcaption>Braun on the left of each chip, Knurl on the right.</figcaption>
+</div>
 </figure>
 <h2>The same calm everywhere</h2>
-<p>The point was never one good-looking editor. It was having the same quiet space wherever I look, so a string in the terminal is the same color as a string in the editor, and a link in my notes looks like a link everywhere else. Knurl now covers the editors, terminals, notes apps and launcher I use every day, and bringing it to another app means reading the same palette file.</p>
+<p>The editor was only ever half the problem. I wanted the terminal to look like the editor and my notes to look like both, so that a string is the same color wherever I meet it and a link always looks like a link. Underneath, every app reads one shared palette, worked out in <a href="https://oklch.com">OKLCH</a> so that no color shouts over the others, and bringing Knurl to a new app is mostly a matter of teaching it to read that file.</p>
 <figure class="wide">
 <div class="four">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/poster-dark-960.webp 960w, /vscode/poster-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/poster-light.webp" srcset="/vscode/poster-light-960.webp 960w, /vscode/poster-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster" data-app="vscode" data-title="Visual Studio Code" data-accent="poster" loading="lazy"></picture></button>
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/brass-dark-960.webp 960w, /vscode/brass-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/brass-light.webp" srcset="/vscode/brass-light-960.webp 960w, /vscode/brass-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Brass" data-app="vscode" data-title="Visual Studio Code" data-accent="brass" loading="lazy"></picture></button>
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/enamel-dark-960.webp 960w, /vscode/enamel-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/enamel-light.webp" srcset="/vscode/enamel-light-960.webp 960w, /vscode/enamel-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Enamel" data-app="vscode" data-title="Visual Studio Code" data-accent="enamel" loading="lazy"></picture></button>
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/patina-dark-960.webp 960w, /vscode/patina-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/patina-light.webp" srcset="/vscode/patina-light-960.webp 960w, /vscode/patina-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Patina" data-app="vscode" data-title="Visual Studio Code" data-accent="patina" loading="lazy"></picture></button>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/shots/vscode/poster-dark-720.webp 720w, /story/shots/vscode/poster-dark-1440.webp 1440w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/story/shots/vscode/poster-light-1440.webp" srcset="/story/shots/vscode/poster-light-720.webp 720w, /story/shots/vscode/poster-light-1440.webp 1440w" sizes="(min-width:1100px) 40vw, 50vw" width="1440" height="995" alt="Visual Studio Code in Knurl Poster" data-crop data-app="vscode" data-title="Visual Studio Code" data-accent="poster" loading="lazy"></picture></button>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/shots/vscode/brass-dark-720.webp 720w, /story/shots/vscode/brass-dark-1440.webp 1440w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/story/shots/vscode/brass-light-1440.webp" srcset="/story/shots/vscode/brass-light-720.webp 720w, /story/shots/vscode/brass-light-1440.webp 1440w" sizes="(min-width:1100px) 40vw, 50vw" width="1440" height="995" alt="Visual Studio Code in Knurl Brass" data-crop data-app="vscode" data-title="Visual Studio Code" data-accent="brass" loading="lazy"></picture></button>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/shots/vscode/enamel-dark-720.webp 720w, /story/shots/vscode/enamel-dark-1440.webp 1440w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/story/shots/vscode/enamel-light-1440.webp" srcset="/story/shots/vscode/enamel-light-720.webp 720w, /story/shots/vscode/enamel-light-1440.webp 1440w" sizes="(min-width:1100px) 40vw, 50vw" width="1440" height="995" alt="Visual Studio Code in Knurl Enamel" data-crop data-app="vscode" data-title="Visual Studio Code" data-accent="enamel" loading="lazy"></picture></button>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/shots/vscode/patina-dark-720.webp 720w, /story/shots/vscode/patina-dark-1440.webp 1440w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/story/shots/vscode/patina-light-1440.webp" srcset="/story/shots/vscode/patina-light-720.webp 720w, /story/shots/vscode/patina-light-1440.webp 1440w" sizes="(min-width:1100px) 40vw, 50vw" width="1440" height="995" alt="Visual Studio Code in Knurl Patina" data-crop data-app="vscode" data-title="Visual Studio Code" data-accent="patina" loading="lazy"></picture></button>
 </div>
-<figcaption>One VS Code window in all four themes.</figcaption>
 </figure>
-<p>Knurl is free and MIT licensed. <a href="/">The site</a> has install steps for each app, and <a href="https://github.com/knurl-theme/palette">the palette</a> is on GitHub if you’d like to bring it somewhere new.</p>
+<p>Knurl is free and MIT licensed. <a href="/">The site</a> has install steps for each app, and <a href="https://github.com/knurl-theme/palette">the palette</a> is on GitHub if you’d like to take it somewhere new.</p>
 <div class="knurl end wide" role="presentation"></div>
 </article>
 <dialog aria-label="Image"><img alt=""><p aria-live="polite"></p><button class="close" type="button" aria-label="Close">×</button><button class="prev" type="button" aria-label="Previous image">‹</button><button class="next" type="button" aria-label="Next image">›</button></dialog>
@@ -247,12 +211,16 @@ dialog[data-single] :is(.prev,.next){display:none}
 const form=document.querySelector('form'),root=document.documentElement,dark=matchMedia('(prefers-color-scheme:dark)');
 const name=s=>s[0].toUpperCase()+s.slice(1);
 const theme=()=>({accent:form.querySelector('[name=accent]:checked').id,mode:form.querySelector('[name=mode]:checked').id});
-// Site captures: /<app>/<accent>-<mode>[-960].webp. Story images: <base>-<mode>-<width>.webp.
+// Captures: the site's /<app>/ images, or tight crops in /story/shots/ with data-crop; the -full capture in the lightbox. Story images: <base>-<mode>-<width>.webp.
 const sources=(img,{accent,mode})=>{
   const d=img.dataset;
-  if(d.app){const base=`/${d.app}/${d.accent||accent}-${mode}`;return{srcset:`${base}-960.webp 960w, ${base}.webp 1920w`,src:`${base}.webp`,big:`${base}.webp`}}
+  if(d.app){
+    const name=`${d.app}/${d.accent||accent}-${mode}`,crop=`/story/shots/${name}`;
+    if(d.crop!==undefined)return{srcset:`${crop}-720.webp 720w, ${crop}-1440.webp 1440w`,src:`${crop}-1440.webp`,big:`/${name}-full.webp`};
+    return{srcset:`/${name}-960.webp 960w, /${name}.webp 1920w`,src:`/${name}.webp`,big:`/${name}-full.webp`};
+  }
   const [small,large]=d.w.split(','),base=`/story/${d.base}-${mode}`;
-  return{srcset:`${base}-${small}.webp ${small}w, ${base}-${large}.webp ${large}w`,src:`${base}-${large}.webp`,big:`${base}-${large}.webp`};
+  return{srcset:`${base}-${small}.webp ${small}w, ${base}-${large}.webp ${large}w`,src:`${base}-${large}.webp`,big:`${base}-full.webp`};
 };
 const imgs=[...document.querySelectorAll('.shot img, img[data-base]')];
 const label=(img,t)=>img.dataset.app?`${img.dataset.title} in Knurl ${name(img.dataset.accent||t.accent)} ${name(t.mode)}`:img.dataset.title;
@@ -265,7 +233,6 @@ const show=()=>{
     if(source)source.srcset=s.srcset;
     img.srcset=s.srcset;img.src=s.src;img.alt=label(img,now);
   }
-  document.getElementById('nine-caption').textContent=`Knurl ${name(now.accent)} in every app.`;
 };
 const follow=()=>{document.getElementById(localStorage.mode||(dark.matches?'dark':'light')).checked=true;show()};
 (document.getElementById(localStorage.accent)||document.getElementById('poster')).checked=true;
@@ -275,18 +242,23 @@ form.addEventListener('change',e=>{localStorage[e.target.name]=e.target.id;show(
 
 const box=document.querySelector('dialog'),big=box.querySelector('img'),caption=box.querySelector('p');
 let opener,group,at;
+const item=shot=>{
+  const img=shot.querySelector('img');
+  if(img)return{src:sources(img,theme()).big,alt:img.alt};
+  return{src:`/story/${shot.dataset.render}-${theme().mode}.webp`,alt:shot.getAttribute('aria-label')};
+};
 const view=i=>{
   at=(i+group.length)%group.length;
-  const img=group[at];
-  big.src=sources(img,theme()).big;
-  big.alt=img.alt;
-  caption.textContent=group.length>1?`${img.alt}, ${at+1} of ${group.length}`:img.alt;
+  const {src,alt}=item(group[at]);
+  big.src=src;
+  big.alt=alt;
+  caption.textContent=group.length>1?`${alt}, ${at+1} of ${group.length}`:alt;
 };
 for(const shot of document.querySelectorAll('.shot'))shot.addEventListener('click',()=>{
   opener=shot;
-  group=[...shot.closest('figure').querySelectorAll('.shot img')];
+  group=[...shot.closest('figure').querySelectorAll('.shot')];
   box.toggleAttribute('data-single',group.length<2);
-  view(group.indexOf(shot.querySelector('img')));
+  view(group.indexOf(shot));
   box.showModal();
 });
 box.addEventListener('close',()=>{big.removeAttribute('src');opener?.focus()});
