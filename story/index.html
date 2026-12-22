@@ -163,7 +163,7 @@ dialog[data-single] :is(.prev,.next){display:none}
 <article>
 <header class="head">
 <h1>Measuring my own taste</h1>
-<p class="lede">I wanted a theme that could be a calm, standard place across all my apps. I had a Braun radio in mind, gray and white and quiet, with color where it means something, like the power button. I also wanted that calm everywhere I look, so moving from the editor to the terminal to my notes would never change the mood. That became Knurl, four color themes named after mid-century materials, each in light and dark.</p>
+<p class="lede">My motivation for Knurl is simple. I’ve been a longtime user of Swiss design in my apps: I’ve used Söhne, I’ve used Inter, I’ve used Geist, all the grotesque fonts. I’ve also been a longtime admirer of Dieter Rams. I want my workspace to feel that way, so that it can be an empty canvas for more creative work. The tools should disappear.</p>
 </header>
 <div class="knurl wide" role="presentation"></div>
 <figure class="wide">
@@ -180,12 +180,21 @@ dialog[data-single] :is(.prev,.next){display:none}
 </div>
 <figcaption id="nine-caption">Knurl Poster in every app.</figcaption>
 </figure>
-<h2>Gray first</h2>
-<p>Most of the window stays gray, and one color carries the keywords, links, buttons and selection. Switching themes changes that one color and leaves the rest alone. Each theme takes its name from a material with that color, so Poster is the vermilion of a print in two inks, and Patina is the green that copper turns with time. Brass is a warm ochre, and Enamel has the blue of a painted sign. For type I use Geist in the interface and Geist Mono for code.</p>
-<h2>Not trusting my eye</h2>
-<p>The colors came out of a long run of blind rounds. After an hour of looking at grays they all start to look fine to me, and I end up picking what I saw last or what I had already made up my mind about.</p>
-<p>Each round put two versions of the same code side by side, with the names hidden and one small change between them. Sometimes the other side was a popular modern theme. I picked the one that did better on contrast, accessibility and feel, and then the next pair came up.</p>
-<p>I did that 600 times, over long and exacting evenings. Most of the time went into telling apart grays that were nearly the same, and into trying to work out why some color pairs and some syntax spoke to me while others left me cold.</p>
+<h2>Nothing scratched the itch</h2>
+<p>I’ve used a lot of themes over the years, but none of them seemed to scratch the itch. They also didn’t meet the bars for accessibility, or for color that’s perceptually even in brightness. What I wanted was a standardized space for calm across all my apps, the same calm wherever I look.</p>
+<p>Knurl is what came out of that: four themes named after mid-century materials, Poster, Brass, Enamel and Patina, each in light and dark. Most of the window stays gray, and one color carries the keywords, links, buttons and selection. Switching themes changes that one color and leaves the rest alone. The type is Geist in the interface and Geist Mono for code.</p>
+<h2>Taste and measured efficacy</h2>
+<p>I wanted to marry Swiss design sensibility with modern color theory, and to combine personal taste with measured efficacy. The color theory part is <a href="https://oklch.com">OKLCH</a>, where lightness is close to how bright a color looks to you, so every code color can sit at the same weight and none of them shouts.</p>
+<figure class="wide">
+<div class="four">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/poster-dark-960.webp 960w, /vscode/poster-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/poster-light.webp" srcset="/vscode/poster-light-960.webp 960w, /vscode/poster-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster" data-app="vscode" data-title="Visual Studio Code" data-accent="poster" loading="lazy"></picture></button>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/brass-dark-960.webp 960w, /vscode/brass-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/brass-light.webp" srcset="/vscode/brass-light-960.webp 960w, /vscode/brass-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Brass" data-app="vscode" data-title="Visual Studio Code" data-accent="brass" loading="lazy"></picture></button>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/enamel-dark-960.webp 960w, /vscode/enamel-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/enamel-light.webp" srcset="/vscode/enamel-light-960.webp 960w, /vscode/enamel-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Enamel" data-app="vscode" data-title="Visual Studio Code" data-accent="enamel" loading="lazy"></picture></button>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/patina-dark-960.webp 960w, /vscode/patina-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/patina-light.webp" srcset="/vscode/patina-light-960.webp 960w, /vscode/patina-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Patina" data-app="vscode" data-title="Visual Studio Code" data-accent="patina" loading="lazy"></picture></button>
+</div>
+<figcaption>One VS Code window in all four themes.</figcaption>
+</figure>
+<p>The taste part I measured blind. Each round put two versions of the same code side by side, with the names hidden and one small difference between them. Sometimes the other side was a popular modern theme, and I picked the one that did better on contrast, accessibility and feel. I did that 600 times. The evenings were long and exacting, telling apart minor differences between shades of gray and working out why certain color combinations or syntax spoke to me and others didn’t.</p>
 <figure class="bake">
 <div class="round" role="img" aria-label="Recreated bakeoff round: the same code twice, with Patina’s main color in teal on the left and green on the right, judged on contrast, accessibility and feel">
 <div class="round-top"><strong>A or B?</strong><span>Names hidden</span></div>
@@ -207,21 +216,9 @@ dialog[data-single] :is(.prev,.next){display:none}
 
 <figcaption>How a round looked, recreated: the same code twice, one small difference, names hidden.</figcaption>
 </figure>
-<p>The result I remember best is the gray. I was sure a warm gray would feel more mid-century, like old plastic that has sat in the sun for years. Neutral gray won 58 times out of 63, which was my own taste, with the labels off, telling me I was wrong.</p>
-<p>Patina went the other way. It started out teal, a color I can’t stand, and green won 11 of 12 rounds against it, so that one felt less like a surprise and more like a relief.</p>
-<h2>Equal weight</h2>
-<p>Two colors can look as strong as each other in a hex picker and still act differently on screen, where a yellow glows and a blue sinks. Knurl works out every color in <a href="https://oklch.com">OKLCH</a>, where lightness is close to how bright a color looks to you. That lets all the code colors sit at the same weight, so what you notice is the shape of the code and not one loud word.</p>
-<figure class="wide">
-<div class="four">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/poster-dark-960.webp 960w, /vscode/poster-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/poster-light.webp" srcset="/vscode/poster-light-960.webp 960w, /vscode/poster-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster" data-app="vscode" data-title="Visual Studio Code" data-accent="poster" loading="lazy"></picture></button>
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/brass-dark-960.webp 960w, /vscode/brass-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/brass-light.webp" srcset="/vscode/brass-light-960.webp 960w, /vscode/brass-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Brass" data-app="vscode" data-title="Visual Studio Code" data-accent="brass" loading="lazy"></picture></button>
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/enamel-dark-960.webp 960w, /vscode/enamel-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/enamel-light.webp" srcset="/vscode/enamel-light-960.webp 960w, /vscode/enamel-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Enamel" data-app="vscode" data-title="Visual Studio Code" data-accent="enamel" loading="lazy"></picture></button>
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/patina-dark-960.webp 960w, /vscode/patina-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/patina-light.webp" srcset="/vscode/patina-light-960.webp 960w, /vscode/patina-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Patina" data-app="vscode" data-title="Visual Studio Code" data-accent="patina" loading="lazy"></picture></button>
-</div>
-<figcaption>One VS Code window in all four themes.</figcaption>
-</figure>
-<h2>What Braun had already done</h2>
-<p>Afterward I wanted to know if “mid-century” meant more than a mood. I sampled colors from photos of Braun products and Dieter Rams’s swatches, and laid them next to Knurl’s colors.</p>
+<p>I was sure a warm gray would feel more mid-century, and neutral gray won 58 times out of 63. That was my own taste, with the labels off, telling me I was wrong. Patina started out teal, a color I can’t stand, and green won 11 of 12 rounds against it, which felt more like a relief than a surprise.</p>
+<h2>Checking it against Rams</h2>
+<p>Afterward I sampled colors from photos of Braun products and Dieter Rams’s swatches and laid them next to Knurl’s. The grays nearly touch. Braun’s audio color chart had also given its buttons the leaf green, honey yellow and blood orange that sit right next to Patina, Brass and Knurl’s error red (<a href="https://rams-foundation.org/magazine/texts/colors/">Rams Foundation</a>).</p>
 <figure class="wide">
 <ul class="swatches" aria-label="Braun colors next to their nearest Knurl match">
 <li><span class="chip" style="--a:#e7e5e2;--b:#e1e1e1"></span><b>Braun SK 4 panel</b><span>Knurl light gray</span></li>
@@ -232,10 +229,8 @@ dialog[data-single] :is(.prev,.next){display:none}
 </ul>
 <figcaption>Braun on the left of each chip, Knurl on the right.</figcaption>
 </figure>
-<p>The grays nearly touch. The one gap is a trace of yellow-green in Braun’s whites, the same warmth the blind rounds had already turned down.</p>
-<p>Braun’s audio color chart gave its buttons blood orange, honey yellow and leaf green (<a href="https://rams-foundation.org/magazine/texts/colors/">Rams Foundation</a>). Knurl’s error red, Brass and Patina’s green sit right next to them, which was a nice thing to find after the fact.</p>
-<h2>Every app on the desk</h2>
-<p>Every app gets the same four themes, so a string in Zed is the same blue as a string in Neovim. A link in my notes looks like a link in the editor, too. Under the hood they all read one shared palette file, which keeps them in step. Now when I move from the editor to the terminal to my notes, the words change and the room stays the same.</p>
+<h2>Every app</h2>
+<p>Then I wanted to turn that into a consistent color across all the different apps people use. A string in Zed is the same blue as a string in Neovim, and a link in my notes looks like a link in the editor, because underneath they all read one shared palette.</p>
 <h2>Where to get it</h2>
 <p>Knurl is free and MIT licensed, and <a href="/">the site</a> has install steps for each app. The palette lives at <a href="https://github.com/knurl-theme/palette">github.com/knurl-theme/palette</a>, along with notes on adding an app.</p>
 <div class="knurl end wide" role="presentation"></div>
