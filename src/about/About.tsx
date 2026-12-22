@@ -47,8 +47,8 @@ export function About() {
           Each comes in light and dark, and each looks the same in the editor as it does in the terminal and my notes.
         </p>
         <p>
-          The type follows the same idea. I set the interface in Geist and the code in Geist Mono, plain grotesques in the Swiss tradition, drawn as one family.
-          The labels around your code and the code itself end up feeling like they came from the same hand.
+          The type follows the same idea. I set the interface in Geist and the code in Geist Mono, two plain grotesques in the Swiss tradition that belong to one
+          family. The menus around your code and the code itself end up looking like parts of the same thing.
         </p>
         <h2>Measuring my own taste</h2>
         <p>
