@@ -1,11 +1,9 @@
 import type { CSSProperties } from 'react';
 import { Mark } from '../Mark';
 import { accents, modes, name, swatch } from '../theme';
-import { apps, fullSize, type App } from './apps';
+import { Island } from '../islands';
+import { apps, type App } from './apps';
 
-const sizesAttr = '(min-width:1671px) 33vw, (min-width:1100px) 50vw, 100vw';
-/** The grid shows exact halves and quarters of the native -full picture (see screenshots.py). */
-const srcset = (base: string, width: number) => `${base}-quarter.avif ${width / 4}w, ${base}.avif ${width / 2}w`;
 
 /**
  * The home page as prerendered: Poster, with pictures that follow the system's mode. The theme
@@ -56,32 +54,18 @@ export function Home() {
         </div>
       </header>
       <main>
-        {apps.map((app, i) => (
-          <Card key={app.id} app={app} lazy={i > 2} />
+        {apps.map((app) => (
+          <Card key={app.id} app={app} />
         ))}
       </main>
     </>
   );
 }
 
-function Card({ app, lazy }: { app: App; lazy: boolean }) {
-  const [width, height] = fullSize(app.id);
+function Card({ app }: { app: App }) {
   return (
     <article id={app.id}>
-      <button className="shot" type="button" aria-haspopup="dialog" data-gallery={app.id}>
-        <picture data-follow="accent mode alt">
-          <source media="(prefers-color-scheme:dark)" srcSet={srcset(`${app.id}/poster-dark`, width)} sizes={sizesAttr} />
-          <img
-            src={`${app.id}/poster-light.avif`}
-            srcSet={srcset(`${app.id}/poster-light`, width)}
-            sizes={sizesAttr}
-            width={width / 2}
-            height={height / 2}
-            alt={`${app.shown ?? app.name} in Knurl Poster`}
-            loading={lazy ? 'lazy' : undefined}
-          />
-        </picture>
-      </button>
+      <Island id={app.id} />
       <h2>{app.name}</h2>
       <p>{app.about}</p>
       <div className="links">

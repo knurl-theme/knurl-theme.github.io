@@ -2,7 +2,7 @@
 
 The page at [knurl-theme.github.io](https://knurl-theme.github.io). It shows [Knurl](https://github.com/knurl-theme) in different apps, with a link to install each one.
 
-The site is built with [Vite](https://vite.dev), React and TypeScript, and every page is prerendered to plain HTML: it reads fine without JavaScript. The pages are components in `src/`: the home page in `src/home/`, the About page in `src/about/`. A small script, `src/theme-script.ts`, runs the theme picker and is inlined in each page. React and the lightbox ([Ramka](https://ramka.dev), on Preact's compat layer) load only when someone opens a picture.
+The site is built with [Vite](https://vite.dev), React (as Preact's compat layer) and TypeScript, and every page is prerendered to plain HTML: it reads fine without JavaScript. The pages are components in `src/`: the home page in `src/home/`, the About page in `src/about/`. A small script, `src/theme-script.ts`, runs the theme picker and is inlined in each page. The figures whose pictures open the lightbox ([Ramka](https://ramka.dev)) are islands, in `src/islands.tsx`: they load and hydrate when the pointer, a finger or the keyboard first reaches one, so a page ships about 2 kB of JavaScript until then.
 
 `screenshots.py` makes every app picture, and `logo.py` makes the logo. The app pictures aren't kept here or in the app repositories, which keep only their sources: the [deploy workflow](.github/workflows/deploy.yml) builds them from those sources and publishes the site on every push to `main`.
 
@@ -39,7 +39,7 @@ Text stays sharp because no window pixel is ever resampled by an odd factor: the
 1. Capture the app's own window in all eight themes, at retina size, without its shadow. Show the same content each time and nothing personal. If the window is see-through, put a plain white or `#1d1d1f` sheet behind it.
 2. Pick an [Unsplash](https://unsplash.com) photo of a mid-century object that no other app uses. Blur it and give it a fine texture in [ASCII Magic](https://www.ascii-magic.com), so that the window stands out. Add its credit below.
 3. Save both as sources in the app's repository, add the app to `APPS` in `screenshots.py` and run it to check the pictures. Commit only the sources; neither repository keeps what it builds.
-4. Add the app to `src/home/apps.ts` and to the [organization page](https://github.com/knurl-theme/.github/blob/main/profile/README.md). Pushing to `main` publishes it.
+4. Add the app to `src/home/apps.ts` and to the [organization page](https://github.com/knurl-theme/.github/blob/main/profile/README.md). Every list of apps on the site is sorted by name for you, so the new one can go anywhere in `apps.ts`; the organization page's list has to be in alphabetical order, which its checks enforce. Pushing to `main` publishes it.
 5. In the app's repository, show `https://knurl-theme.github.io/<app>/readme.webp` in the README with a link to `https://knurl-theme.github.io/#<app>`, set the website to this page, and, once the site is published, download `https://knurl-theme.github.io/<app>/social.jpg` and upload it under **Settings**, **Social preview**. Do the same whenever the app's sources change. For Obsidian and Thymer, also copy `public/<app>/screenshot.png` to the top of the app's repository then.
 
 ## Logo

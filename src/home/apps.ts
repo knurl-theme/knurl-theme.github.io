@@ -1,6 +1,6 @@
 import sizes from 'virtual:sizes/home';
 
-/** The apps on the home page, in order. `id` is the folder of its pictures in public/ and the page anchor. */
+/** The apps. `id` is the folder of its pictures in public/ and the page anchor. */
 export type App = {
   id: string;
   name: string;
@@ -11,7 +11,7 @@ export type App = {
   label?: string;
 };
 
-export const apps: App[] = [
+const list: App[] = [
   {
     id: 'vscode',
     name: 'Visual Studio Code',
@@ -39,6 +39,9 @@ export const apps: App[] = [
     label: 'for JetBrains IDEs',
   },
 ];
+
+/** The apps in the order every list on the site shows them: by name, alphabetically, so a new app needs no placing. */
+export const apps = list.toSorted((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 
 /** The size of an app's native -full picture; all eight themes share it. */
 export const fullSize = (app: string) => sizes[`${app}/poster-light-full.webp`];

@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
 import { Mark } from '../Mark';
 import { accents, modes, name, swatch } from '../theme';
-import { tiles } from './bakeoff';
-import { era, four, nine } from './figures';
+import { Island } from '../islands';
+import { era } from './figures';
 
 const css = (vars: Record<string, string | number>) => vars as CSSProperties;
 
@@ -38,7 +38,7 @@ export function About() {
             of living with it you stop noticing it at all because it does its job and leaves you to do yours. That’s all I ask of the tools on my desk.
           </p>
         </header>
-        <div className="knurl wide" role="presentation" />
+        <Rule />
         <Nine />
         <p>
           Knurl is my go at that. Most of the window is gray, and the theme’s one color marks what you act on, like keywords and links. I named the four themes
@@ -52,8 +52,8 @@ export function About() {
         </p>
         <h2>Measuring my own taste</h2>
         <p>
-          I don’t entirely trust my eye. Give me an hour with two grays and I’ll find reasons to love both, usually in favor of whichever one I made last. So I
-          hid the labels.
+          I don’t entirely trust my eye. Give me an hour with two grays and I’ll find reasons to love both, usually in favor of whichever one I made last. After a
+          while I started comparing them with their names hidden.
         </p>
         <p>
           Each round put the same code on screen twice, side by side, with one small difference between them, and sometimes the rival was a popular modern
@@ -79,7 +79,7 @@ export function About() {
           see them side by side.
         </p>
         <Swatches />
-        <h2>The same colors in every app</h2>
+        <h2>Beyond the editor</h2>
         <p>
           The editor was only ever half the problem. I wanted the terminal to look like the editor and my notes to look like both, so that a string is the same
           color wherever I meet it and a link always looks like a link. Underneath, every app reads one shared palette, worked out in{' '}
@@ -91,7 +91,7 @@ export function About() {
           Knurl is free and open source. <a href="/">The site</a> has install steps for each app, and{' '}
           <a href="https://github.com/knurl-theme/palette">the palette</a> is on GitHub if you’d like to take it somewhere new.
         </p>
-        <div className="knurl end wide" role="presentation" />
+        <Rule diamond />
       </article>
     </>
   );
@@ -104,7 +104,7 @@ function Picker() {
         <legend>Theme</legend>
         {accents.map((accent) => (
           <label key={accent} title={name(accent)}>
-            <input type="radio" name="accent" id={accent} defaultChecked={accent === 'poster'} />
+            <input type="radio" name="accent" id={accent} defaultChecked={accent === 'poster'} aria-label={name(accent)} />
             <span>
               <i style={css({ '--c': swatch[accent] })} />
               <b>{name(accent)}</b>
@@ -112,12 +112,15 @@ function Picker() {
           </label>
         ))}
       </fieldset>
-      <fieldset>
+      <fieldset className="mode">
         <legend>Mode</legend>
         {modes.map((mode) => (
-          <label key={mode}>
-            <input type="radio" name="mode" id={mode} />
-            <span>{name(mode)}</span>
+          <label key={mode} title={name(mode)}>
+            <input type="radio" name="mode" id={mode} aria-label={name(mode)} />
+            <span>
+              <i />
+              <b>{name(mode)}</b>
+            </span>
           </label>
         ))}
       </fieldset>
@@ -125,68 +128,11 @@ function Picker() {
   );
 }
 
-/**
- * A figure picture that opens the lightbox, cut to its displayed widths at 1x, 2x and 3x
- * (see team/launch/bakeoff-grid) so text is never rescaled. `base` is its path without
- * the mode and width, in Poster light.
- */
-type ShotProps = {
-  gallery: string;
-  base: string;
-  follow: string;
-  widths: number[];
-  sizes: string;
-  width: number;
-  height: number;
-  alt: string;
-  lazy?: boolean;
-  low?: boolean;
-  className?: string;
-  style?: CSSProperties;
-};
-
-function Shot(s: ShotProps) {
-  const srcset = (mode: string) => s.widths.map((w) => `${s.base}-${mode}-${w}.webp ${w}w`).join(', ');
-  const src = s.widths.length > 1 ? s.widths.at(-2) : s.widths[0];
-  return (
-    <button className={s.className ?? 'shot'} type="button" aria-haspopup="dialog" data-gallery={s.gallery} style={s.style}>
-      <picture data-follow={s.follow}>
-        <source media="(prefers-color-scheme:dark)" srcSet={srcset('dark')} sizes={s.sizes} />
-        <img
-          src={`${s.base}-light-${src}.webp`}
-          srcSet={srcset('light')}
-          sizes={s.sizes}
-          width={s.width}
-          height={s.height}
-          alt={s.alt}
-          loading={s.lazy ? 'lazy' : undefined}
-          decoding={s.low !== undefined ? 'async' : undefined}
-          fetchPriority={s.low ? 'low' : undefined}
-        />
-      </picture>
-    </button>
-  );
-}
-
 /** Every app, in the reader's accent. */
 function Nine() {
   return (
     <figure className="wide">
-      <div className="nine">
-        {nine.map(([app, title]) => (
-          <Shot
-            key={app}
-            gallery="nine"
-            base={`/about/nine/${app}/poster`}
-            follow="accent mode alt"
-            widths={[224, 336, 364, 728, 1092]}
-            sizes="(min-width:1200px) 364px, (max-width:430px) 112px, 30vw"
-            width={364}
-            height={228}
-            alt={`${title} in Knurl Poster`}
-          />
-        ))}
-      </div>
+      <Island id="nine" className="nine" />
     </figure>
   );
 }
@@ -195,22 +141,7 @@ function Nine() {
 function Four() {
   return (
     <figure className="wide">
-      <div className="four">
-        {four.map((accent) => (
-          <Shot
-            key={accent}
-            gallery="four"
-            base={`/about/four/vscode/${accent}`}
-            follow="mode alt"
-            widths={[342, 513, 552, 1104, 1656]}
-            sizes="(min-width:1200px) 552px, (max-width:430px) 171px, 46vw"
-            width={552}
-            height={381}
-            alt={`Visual Studio Code in Knurl ${name(accent)}`}
-            lazy
-          />
-        ))}
-      </div>
+      <Island id="four" className="four" />
     </figure>
   );
 }
@@ -220,24 +151,7 @@ function Bakeoff() {
   return (
     <figure className="field-fig bleed" aria-label="The bakeoff">
       <div className="bowl">
-        <div className="bulge">
-          {tiles.map((tile) => (
-            <Shot
-              key={tile.base}
-              gallery="bakeoff"
-              base={`/about/${tile.base}`}
-              follow="mode"
-              widths={tile.widths}
-              sizes={tile.sizes}
-              width={tile.width}
-              height={tile.height}
-              alt={tile.title}
-              low={tile.low}
-              className={tile.kind ? `shot tile ${tile.kind}` : 'shot tile'}
-              style={css(tile.style)}
-            />
-          ))}
-        </div>
+        <Island id="bakeoff" className="bulge" />
       </div>
     </figure>
   );
@@ -248,7 +162,7 @@ function Swatches() {
   return (
     <figure className="wide">
       <div className="cover-wrap">
-        <button className="shot cover" type="button" aria-haspopup="dialog" data-gallery="braun" aria-label={era.label} />
+        <Island id="braun" />
         <ul className="swatches" aria-label={era.label}>
           {era.colors.map(([a, b, from, knurl]) => (
             <li key={from}>
@@ -260,5 +174,28 @@ function Swatches() {
         </ul>
       </div>
     </figure>
+  );
+}
+
+/**
+ * The knurled rule: the logo's crosshatch, as one SVG. Its lines cross every 10px along the
+ * middle, and the diamond sits on the crossing at the rule's center like the logo's, its corners
+ * in the middle of the four cells around it and its edges parallel to the lines. The SVG is
+ * wider than any screen and its center is placed on a whole pixel (see about.css), so the
+ * lattice runs out evenly at both ends.
+ */
+function Rule({ diamond }: { diamond?: boolean }) {
+  return (
+    <div className={diamond ? 'knurl end' : 'knurl'} role="presentation">
+      <svg width="4000" height="16" viewBox="0 0 4000 16" aria-hidden="true">
+        <defs>
+          <pattern id={diamond ? 'hatch-end' : 'hatch'} x="1995" y="3" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M-1-1L11 11M11-1L-1 11" stroke="var(--rule)" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect width="4000" height="16" fill={`url(#${diamond ? 'hatch-end' : 'hatch'})`} />
+        {diamond && <path d="M2000 3L2005 8L2000 13L1995 8Z" fill="var(--fill)" />}
+      </svg>
+    </div>
   );
 }

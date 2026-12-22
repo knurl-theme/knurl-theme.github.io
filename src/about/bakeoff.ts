@@ -2,7 +2,6 @@
 // displayed widths (`widths`, at 1x, 2x and 3x), and `style` places it on the bowl (see about.css).
 export type Tile = {
   base: string;
-  title: string;
   kind: 'far' | 'center' | null;
   style: Record<string, string>;
   widths: number[];
@@ -15,7 +14,6 @@ export type Tile = {
 export const tiles: Tile[] = [
   {
     base: 'bakeoff/poster-0',
-    title: 'Poster in Pigments',
     kind: 'far',
     style: { '--d': '1.0', '--x': '-1.0', '--px': '-2.0', '--y': '-1.0', '--paper': 'light-dark(#f5f8fa,#161819)' },
     widths: [177],
@@ -26,7 +24,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/poster-1',
-    title: 'Poster in the warm-paper round',
     kind: 'far',
     style: { '--d': '0.884', '--x': '-0.75', '--px': '-1.5', '--y': '-1.0', '--paper': 'light-dark(#fbf8f2,#22201c)' },
     widths: [182],
@@ -37,7 +34,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/poster-2',
-    title: 'Poster in the gray-white round',
     kind: null,
     style: { '--d': '0.791', '--x': '-0.5', '--px': '-1.0', '--y': '-1.0', '--paper': 'light-dark(#f9f9f3,#20211e)' },
     widths: [96, 185, 192, 288, 370, 555],
@@ -48,7 +44,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/poster-3',
-    title: 'Poster in the light warm-paper round',
     kind: null,
     style: { '--d': '0.729', '--x': '-0.25', '--px': '-0.5', '--y': '-1.0', '--paper': 'light-dark(#fdfcf9,#21201e)' },
     widths: [97, 188, 194, 291, 376, 564],
@@ -59,7 +54,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/poster-4',
-    title: 'Poster in Knurl today',
     kind: null,
     style: { '--d': '0.707', '--x': '0.0', '--px': '0.0', '--y': '-1.0', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [98, 189, 196, 294, 378, 567],
@@ -70,7 +64,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/poster-5',
-    title: 'Poster in the neutral round',
     kind: null,
     style: { '--d': '0.729', '--x': '0.25', '--px': '0.5', '--y': '-1.0', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [97, 188, 194, 291, 376, 564],
@@ -81,7 +74,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/poster-6',
-    title: 'Poster in the warm-light, neutral-dark round',
     kind: null,
     style: { '--d': '0.791', '--x': '0.5', '--px': '1.0', '--y': '-1.0', '--paper': 'light-dark(#fbf8f2,#202020)' },
     widths: [96, 185, 192, 288, 370, 555],
@@ -92,7 +84,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/poster-7',
-    title: 'Poster in the neutral-paper proposal',
     kind: 'far',
     style: { '--d': '0.884', '--x': '0.75', '--px': '1.5', '--y': '-1.0', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [182],
@@ -103,7 +94,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/poster-8',
-    title: 'Poster in the teal-properties palette',
     kind: 'far',
     style: { '--d': '1.0', '--x': '1.0', '--px': '2.0', '--y': '-1.0', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [177],
@@ -114,7 +104,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/brass-0',
-    title: 'Brass in Pigments',
     kind: 'far',
     style: { '--d': '0.745', '--x': '-1.0', '--px': '-2.0', '--y': '-0.333', '--paper': 'light-dark(#f5f8fa,#171a1c)' },
     widths: [187],
@@ -125,7 +114,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/brass-1',
-    title: 'Brass in the warm-paper round',
     kind: 'far',
     style: { '--d': '0.58', '--x': '-0.75', '--px': '-1.5', '--y': '-0.333', '--paper': 'light-dark(#fbf8f2,#22201c)' },
     widths: [193],
@@ -136,7 +124,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/brass-2',
-    title: 'Brass in the gray-white round',
     kind: null,
     style: { '--d': '0.425', '--x': '-0.5', '--px': '-1.0', '--y': '-0.333', '--paper': 'light-dark(#f9f9f3,#20211e)' },
     widths: [103, 199, 206, 309, 398, 597],
@@ -147,7 +134,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/brass-3',
-    title: 'Brass in the light warm-paper round',
     kind: null,
     style: { '--d': '0.294', '--x': '-0.25', '--px': '-0.5', '--y': '-0.333', '--paper': 'light-dark(#fdfcf9,#21201e)' },
     widths: [106, 205, 212, 318, 410, 615],
@@ -158,7 +144,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/brass-4',
-    title: 'Brass in Knurl today',
     kind: 'center',
     style: { '--d': '0.235', '--x': '0.0', '--px': '0.0', '--y': '-0.333', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [107, 207, 214, 321, 414, 621],
@@ -169,7 +154,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/brass-5',
-    title: 'Brass in the neutral round',
     kind: null,
     style: { '--d': '0.294', '--x': '0.25', '--px': '0.5', '--y': '-0.333', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [106, 205, 212, 318, 410, 615],
@@ -180,7 +164,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/brass-6',
-    title: 'Brass in the warm-light, neutral-dark round',
     kind: null,
     style: { '--d': '0.425', '--x': '0.5', '--px': '1.0', '--y': '-0.333', '--paper': 'light-dark(#fbf8f2,#202020)' },
     widths: [103, 199, 206, 309, 398, 597],
@@ -191,7 +174,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/brass-7',
-    title: 'Brass in the neutral-paper proposal',
     kind: 'far',
     style: { '--d': '0.58', '--x': '0.75', '--px': '1.5', '--y': '-0.333', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [193],
@@ -202,7 +184,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/brass-8',
-    title: 'Brass in the teal-properties palette',
     kind: 'far',
     style: { '--d': '0.745', '--x': '1.0', '--px': '2.0', '--y': '-0.333', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [187],
@@ -213,7 +194,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/enamel-0',
-    title: 'Enamel in Pigments',
     kind: 'far',
     style: { '--d': '0.745', '--x': '-1.0', '--px': '-2.0', '--y': '0.333', '--paper': 'light-dark(#f6f8fa,#14171b)' },
     widths: [187],
@@ -224,7 +204,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/enamel-1',
-    title: 'Enamel in the warm-paper round',
     kind: 'far',
     style: { '--d': '0.58', '--x': '-0.75', '--px': '-1.5', '--y': '0.333', '--paper': 'light-dark(#fbf8f2,#22201c)' },
     widths: [193],
@@ -235,7 +214,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/enamel-2',
-    title: 'Enamel in the gray-white round',
     kind: null,
     style: { '--d': '0.425', '--x': '-0.5', '--px': '-1.0', '--y': '0.333', '--paper': 'light-dark(#f9f9f3,#20211e)' },
     widths: [103, 199, 206, 309, 398, 597],
@@ -246,7 +224,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/enamel-3',
-    title: 'Enamel in the light warm-paper round',
     kind: null,
     style: { '--d': '0.294', '--x': '-0.25', '--px': '-0.5', '--y': '0.333', '--paper': 'light-dark(#fdfcf9,#21201e)' },
     widths: [106, 205, 212, 318, 410, 615],
@@ -257,7 +234,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/enamel-4',
-    title: 'Enamel in Knurl today',
     kind: 'center',
     style: { '--d': '0.235', '--x': '0.0', '--px': '0.0', '--y': '0.333', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [107, 207, 214, 321, 414, 621],
@@ -268,7 +244,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/enamel-5',
-    title: 'Enamel in the neutral round',
     kind: null,
     style: { '--d': '0.294', '--x': '0.25', '--px': '0.5', '--y': '0.333', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [106, 205, 212, 318, 410, 615],
@@ -279,7 +254,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/enamel-6',
-    title: 'Enamel in the warm-light, neutral-dark round',
     kind: null,
     style: { '--d': '0.425', '--x': '0.5', '--px': '1.0', '--y': '0.333', '--paper': 'light-dark(#fbf8f2,#202020)' },
     widths: [103, 199, 206, 309, 398, 597],
@@ -290,7 +264,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/enamel-7',
-    title: 'Enamel in the neutral-paper proposal',
     kind: 'far',
     style: { '--d': '0.58', '--x': '0.75', '--px': '1.5', '--y': '0.333', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [193],
@@ -301,7 +274,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/enamel-8',
-    title: 'Enamel in the teal-properties palette',
     kind: 'far',
     style: { '--d': '0.745', '--x': '1.0', '--px': '2.0', '--y': '0.333', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [187],
@@ -312,7 +284,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/patina-0',
-    title: 'Patina in Pigments',
     kind: 'far',
     style: { '--d': '1.0', '--x': '-1.0', '--px': '-2.0', '--y': '1.0', '--paper': 'light-dark(#f5f8f8,#161b1a)' },
     widths: [177],
@@ -323,7 +294,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/patina-1',
-    title: 'Patina in the warm-paper round',
     kind: 'far',
     style: { '--d': '0.884', '--x': '-0.75', '--px': '-1.5', '--y': '1.0', '--paper': 'light-dark(#fbf8f2,#22201c)' },
     widths: [182],
@@ -334,7 +304,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/patina-2',
-    title: 'Patina in the gray-white round',
     kind: null,
     style: { '--d': '0.791', '--x': '-0.5', '--px': '-1.0', '--y': '1.0', '--paper': 'light-dark(#f9f9f3,#20211e)' },
     widths: [96, 185, 192, 288, 370, 555],
@@ -345,7 +314,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/patina-3',
-    title: 'Patina in the light warm-paper round',
     kind: null,
     style: { '--d': '0.729', '--x': '-0.25', '--px': '-0.5', '--y': '1.0', '--paper': 'light-dark(#fdfcf9,#21201e)' },
     widths: [97, 188, 194, 291, 376, 564],
@@ -356,7 +324,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/patina-4',
-    title: 'Patina in Knurl today',
     kind: null,
     style: { '--d': '0.707', '--x': '0.0', '--px': '0.0', '--y': '1.0', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [98, 189, 196, 294, 378, 567],
@@ -367,7 +334,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/patina-5',
-    title: 'Patina in the neutral round',
     kind: null,
     style: { '--d': '0.729', '--x': '0.25', '--px': '0.5', '--y': '1.0', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [97, 188, 194, 291, 376, 564],
@@ -378,7 +344,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/patina-6',
-    title: 'Patina in the warm-light, neutral-dark round',
     kind: null,
     style: { '--d': '0.791', '--x': '0.5', '--px': '1.0', '--y': '1.0', '--paper': 'light-dark(#fbf8f2,#202020)' },
     widths: [96, 185, 192, 288, 370, 555],
@@ -389,7 +354,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/patina-7',
-    title: 'Patina in the neutral-paper proposal',
     kind: 'far',
     style: { '--d': '0.884', '--x': '0.75', '--px': '1.5', '--y': '1.0', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [182],
@@ -400,7 +364,6 @@ export const tiles: Tile[] = [
   },
   {
     base: 'bakeoff/patina-8',
-    title: 'Patina in the teal-properties palette',
     kind: 'far',
     style: { '--d': '1.0', '--x': '1.0', '--px': '2.0', '--y': '1.0', '--paper': 'light-dark(#ffffff,#202020)' },
     widths: [177],
@@ -410,3 +373,36 @@ export const tiles: Tile[] = [
     low: true,
   },
 ];
+
+/**
+ * What a reader sees in each column, in plain words, light then dark: the column in the
+ * middle is Knurl as it is, and so are the two identical to it.
+ */
+const looks: [string, string][] = [
+  ['on blue-gray paper', 'on blue-black paper'],
+  ['on warm paper', 'on warm dark paper'],
+  ['on gray-white paper', 'on greenish dark paper'],
+  ['on pale warm paper', 'on soft warm dark paper'],
+  ['', ''],
+  ['', ''],
+  ['on warm paper', 'with warm gray text'],
+  ['with plain property names', 'with plain property names'],
+  ['', ''],
+];
+
+/** Where an accent's tile differs from the column's look. */
+const exceptions: Record<string, [string, string]> = {
+  'poster-0': ['with blue functions on blue-gray paper', 'with blue functions on blue-black paper'],
+  'patina-0': ['in teal on blue-gray paper', 'in teal on blue-black paper'],
+  'poster-7': ['with blue functions and plain property names', 'with blue functions and plain property names'],
+  'patina-7': ['with blue functions and plain property names', 'with blue functions and plain property names'],
+  'poster-8': ['with blue functions', 'with blue functions'],
+};
+
+/** A tile's caption, such as "Enamel on warm paper"; its alt text is the light one. */
+export function caption(tile: Tile, mode: 'light' | 'dark' = 'light') {
+  const key = tile.base.split('/')[1];
+  const [accent, column] = key.split('-');
+  const look = (exceptions[key] ?? looks[Number(column)])[mode === 'light' ? 0 : 1];
+  return `${accent[0].toUpperCase()}${accent.slice(1)}${look ? ` ${look}` : ''}`;
+}

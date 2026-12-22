@@ -43,10 +43,35 @@
 
   apply(stored());
   dark.addEventListener('change', () => apply(stored()));
+  // A new accent or mode crossfades in (the CSS is in each page's stylesheet, under data-vt).
+  // The browser has already checked the new radio, so it is put back for the old picture, and the
+  // crossfade waits briefly for the new pictures in view, so it never shows the old theme's.
+  // A choice made during a crossfade cuts it short rather than queueing behind it.
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  const inView = () =>
+    [...document.querySelectorAll<HTMLImageElement>('[data-follow] img')].filter((img) => {
+      const r = img.getBoundingClientRect();
+      return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+    });
+  let latest: ViewTransition | undefined;
   form.addEventListener('change', (e) => {
     const input = e.target as HTMLInputElement;
-    localStorage[input.name] = input.id;
-    apply(stored());
+    const choose = () => {
+      localStorage[input.name] = input.id;
+      apply(stored());
+    };
+    if (!document.startViewTransition || still.matches) return choose();
+    (document.getElementById(stored()[input.name as 'accent' | 'mode']) as HTMLInputElement).checked = true;
+    root.dataset.vt = input.name;
+    const crossfade = document.startViewTransition(async () => {
+      choose();
+      input.focus();
+      await Promise.race([Promise.all(inView().map((img) => img.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 300))]);
+    });
+    latest = crossfade;
+    crossfade.finished.finally(() => {
+      if (latest === crossfade) delete root.dataset.vt;
+    });
   });
   // Fetch the pictures a choice would show while the pointer is over it.
   form.addEventListener('pointerover', (e) => {
