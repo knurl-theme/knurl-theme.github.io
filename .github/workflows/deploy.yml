@@ -43,6 +43,7 @@ jobs:
             site/public/*/
             !site/public/logo/
             !site/public/about/
+            site/public/social.jpg
           key: screenshots-${{ hashFiles('*/docs/screenshots/source/**', 'site/screenshots.py') }}
 
       - uses: astral-sh/setup-uv@v10.4.2
@@ -51,7 +52,7 @@ jobs:
       - name: Build the screenshots
         if: steps.screenshots.outputs.cache-hit != 'true'
         working-directory: site
-        run: uv run --with pillow python screenshots.py --site
+        run: uv run --with pillow python screenshots.py
 
       - uses: actions/setup-node@v7
         with:

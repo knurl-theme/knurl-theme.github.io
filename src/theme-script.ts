@@ -49,12 +49,11 @@
     apply(stored());
   });
   // Fetch the pictures a choice would show while the pointer is over it.
-  if (form.dataset.preload !== undefined)
-    form.addEventListener('pointerover', (e) => {
-      const input = (e.target as Element).closest('label')?.control as HTMLInputElement | undefined;
-      if (!input || input.checked) return;
-      const next = { ...stored(), [input.name]: input.id };
-      for (const img of document.querySelectorAll<HTMLImageElement>('[data-follow] img'))
-        new Image().src = rewrite('accent mode', img.getAttribute('src')!, next);
-    });
+  form.addEventListener('pointerover', (e) => {
+    const input = (e.target as Element).closest('label')?.control as HTMLInputElement | undefined;
+    if (!input || input.checked) return;
+    const next = { ...stored(), [input.name]: input.id };
+    for (const picture of document.querySelectorAll<HTMLElement>('[data-follow]'))
+      new Image().src = rewrite(picture.dataset.follow!, picture.querySelector('img')!.getAttribute('src')!, next);
+  });
 }
