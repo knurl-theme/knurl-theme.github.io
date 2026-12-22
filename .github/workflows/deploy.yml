@@ -45,7 +45,7 @@ jobs:
             !site/public/about/
           key: screenshots-${{ hashFiles('*/docs/screenshots/source/**', 'site/screenshots.py') }}
 
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         if: steps.screenshots.outputs.cache-hit != 'true'
 
       - name: Build the screenshots
