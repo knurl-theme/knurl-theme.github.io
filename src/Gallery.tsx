@@ -118,16 +118,35 @@ function crossfade(update: () => void) {
 /**
  * A picture at rest, fitted to the slide box but never above one image pixel per screen pixel,
  * and Zoom's maximum, which brings it to exactly that. 1x screens get the exact half.
+ *
+ * Once the slide box is measured, the img is laid out at its native size and scaled down to fit,
+ * and the active slide's img gets its own layer (lightbox.css). Zoom keeps its wrapper on a layer
+ * (will-change), which Safari, and Chrome too, draws once at its resting size and then only
+ * scales as the zoom grows, so a picture laid out at the fitted size went soft when zoomed in,
+ * worst on iPhone. Laid out at native size, the img's layer holds every image pixel, and
+ * zooming in moves its scale back toward 1.
  */
 function Native({ picture, box: [boxWidth, boxHeight] }: { picture: Picture; box: [number, number] }) {
   const dpr = devicePixelRatio;
   const half = picture.half && dpr < 1.5;
   const native = (half ? picture.width / 2 : picture.width) / dpr;
   const fitted = Math.min(native, boxWidth, (boxHeight * picture.width) / picture.height);
+  const measured = boxWidth > 1;
+  const scaled: React.CSSProperties | undefined = measured
+    ? { width: native, height: (native * picture.height) / picture.width, transform: `scale(${fitted / native})` }
+    : undefined;
   return (
     <Lightbox.Zoom className="lb-zoom" maxZoom={Math.max(1, native / fitted)}>
       <Lightbox.Media className="lb-media" width={picture.width} height={picture.height} style={{ maxWidth: native }}>
-        <img src={half ? picture.half : picture.src} alt={picture.alt} width={picture.width} height={picture.height} draggable={false} />
+        <img
+          className={measured ? 'native' : undefined}
+          style={scaled}
+          src={half ? picture.half : picture.src}
+          alt={picture.alt}
+          width={picture.width}
+          height={picture.height}
+          draggable={false}
+        />
       </Lightbox.Media>
     </Lightbox.Zoom>
   );
