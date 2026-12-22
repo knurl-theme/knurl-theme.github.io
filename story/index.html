@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>One palette, nine apps – Knurl</title>
-<meta name="description" content="How Knurl’s four mid-century themes come out of one palette file and reach nine apps.">
+<title>Measuring my own taste – Knurl</title>
+<meta name="description" content="Four mid-century color themes for nine apps, built from one OKLCH palette and picked in 600 blind rounds.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="article">
-<meta property="og:title" content="One palette, nine apps">
-<meta property="og:description" content="How Knurl’s four mid-century themes come out of one palette file and reach nine apps.">
+<meta property="og:title" content="Measuring my own taste">
+<meta property="og:description" content="Four mid-century color themes for nine apps, built from one OKLCH palette and picked in 600 blind rounds.">
 <meta property="og:url" content="https://knurl-theme.github.io/story/">
 <meta property="og:image" content="https://knurl-theme.github.io/social.jpg">
 <meta property="og:image:width" content="1280">
@@ -58,12 +58,13 @@ input:focus-visible+span{outline:2px solid var(--link);outline-offset:-2px}
 article{display:grid;grid-template-columns:[full-start] minmax(var(--gutter),1fr) [wide-start] minmax(0,12rem) [text-start] min(var(--measure),100% - 2*var(--gutter)) [text-end] minmax(0,12rem) [wide-end] minmax(var(--gutter),1fr) [full-end];padding-bottom:clamp(64px,10vw,140px)}
 article>*{grid-column:text}
 article>.wide{grid-column:wide}
-.head{grid-column:wide;padding-block:clamp(56px,10vw,136px) clamp(28px,4vw,48px)}
+.head{grid-column:wide;padding-block:clamp(56px,10vw,136px) clamp(20px,2.5vw,28px)}
 h1{margin:0;color:var(--ink);font-weight:500;font-size:clamp(2.6rem,1rem + 6.4vw,6.4rem);line-height:1;letter-spacing:-.035em;text-wrap:balance;margin-left:-.05em}
 .lede{max-width:var(--measure);margin:clamp(24px,3vw,36px) 0 0;color:var(--ink);font-size:1.25rem;line-height:1.5;text-wrap:pretty}
 .knurl{height:16px;margin-block:0 clamp(32px,5vw,56px);background:repeating-linear-gradient(45deg,var(--rule) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,var(--rule) 0 1px,transparent 1px 7px);position:relative}
 .knurl.end{margin-block:clamp(56px,8vw,96px) 0}
 .knurl.end::after{content:"";position:absolute;right:12%;top:50%;width:10px;height:10px;background:var(--fill);translate:0 -50%;rotate:45deg}
+.lede2{margin:0 0 clamp(32px,5vw,56px);grid-column:wide;max-width:var(--measure);color:var(--ink);font-size:1.1rem;line-height:1.5;text-wrap:pretty}
 h2{margin:2.6em 0 0;color:var(--ink);font-weight:500;font-size:1.6rem;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
 p,ul,article>pre{margin:1em 0 0}
 h2+p{margin-top:.75em}
@@ -81,13 +82,6 @@ img{display:block;width:100%;height:auto}
 .shot img{border-radius:6px;background:light-dark(#e1e1e1,#0f0f0f)}
 .nine{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.2vw,16px)}
 .four{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,1.4vw,18px)}
-.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,1.6vw,20px)}
-.plate{padding:clamp(12px,3vw,40px);border-radius:12px;background:var(--plate)}
-.plate .shot img{background:none;box-shadow:0 0 0 1px var(--track)}
-.pair p{margin:10px 0 0;color:var(--quiet);font-size:.8rem}
-.pair p b{color:var(--ink);font-weight:500}
-.type .shot img{border-radius:6px}
-@media(max-width:640px){.pair{grid-template-columns:1fr}}
 
 /* Bakeoff figure */
 .tally{width:100%;border-collapse:collapse;font-size:.85rem}
@@ -169,11 +163,11 @@ dialog[data-single] :is(.prev,.next){display:none}
 </div>
 <article>
 <header class="head">
-<h1>One palette, nine apps</h1>
-<p class="lede">Knurl is a set of themes for the apps I use every day: VS Code, Zed, JetBrains IDEs, Neovim, Ghostty, Sublime Text (with bat and delta), Obsidian, Thymer and Raycast. There are four themes, Poster, Brass, Enamel and Patina, each in light and dark. Every one of them comes out of a single file.</p>
+<h1>Measuring my own taste</h1>
+<p class="lede">I made a set of color themes, and I didn’t want my taste alone to pick the colors. I know how it fails. I like what I made yesterday. I like a name I’ve grown attached to. I like whatever is new. I took the labels off and judged 600 blind rounds instead, and my own taste lost some arguments.</p>
 </header>
+<p class="lede2">The project is Knurl. It has four themes, Poster, Brass, Enamel and Patina, each in light and dark. They cover the nine apps I use every day: VS Code, Zed, JetBrains IDEs, Neovim, Ghostty, Sublime Text (plus bat and delta, which read Sublime themes), Obsidian, Thymer and Raycast. They all come out of one Python file.</p>
 <div class="knurl wide" role="presentation"></div>
-
 <figure class="wide">
 <div class="nine">
 <button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/poster-dark-960.webp 960w, /vscode/poster-dark.webp 1920w" sizes="(min-width:1100px) 25vw, 33vw"><img src="/vscode/poster-light.webp" srcset="/vscode/poster-light-960.webp 960w, /vscode/poster-light.webp 1920w" sizes="(min-width:1100px) 25vw, 33vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster" data-app="vscode" data-title="Visual Studio Code"></picture></button>
@@ -188,37 +182,13 @@ dialog[data-single] :is(.prev,.next){display:none}
 </div>
 <figcaption id="nine-caption">Knurl Poster in all nine apps.</figcaption>
 </figure>
-
-<h2>Why mid-century</h2>
-<p>I wanted my desk to feel like a well-made object rather than a screen full of neon. The things I had in mind were mid-century: Braun radios, enamel signs, brass fittings, posters set in two colors. They use a lot of quiet gray and white, and color only where it means something, like a power button.</p>
-<p>So Knurl works the same way. The window is gray. One main color leads: keywords, links, buttons and the selection. Each theme is named after a material that has that color. Poster is vermilion, Brass is a warm ochre, Enamel is blue and Patina is green.</p>
-
-<h2>OKLCH, so no color shouts</h2>
-<p>Most themes pick hex values by eye. That’s how you end up with a yellow that glows and a blue you can barely read on the same background. Our eyes don’t see hex or HSL lightness evenly.</p>
-<p>Knurl works every color out in <a href="https://oklch.com">OKLCH</a>, where lightness is close to how bright a color looks. That makes it possible to give every code color the same weight. In dark mode, strings, numbers, types, properties and functions each sit at about 7:1 contrast. None of them jumps out, so the structure of the code does the work, not one loud token.</p>
-<p>The build enforces the rest. <a href="https://github.com/knurl-theme/palette/blob/main/build.py"><code>build.py</code></a> fails if any text drops below WCAG AA, if a dark-mode link scores under 55 in APCA, or if keywords get too close to the error red for color-blind readers. The lowest text contrast in the palette today is 4.5:1, and dark links score 57 or more.</p>
-
-<figure class="wide">
-<div class="four">
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/poster-dark-960.webp 960w, /vscode/poster-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/poster-light.webp" srcset="/vscode/poster-light-960.webp 960w, /vscode/poster-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster" data-app="vscode" data-title="Visual Studio Code" data-accent="poster" loading="lazy"></picture></button>
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/brass-dark-960.webp 960w, /vscode/brass-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/brass-light.webp" srcset="/vscode/brass-light-960.webp 960w, /vscode/brass-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Brass" data-app="vscode" data-title="Visual Studio Code" data-accent="brass" loading="lazy"></picture></button>
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/enamel-dark-960.webp 960w, /vscode/enamel-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/enamel-light.webp" srcset="/vscode/enamel-light-960.webp 960w, /vscode/enamel-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Enamel" data-app="vscode" data-title="Visual Studio Code" data-accent="enamel" loading="lazy"></picture></button>
-<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/patina-dark-960.webp 960w, /vscode/patina-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/patina-light.webp" srcset="/vscode/patina-light-960.webp 960w, /vscode/patina-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Patina" data-app="vscode" data-title="Visual Studio Code" data-accent="patina" loading="lazy"></picture></button>
-</div>
-<figcaption>One VS Code window in all four themes.</figcaption>
-</figure>
-
-<h2>A blind bakeoff instead of my taste</h2>
-<p>I don’t trust my own eye for long. After an hour of looking at grays, they all look fine. So I sat through 600 rounds of a blind bakeoff myself: slight variations side by side, names hidden, judged on several axes against popular modern themes. Round by round it dialed in contrast, accessibility and feel. It took a long time.</p>
-<p>Some of it confirmed what I expected, and some of it didn’t:</p>
-<ul>
-<li><strong>Neutral grays beat cool, warm and tinted grays 58 times out of 63.</strong> I had assumed a warm gray would feel more mid-century. It lost.</li>
-<li><strong>Pure white paper won 59 of 86</strong> head-to-heads against off-whites.</li>
-<li><strong>Charcoal (<code>#202020</code>) won 41 of 53</strong> against near-black, deep slate and lifted slate in dark mode.</li>
-<li><strong>Patina became green.</strong> It started as teal. Green won 11 of 12 rounds, while the old teal won 6 of 15.</li>
-<li><strong>Vivid main colors beat balanced ones 40 to 20</strong>, and rich code colors beat moderate ones 21 to 11.</li>
-</ul>
-
+<h2>Starting from mid&#8209;century objects</h2>
+<p>I started from Braun radios, enamel signs, brass fittings and posters printed in two colors. They’re gray and white almost everywhere, and color shows up where it does a job, like on a power button.</p>
+<p>Knurl follows the same rule. The window is gray. One main color takes the keywords, links, buttons and selection, and that color is the whole difference between the four themes. I named each one after a material. Poster is vermilion, Brass is a warm ochre, Enamel is blue and Patina is green.</p>
+<p>Interfaces use Geist, and code uses Geist Mono.</p>
+<h2>Hiding the labels</h2>
+<p>After an hour of staring at grays, they all look fine. Your eye picks whatever it saw last, or whatever you’d already decided you wanted.</p>
+<p>A round was two windows of the same code, side by side, with nothing to say which was which. One small change between them: a gray, a paper, a main color, sometimes a popular modern theme as the opponent. I picked the one with better contrast, accessibility and feel, and the next pair came up. Same judge, labels off, 600 times. It took a long time.</p>
 <figure class="wide bake">
 <div class="round" role="img" aria-label="Recreated bakeoff round: the same code twice, with Patina’s main color in teal on the left and green on the right, judged on contrast, accessibility and feel">
 <div class="round-top"><strong>A or B?</strong><span>Names hidden</span></div>
@@ -248,22 +218,23 @@ dialog[data-single] :is(.prev,.next){display:none}
 </table>
 <figcaption>How a bakeoff round looked (recreated): the same code with Patina’s main color in teal (A) or green (B), judged on contrast, accessibility and feel. The chart shows the real results from <a href="https://github.com/knurl-theme/palette/pull/6">palette PR 6</a>; its line marks a coin toss.</figcaption>
 </figure>
-
-<p>A second, blind round judged real VS Code captures. Two findings changed the palette. Gray properties made code look monochrome, so properties became teal. And green next to vermilion read as Christmas, so no theme puts green strings beside red keywords anymore. In Poster, strings moved to blue and functions to violet (<a href="https://github.com/knurl-theme/palette/pull/9">palette PR 9</a>).</p>
-
+<p>The first surprise was the gray. I was sure a warm gray would feel more mid-century, like the case of an old radio. Neutral gray beat it, along with the cool and tinted grays, 58 times out of 63. Dark mode settled on charcoal, <code>#202020</code>, over near-black and slate.</p>
+<p>A later blind round used real VS Code captures and gave me two rules I now follow everywhere. Properties are teal, because gray ones made code look monochrome. And green never sits beside red keywords, because green next to vermilion reads as Christmas. That’s why Poster’s strings are blue.</p>
+<h2>Giving every color the same weight</h2>
+<p>Blind rounds need fair options. Most themes pick hex values by eye, which is how you get a yellow that glows next to a blue that’s hard to read. Hex and HSL lightness don’t track how bright a color looks.</p>
+<p>Knurl defines every color in <a href="https://oklch.com">OKLCH</a>, where lightness is close to perceived brightness. In dark mode, strings, numbers, types, properties and functions all sit at about 7:1 contrast. No token shouts, and the shape of the code comes through.</p>
+<p><a href="https://github.com/knurl-theme/palette/blob/main/build.py"><code>build.py</code></a> refuses to ship a palette with text below WCAG AA, faint links in dark mode, or keywords a color-blind reader could mistake for errors.</p>
 <figure class="wide">
-<div class="plate pair">
-<div><button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/before-dark-800.webp 800w, /story/before-dark-1440.webp 1440w" sizes="(min-width:1100px) 40vw, (min-width:640px) 45vw, 90vw"><img src="/story/before-light-1440.webp" srcset="/story/before-light-800.webp 800w, /story/before-light-1440.webp 1440w" sizes="(min-width:1100px) 40vw, (min-width:640px) 45vw, 90vw" width="800" height="517" alt="VS Code in Knurl Poster before the second round" data-base="before" data-w="800,1440" data-title="VS Code in Knurl Poster before the second round" loading="lazy"></picture></button><p><b>Before</b>: gray properties, green strings</p></div>
-<div><button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/after-dark-800.webp 800w, /story/after-dark-1440.webp 1440w" sizes="(min-width:1100px) 40vw, (min-width:640px) 45vw, 90vw"><img src="/story/after-light-1440.webp" srcset="/story/after-light-800.webp 800w, /story/after-light-1440.webp 1440w" sizes="(min-width:1100px) 40vw, (min-width:640px) 45vw, 90vw" width="800" height="517" alt="VS Code in Knurl Poster after the second round" data-base="after" data-w="800,1440" data-title="VS Code in Knurl Poster after the second round" loading="lazy"></picture></button><p><b>After</b>: teal properties, blue strings</p></div>
+<div class="four">
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/poster-dark-960.webp 960w, /vscode/poster-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/poster-light.webp" srcset="/vscode/poster-light-960.webp 960w, /vscode/poster-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster" data-app="vscode" data-title="Visual Studio Code" data-accent="poster" loading="lazy"></picture></button>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/brass-dark-960.webp 960w, /vscode/brass-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/brass-light.webp" srcset="/vscode/brass-light-960.webp 960w, /vscode/brass-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Brass" data-app="vscode" data-title="Visual Studio Code" data-accent="brass" loading="lazy"></picture></button>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/enamel-dark-960.webp 960w, /vscode/enamel-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/enamel-light.webp" srcset="/vscode/enamel-light-960.webp 960w, /vscode/enamel-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Enamel" data-app="vscode" data-title="Visual Studio Code" data-accent="enamel" loading="lazy"></picture></button>
+<button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/patina-dark-960.webp 960w, /vscode/patina-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/patina-light.webp" srcset="/vscode/patina-light-960.webp 960w, /vscode/patina-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Patina" data-app="vscode" data-title="Visual Studio Code" data-accent="patina" loading="lazy"></picture></button>
 </div>
-<figcaption>Knurl Poster in VS Code, before and after the second round.</figcaption>
+<figcaption>One VS Code window in all four themes.</figcaption>
 </figure>
-
-<p>The results are in <a href="https://github.com/knurl-theme/palette/pull/6">palette PR 6</a> and in the comments of <code>build.py</code>.</p>
-
 <h2>Checking it against Braun</h2>
-<p>After the bakeoff I wanted to know whether “mid-century” was real or just a mood board. So I sampled photos of Braun products (the SK 4 and SK 55 radiograms, the T 3 pocket radio, the RT 20, the PS 2 turntable), Dieter Rams’s DR06 color swatches and the RAL colors Braun used, and compared each one with the nearest Knurl color in OKLab.</p>
-
+<p>After the bakeoff I wanted to know if “mid-century” was real or a mood board. I sampled photos of the Braun SK 4 radiogram and other Braun products, Dieter Rams’s DR06 swatches and the RAL colors Braun used, and put each one next to the nearest Knurl color.</p>
 <figure class="wide">
 <ul class="swatches" aria-label="Braun and RAL samples next to the nearest Knurl colors">
 <li><span class="chip" style="--a:#e7e5e2;--b:#e1e1e1"></span><b>SK 4 control panel</b><span>gray-91</span><span class="de">ΔE 0.014</span></li>
@@ -294,37 +265,26 @@ dialog[data-single] :is(.prev,.next){display:none}
 </ul>
 <figcaption>Braun and RAL samples next to the nearest Knurl colors. Each chip shows the sample on the left and Knurl on the right. ΔE is the distance between them in OKLab.</figcaption>
 </figure>
-
-<ul>
-<li><strong>The grays match.</strong> Braun’s bodies, grilles and deck plates land within about 0.02 of Knurl’s grays. The difference is almost all warmth: Braun’s whites carry a trace of yellow-green, Knurl’s carry none.</li>
-<li><strong>The buttons line up, mostly.</strong> Braun’s audio color chart gave FM buttons “blood orange”, phono buttons “honey yellow” and power buttons “leaf green” (<a href="https://rams-foundation.org/magazine/texts/colors/">Rams Foundation</a>). Leaf green is 0.034 from Patina’s link color. Honey yellow sits between Brass and Knurl’s signal yellow. Blood orange lands nearest Knurl’s error red, not Poster, which is fine: the error red was kept apart from Poster on purpose.</li>
-</ul>
-<p>So should the paper get a little warmer, like Braun’s? I tried it. A very slightly warm white passes every check. But the bakeoff had already tested warm grays: neutral beat warm, cool and tinted grays 58 times out of 63. I kept the neutral paper. Braun is good evidence that the direction is right. It doesn’t overturn the votes.</p>
-
-<h2>One file, every app</h2>
-<p>The palette lives in one repository, <a href="https://github.com/knurl-theme/palette">knurl-theme/palette</a>. <code>build.py</code> writes <code>palette.json</code> (every color as hex and OKLCH) and <code>palette.css</code>. No port defines a color of its own.</p>
-<p>Every app has its own repository with a small <code>build.py</code> that reads <code>palette.json</code> and writes that app’s theme format: a VS Code extension, a Zed theme, a Neovim colorscheme, an Obsidian CSS theme, a JetBrains plugin, and so on.</p>
+<p>The grays landed almost on top of each other. Braun’s whites carry a trace of yellow-green and Knurl’s carry none, the same warmth the blind rounds had already turned down.</p>
+<p>Then the buttons. Braun’s audio color chart gave FM buttons “blood orange”, phono buttons “honey yellow” and power buttons “leaf green” (<a href="https://rams-foundation.org/magazine/texts/colors/">Rams Foundation</a>). Leaf green is nearly Patina’s link color, honey yellow sits by Brass, and blood orange lands on Knurl’s error red. Braun had my colors on its buttons decades before I picked them.</p>
+<h2>Building nine apps from one file</h2>
+<p>The palette lives in <a href="https://github.com/knurl-theme/palette">knurl-theme/palette</a>. <code>build.py</code> writes <code>palette.json</code>, every color as hex and OKLCH. No port defines a color of its own. Each app has its own repo with a small <code>build.py</code> that reads <code>palette.json</code> and writes that app’s theme format.</p>
 <pre aria-label="How a palette change reaches every app"><code>palette/build.py ──> palette.json
         │
         └─ push to main
              └─> Release workflow in every repo tagged knurl-port
                    └─> build.py reads palette.json
                          └─> files changed? release a new version</code></pre>
-<p>When the palette changes, a push to <code>main</code> starts the release workflow in every repository with the <code>knurl-port</code> topic. Each one rebuilds. If its output changed, it publishes a new version. If not, nothing happens.</p>
-<p>PR 9 is a good example. It changed three code colors in Poster. It merged at 05:28 UTC, and VS Code, Zed, Obsidian, Neovim and Sublime Text had new releases out by 05:29. Ghostty, Raycast and Thymer didn’t, because they don’t color code tokens. Nobody edited nine themes by hand.</p>
-<p>This is also why the themes agree with each other. A string in Zed is the same blue as a string in Neovim, <code>bat</code> and IntelliJ. Diff colors follow convention everywhere: green added, blue modified, red deleted.</p>
-<p>Type got the same side-by-side treatment. I compared IBM Plex with Geist in an editor, a terminal, a notes app and the site, and picked Geist and Geist Mono, which the Obsidian and Thymer themes now ship with.</p>
-
-<figure class="wide type">
-<div class="pair">
-<div><button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/type-plex-dark-800.webp 800w, /story/type-plex-dark-1400.webp 1400w" sizes="(min-width:1100px) 40vw, (min-width:640px) 45vw, 90vw"><img src="/story/type-plex-light-1400.webp" srcset="/story/type-plex-light-800.webp 800w, /story/type-plex-light-1400.webp 1400w" sizes="(min-width:1100px) 40vw, (min-width:640px) 45vw, 90vw" width="800" height="270" alt="The Knurl logo lockup in IBM Plex Sans Medium" data-base="type-plex" data-w="800,1400" data-title="The Knurl logo lockup in IBM Plex Sans Medium" loading="lazy"></picture></button><p><b>IBM Plex</b> Sans Medium</p></div>
-<div><button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/story/type-geist-dark-800.webp 800w, /story/type-geist-dark-1400.webp 1400w" sizes="(min-width:1100px) 40vw, (min-width:640px) 45vw, 90vw"><img src="/story/type-geist-light-1400.webp" srcset="/story/type-geist-light-800.webp 800w, /story/type-geist-light-1400.webp 1400w" sizes="(min-width:1100px) 40vw, (min-width:640px) 45vw, 90vw" width="800" height="270" alt="The Knurl logo lockup in Geist Medium" data-base="type-geist" data-w="800,1400" data-title="The Knurl logo lockup in Geist Medium" loading="lazy"></picture></button><p><b>Geist</b> Medium</p></div>
-</div>
-<figcaption>The logo lockup set in both typefaces, from the type bakeoff.</figcaption>
-</figure>
-
-<h2>Try it</h2>
-<p>Pick a theme on <a href="/">the site</a>, then install it in your app. Everything is MIT licensed. If your app isn’t there, the <a href="https://github.com/knurl-theme/palette#make-a-theme-for-another-app">palette README</a> explains how to add one: a <code>build.py</code>, a workflow file and a topic.</p>
+<p><a href="https://github.com/knurl-theme/palette/pull/9">Palette PR 9</a> changed three code colors in Poster. It merged at 05:28 UTC. By 05:29, VS Code, Zed, Obsidian, Neovim and Sublime Text had new releases out. The rest had nothing to change, so they stayed put. Nobody touched nine themes by hand.</p>
+<p>That’s also why a string in Zed is the same blue as a string in Neovim, <code>bat</code> and IntelliJ.</p>
+<p>Everything is MIT licensed.</p>
+<h2>Links</h2>
+<ul>
+<li>Site and install steps for each app: <a href="/">knurl-theme.github.io</a></li>
+<li>Palette and build: <a href="https://github.com/knurl-theme/palette">github.com/knurl-theme/palette</a></li>
+<li>Adding an app: <a href="https://github.com/knurl-theme/palette#make-a-theme-for-another-app">palette README</a></li>
+<li>Every repo: <a href="https://github.com/knurl-theme">github.com/knurl-theme</a></li>
+</ul>
 <div class="knurl end wide" role="presentation"></div>
 </article>
 <dialog aria-label="Image"><img alt=""><p aria-live="polite"></p><button class="close" type="button" aria-label="Close">×</button><button class="prev" type="button" aria-label="Previous image">‹</button><button class="next" type="button" aria-label="Next image">›</button></dialog>
