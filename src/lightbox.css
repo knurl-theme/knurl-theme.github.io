@@ -10,6 +10,9 @@
 .lb-zoom{cursor:zoom-in}
 .lb-media{border-radius:8px;overflow:hidden}
 .lb-media img{border-radius:0;background:light-dark(#e1e1e1,#0f0f0f);user-select:none;-webkit-user-select:none}
+/* Native size, scaled down to fit (Gallery.tsx, Native); the active one is its own layer so zooming stays sharp */
+.lb-media>.native{position:absolute;top:0;left:0;max-width:none;transform-origin:0 0}
+[data-ramka-item][data-active] .lb-media>.native{will-change:transform}
 .lb-counter{position:absolute;top:max(18px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));color:var(--quiet);font-size:13px;font-variant-numeric:tabular-nums}
 .lb-caption{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));padding-inline:64px;text-align:center;color:var(--quiet);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-button{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:var(--track);color:var(--ink);font:inherit;font-size:22px;line-height:1;cursor:pointer}
