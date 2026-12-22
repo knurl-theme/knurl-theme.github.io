@@ -58,7 +58,7 @@ export function About() {
         <p>
           Each round put the same code on screen twice, side by side, with one small difference between them, and sometimes the rival was a popular modern
           theme. I picked whichever read better, and the next pair came up. I did that six hundred times, over evenings that ran well past when I meant to stop,
-          squinting at grays that were nearly identical and trying to put into words why one pairing of keyword and string felt right while another set my teeth
+          squinting at grays that were nearly identical and trying to put into words why one pair of colors felt right while another set my teeth
           on edge.
         </p>
         <Bakeoff />
@@ -79,7 +79,7 @@ export function About() {
           see them side by side.
         </p>
         <Swatches />
-        <h2>The same calm everywhere</h2>
+        <h2>The same colors in every app</h2>
         <p>
           The editor was only ever half the problem. I wanted the terminal to look like the editor and my notes to look like both, so that a string is the same
           color wherever I meet it and a link always looks like a link. Underneath, every app reads one shared palette, worked out in{' '}
@@ -88,7 +88,7 @@ export function About() {
         </p>
         <Four />
         <p>
-          Knurl is free and MIT licensed. <a href="/">The site</a> has install steps for each app, and{' '}
+          Knurl is free and open source. <a href="/">The site</a> has install steps for each app, and{' '}
           <a href="https://github.com/knurl-theme/palette">the palette</a> is on GitHub if you’d like to take it somewhere new.
         </p>
         <div className="knurl end wide" role="presentation" />
