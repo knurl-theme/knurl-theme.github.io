@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Measuring my own taste – Knurl</title>
-<meta name="description" content="Four mid-century color themes for nine apps, built from one OKLCH palette and picked in 600 blind rounds.">
+<meta name="description" content="Calm mid-century color themes for the apps I use every day, with the colors judged in 600 blind rounds.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Measuring my own taste">
-<meta property="og:description" content="Four mid-century color themes for nine apps, built from one OKLCH palette and picked in 600 blind rounds.">
+<meta property="og:description" content="Calm mid-century color themes for the apps I use every day, with the colors judged in 600 blind rounds.">
 <meta property="og:url" content="https://knurl-theme.github.io/story/">
 <meta property="og:image" content="https://knurl-theme.github.io/social.jpg">
 <meta property="og:image:width" content="1280">
@@ -58,14 +58,14 @@ input:focus-visible+span{outline:2px solid var(--link);outline-offset:-2px}
 article{display:grid;grid-template-columns:[full-start] minmax(var(--gutter),1fr) [wide-start] minmax(0,12rem) [text-start] min(var(--measure),100% - 2*var(--gutter)) [text-end] minmax(0,12rem) [wide-end] minmax(var(--gutter),1fr) [full-end];padding-bottom:clamp(64px,10vw,140px)}
 article>*{grid-column:text}
 article>.wide{grid-column:wide}
-.head{grid-column:wide;padding-block:clamp(56px,10vw,136px) clamp(20px,2.5vw,28px)}
-h1{margin:0;color:var(--ink);font-weight:500;font-size:clamp(2.6rem,1rem + 6.4vw,6.4rem);line-height:1;letter-spacing:-.035em;text-wrap:balance;margin-left:-.05em}
-.lede{max-width:var(--measure);margin:clamp(24px,3vw,36px) 0 0;color:var(--ink);font-size:1.25rem;line-height:1.5;text-wrap:pretty}
-.knurl{height:16px;margin-block:0 clamp(32px,5vw,56px);background:repeating-linear-gradient(45deg,var(--rule) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,var(--rule) 0 1px,transparent 1px 7px);position:relative}
+.head{grid-column:wide;padding-block:clamp(80px,13vw,184px) clamp(20px,2.5vw,28px)}
+h1{margin:0;color:var(--ink);font-weight:500;font-size:clamp(2rem,1.5rem + 1.4vw,2.6rem);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.lede{max-width:var(--measure);margin:clamp(20px,2.5vw,28px) 0 0;color:var(--quiet);font-size:1.1rem;line-height:1.6;text-wrap:pretty}
+.knurl{height:16px;margin-block:0 clamp(48px,7vw,88px);background:repeating-linear-gradient(45deg,var(--rule) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,var(--rule) 0 1px,transparent 1px 7px);position:relative}
 .knurl.end{margin-block:clamp(56px,8vw,96px) 0}
 .knurl.end::after{content:"";position:absolute;right:12%;top:50%;width:10px;height:10px;background:var(--fill);translate:0 -50%;rotate:45deg}
-.lede2{margin:0 0 clamp(32px,5vw,56px);grid-column:wide;max-width:var(--measure);color:var(--ink);font-size:1.1rem;line-height:1.5;text-wrap:pretty}
-h2{margin:2.6em 0 0;color:var(--ink);font-weight:500;font-size:1.6rem;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.lede2{margin:0 0 clamp(56px,8vw,96px);grid-column:wide;max-width:var(--measure);color:var(--quiet);font-size:1.1rem;line-height:1.6;text-wrap:pretty}
+h2{margin:2.8em 0 0;color:var(--ink);font-weight:500;font-size:1.3rem;line-height:1.25;letter-spacing:0;text-wrap:balance}
 p,ul,article>pre{margin:1em 0 0}
 h2+p{margin-top:.75em}
 ul{padding-left:1.2em}
@@ -87,24 +87,24 @@ img{display:block;width:100%;height:auto}
 .tally{width:100%;border-collapse:collapse;font-size:.85rem}
 .tally th{padding:10px 16px 10px 0;text-align:start;font-weight:400;color:var(--body);width:44%}
 .tally td{padding:10px 0}
-.tally td:last-child{width:6.5em;padding-left:16px;text-align:end;font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tally td:last-child{width:6.5em;padding-left:16px;text-align:end;font-family:"Geist Mono",ui-monospace,monospace;font-size:.72rem;color:var(--quiet);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tally tr+tr>*{border-top:1px solid var(--track)}
-.meter{position:relative;height:8px;border-radius:2px;background:var(--track)}
-.meter span{display:block;height:100%;width:calc(var(--w)*1%);border-radius:2px;background:var(--fill)}
+.meter{position:relative;height:5px;border-radius:2px;background:var(--track)}
+.meter span{display:block;height:100%;width:calc(var(--w)*1%);border-radius:2px;background:color-mix(in oklab,var(--fill) 75%,var(--track))}
 .meter::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid var(--quiet);opacity:.6}
 @media(max-width:560px){.tally tr{display:grid;grid-template-columns:1fr auto;gap:8px 16px;padding-block:12px}.tally tr+tr{border-top:1px solid var(--track)}.tally tr+tr>*{border-top:0}.tally th,.tally td{padding:0;width:auto}.tally th{grid-column:1/-1}.tally td:last-child{padding:0;width:auto;align-self:center}.tally td:nth-child(2){align-self:center}}
 
 
 /* Bakeoff round, recreated */
-.bake{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,4vw,56px);align-items:center}
+.bake{display:block}
 .round{padding:clamp(14px,2vw,24px);border-radius:12px;background:var(--plate);user-select:none;-webkit-user-select:none}
 .round-top,.round-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;font-size:.72rem;color:var(--quiet)}
-.round-top strong{font-size:.95rem}
+.round-top strong{font-size:.8rem;font-weight:400;color:var(--ink)}
 .round-foot{margin-top:14px}
 .axes{display:flex;gap:6px}
 .axes span{padding:3px 8px;border-radius:5px;background:var(--track);color:var(--body)}
 .keys{display:flex;gap:6px}
-.keys span{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--raised);color:var(--ink);font-weight:500;box-shadow:0 0 0 1px var(--rule)}
+.keys span{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--track);color:var(--body)}
 .panes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .pane{position:relative;margin:0;padding:30px 12px 12px;border-radius:8px;background:light-dark(#ffffff,#202020);box-shadow:0 0 0 1px light-dark(#e1e1e1,#2b2b2b);font:400 clamp(9.5px,.42rem + .45vw,12.5px)/1.6 "Geist Mono",ui-monospace,monospace;color:light-dark(#1d1d1d,#ebebeb);white-space:pre;overflow:hidden}
 .pane::before{content:attr(data-name);position:absolute;top:8px;left:12px;font-family:Geist,system-ui,sans-serif;font-weight:500;font-size:11px;color:var(--quiet)}
@@ -115,9 +115,8 @@ img{display:block;width:100%;height:auto}
 .bake .tally tr{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding-block:10px}
 .bake .tally tr+tr{border-top:1px solid var(--track)}.bake .tally tr+tr>*{border-top:0}
 .bake .tally th,.bake .tally td,.bake .tally td:last-child{padding:0;width:auto}
-.bake .tally th{grid-column:1/-1;font-size:.8rem}
+.bake .tally th{grid-column:1/-1;font-size:.75rem;color:var(--quiet)}
 .bake .tally td{align-self:center}
-.bake figcaption{grid-column:1/-1;margin-top:0}
 @media(max-width:760px){.bake{grid-template-columns:1fr}}
 @media(max-width:420px){.panes{grid-template-columns:1fr}}
 
@@ -125,7 +124,7 @@ img{display:block;width:100%;height:auto}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:28px clamp(12px,1.6vw,20px);margin:0;padding:0;list-style:none}
 .swatches li{margin:0;padding:0;font-size:.72rem;line-height:1.4;color:var(--quiet)}
 .chip{display:block;aspect-ratio:2/1;margin-bottom:10px;border-radius:4px;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);box-shadow:inset 0 0 0 1px light-dark(rgb(0 0 0/.06),rgb(255 255 255/.04))}
-.swatches b{display:block;color:var(--ink);font-weight:500;font-size:.78rem}
+.swatches b{display:block;color:var(--body);font-weight:400;font-size:.75rem}
 .swatches span:not(.chip){display:block}
 .de{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 
@@ -164,9 +163,9 @@ dialog[data-single] :is(.prev,.next){display:none}
 <article>
 <header class="head">
 <h1>Measuring my own taste</h1>
-<p class="lede">I made a set of color themes, and I didn’t want my taste alone to pick the colors. I know how it fails. I like what I made yesterday. I like a name I’ve grown attached to. I like whatever is new. I took the labels off and judged 600 blind rounds instead, and my own taste lost some arguments.</p>
+<p class="lede">I wanted my screen to feel like a Braun radio: gray and white, quiet, with color where it means something, like the power button. Not louder. Calmer, and the same in every app I open.</p>
 </header>
-<p class="lede2">The project is Knurl. It has four themes, Poster, Brass, Enamel and Patina, each in light and dark. They cover the nine apps I use every day: VS Code, Zed, JetBrains IDEs, Neovim, Ghostty, Sublime Text (plus bat and delta, which read Sublime themes), Obsidian, Thymer and Raycast. They all come out of one Python file.</p>
+<p class="lede2">That turned into Knurl, four color themes named after mid-century materials. Poster, Brass, Enamel and Patina, each in light and dark.</p>
 <div class="knurl wide" role="presentation"></div>
 <figure class="wide">
 <div class="nine">
@@ -180,16 +179,15 @@ dialog[data-single] :is(.prev,.next){display:none}
 <button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/thymer/poster-dark-960.webp 960w, /thymer/poster-dark.webp 1920w" sizes="(min-width:1100px) 25vw, 33vw"><img src="/thymer/poster-light.webp" srcset="/thymer/poster-light-960.webp 960w, /thymer/poster-light.webp 1920w" sizes="(min-width:1100px) 25vw, 33vw" width="1920" height="1200" alt="Thymer in Knurl Poster" data-app="thymer" data-title="Thymer"></picture></button>
 <button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/raycast/poster-dark-960.webp 960w, /raycast/poster-dark.webp 1920w" sizes="(min-width:1100px) 25vw, 33vw"><img src="/raycast/poster-light.webp" srcset="/raycast/poster-light-960.webp 960w, /raycast/poster-light.webp 1920w" sizes="(min-width:1100px) 25vw, 33vw" width="1920" height="1200" alt="Raycast in Knurl Poster" data-app="raycast" data-title="Raycast"></picture></button>
 </div>
-<figcaption id="nine-caption">Knurl Poster in all nine apps.</figcaption>
+<figcaption id="nine-caption">Knurl Poster in every app.</figcaption>
 </figure>
-<h2>Starting from mid&#8209;century objects</h2>
-<p>I started from Braun radios, enamel signs, brass fittings and posters printed in two colors. They’re gray and white almost everywhere, and color shows up where it does a job, like on a power button.</p>
-<p>Knurl follows the same rule. The window is gray. One main color takes the keywords, links, buttons and selection, and that color is the whole difference between the four themes. I named each one after a material. Poster is vermilion, Brass is a warm ochre, Enamel is blue and Patina is green.</p>
-<p>Interfaces use Geist, and code uses Geist Mono.</p>
-<h2>Hiding the labels</h2>
-<p>After an hour of staring at grays, they all look fine. Your eye picks whatever it saw last, or whatever you’d already decided you wanted.</p>
-<p>A round was two windows of the same code, side by side, with nothing to say which was which. One small change between them: a gray, a paper, a main color, sometimes a popular modern theme as the opponent. I picked the one with better contrast, accessibility and feel, and the next pair came up. Same judge, labels off, 600 times. It took a long time.</p>
-<figure class="wide bake">
+<h2>Gray first</h2>
+<p>Most of the window is gray. One color takes the keywords, links, buttons and selection, and that color is the whole difference between the four themes. Poster is the vermilion of a print in two colors. Brass is a warm ochre. Enamel is blue, like a painted sign. Patina is the green that copper turns.</p>
+<p>The type is Geist, and code is in Geist Mono.</p>
+<h2>Not trusting my eye</h2>
+<p>Picking grays is strange work. After an hour they all look fine, and I end up choosing whatever I saw last, or whatever I’d already decided I wanted.</p>
+<p>I took the names off. Each round put two versions of the same code side by side, with one small difference between them and nothing to say which was which. Sometimes the other side was a popular modern theme. I looked at contrast, accessibility and feel, picked one, and the next pair came up. I did that 600 times. It took a long time.</p>
+<figure class="bake">
 <div class="round" role="img" aria-label="Recreated bakeoff round: the same code twice, with Patina’s main color in teal on the left and green on the right, judged on contrast, accessibility and feel">
 <div class="round-top"><strong>A or B?</strong><span>Names hidden</span></div>
 <div class="panes" aria-hidden="true"><pre class="pane teal" data-name="A"><span class="c">// Rank notes by links.</span>
@@ -207,23 +205,12 @@ dialog[data-single] :is(.prev,.next){display:none}
 }</pre></div>
 <div class="round-foot" aria-hidden="true"><div class="axes"><span>Contrast</span><span>Accessibility</span><span>Feel</span></div><div class="keys"><span>A</span><span>B</span></div></div>
 </div>
-<table class="tally">
-<caption hidden>Bakeoff results</caption>
-<tr><th scope="row">Neutral grays over cool, warm and tinted</th><td aria-hidden="true"><div class="meter"><span style="--w:92.1"></span></div></td><td>58 of 63</td></tr>
-<tr><th scope="row">Pure white paper over off-whites</th><td aria-hidden="true"><div class="meter"><span style="--w:68.6"></span></div></td><td>59 of 86</td></tr>
-<tr><th scope="row">Charcoal over near-black and slate</th><td aria-hidden="true"><div class="meter"><span style="--w:77.4"></span></div></td><td>41 of 53</td></tr>
-<tr><th scope="row">Green Patina</th><td aria-hidden="true"><div class="meter"><span style="--w:91.7"></span></div></td><td>11 of 12</td></tr>
-<tr><th scope="row">Vivid main colors over balanced</th><td aria-hidden="true"><div class="meter"><span style="--w:66.7"></span></div></td><td>40 of 60</td></tr>
-<tr><th scope="row">Rich code colors over moderate</th><td aria-hidden="true"><div class="meter"><span style="--w:65.6"></span></div></td><td>21 of 32</td></tr>
-</table>
-<figcaption>How a bakeoff round looked (recreated): the same code with Patina’s main color in teal (A) or green (B), judged on contrast, accessibility and feel. The chart shows the real results from <a href="https://github.com/knurl-theme/palette/pull/6">palette PR 6</a>; its line marks a coin toss.</figcaption>
+
+<figcaption>How a round looked, recreated: the same code twice, one small difference, names hidden.</figcaption>
 </figure>
-<p>The first surprise was the gray. I was sure a warm gray would feel more mid-century, like the case of an old radio. Neutral gray beat it, along with the cool and tinted grays, 58 times out of 63. Dark mode settled on charcoal, <code>#202020</code>, over near-black and slate.</p>
-<p>A later blind round used real VS Code captures and gave me two rules I now follow everywhere. Properties are teal, because gray ones made code look monochrome. And green never sits beside red keywords, because green next to vermilion reads as Christmas. That’s why Poster’s strings are blue.</p>
-<h2>Giving every color the same weight</h2>
-<p>Blind rounds need fair options. Most themes pick hex values by eye, which is how you get a yellow that glows next to a blue that’s hard to read. Hex and HSL lightness don’t track how bright a color looks.</p>
-<p>Knurl defines every color in <a href="https://oklch.com">OKLCH</a>, where lightness is close to perceived brightness. In dark mode, strings, numbers, types, properties and functions all sit at about 7:1 contrast. No token shouts, and the shape of the code comes through.</p>
-<p><a href="https://github.com/knurl-theme/palette/blob/main/build.py"><code>build.py</code></a> refuses to ship a palette with text below WCAG AA, faint links in dark mode, or keywords a color-blind reader could mistake for errors.</p>
+<p>The round I remember is the gray. I was sure a warm gray would feel more mid-century, like old plastic that has spent years in the sun. Neutral gray won 58 times out of 63. That was my own taste, with the labels off, telling me I was wrong.</p>
+<h2>Equal weight</h2>
+<p>Two colors that look alike in strength in a hex picker often aren’t on screen. A yellow glows and a blue sinks. Knurl works out every color in <a href="https://oklch.com">OKLCH</a>, a color space where lightness is close to how bright a color looks, so the code colors can all sit at the same weight. Nothing shouts, and the shape of the code comes through.</p>
 <figure class="wide">
 <div class="four">
 <button class="shot" type="button" aria-haspopup="dialog"><picture><source media="(prefers-color-scheme:dark)" srcset="/vscode/poster-dark-960.webp 960w, /vscode/poster-dark.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw"><img src="/vscode/poster-light.webp" srcset="/vscode/poster-light-960.webp 960w, /vscode/poster-light.webp 1920w" sizes="(min-width:1100px) 40vw, 50vw" width="1920" height="1200" alt="Visual Studio Code in Knurl Poster" data-app="vscode" data-title="Visual Studio Code" data-accent="poster" loading="lazy"></picture></button>
@@ -233,8 +220,8 @@ dialog[data-single] :is(.prev,.next){display:none}
 </div>
 <figcaption>One VS Code window in all four themes.</figcaption>
 </figure>
-<h2>Checking it against Braun</h2>
-<p>After the bakeoff I wanted to know if “mid-century” was real or a mood board. I sampled photos of the Braun SK 4 radiogram and other Braun products, Dieter Rams’s DR06 swatches and the RAL colors Braun used, and put each one next to the nearest Knurl color.</p>
+<h2>What Braun had already done</h2>
+<p>Afterward I wanted to know if “mid-century” meant more than a mood. I sampled photos of Braun products and Dieter Rams’s color swatches and laid them next to Knurl.</p>
 <figure class="wide">
 <ul class="swatches" aria-label="Braun and RAL samples next to the nearest Knurl colors">
 <li><span class="chip" style="--a:#e7e5e2;--b:#e1e1e1"></span><b>SK 4 control panel</b><span>gray-91</span><span class="de">ΔE 0.014</span></li>
@@ -265,26 +252,13 @@ dialog[data-single] :is(.prev,.next){display:none}
 </ul>
 <figcaption>Braun and RAL samples next to the nearest Knurl colors. Each chip shows the sample on the left and Knurl on the right. ΔE is the distance between them in OKLab.</figcaption>
 </figure>
-<p>The grays landed almost on top of each other. Braun’s whites carry a trace of yellow-green and Knurl’s carry none, the same warmth the blind rounds had already turned down.</p>
-<p>Then the buttons. Braun’s audio color chart gave FM buttons “blood orange”, phono buttons “honey yellow” and power buttons “leaf green” (<a href="https://rams-foundation.org/magazine/texts/colors/">Rams Foundation</a>). Leaf green is nearly Patina’s link color, honey yellow sits by Brass, and blood orange lands on Knurl’s error red. Braun had my colors on its buttons decades before I picked them.</p>
-<h2>Building nine apps from one file</h2>
-<p>The palette lives in <a href="https://github.com/knurl-theme/palette">knurl-theme/palette</a>. <code>build.py</code> writes <code>palette.json</code>, every color as hex and OKLCH. No port defines a color of its own. Each app has its own repo with a small <code>build.py</code> that reads <code>palette.json</code> and writes that app’s theme format.</p>
-<pre aria-label="How a palette change reaches every app"><code>palette/build.py ──> palette.json
-        │
-        └─ push to main
-             └─> Release workflow in every repo tagged knurl-port
-                   └─> build.py reads palette.json
-                         └─> files changed? release a new version</code></pre>
-<p><a href="https://github.com/knurl-theme/palette/pull/9">Palette PR 9</a> changed three code colors in Poster. It merged at 05:28 UTC. By 05:29, VS Code, Zed, Obsidian, Neovim and Sublime Text had new releases out. The rest had nothing to change, so they stayed put. Nobody touched nine themes by hand.</p>
-<p>That’s also why a string in Zed is the same blue as a string in Neovim, <code>bat</code> and IntelliJ.</p>
-<p>Everything is MIT licensed.</p>
-<h2>Links</h2>
-<ul>
-<li>Site and install steps for each app: <a href="/">knurl-theme.github.io</a></li>
-<li>Palette and build: <a href="https://github.com/knurl-theme/palette">github.com/knurl-theme/palette</a></li>
-<li>Adding an app: <a href="https://github.com/knurl-theme/palette#make-a-theme-for-another-app">palette README</a></li>
-<li>Every repo: <a href="https://github.com/knurl-theme">github.com/knurl-theme</a></li>
-</ul>
+<p>The grays nearly touch. Braun’s whites have a trace of yellow-green in them, the warmth the blind rounds had turned down.</p>
+<p>Braun’s audio color chart gave its buttons blood orange, honey yellow and leaf green (<a href="https://rams-foundation.org/magazine/texts/colors/">Rams Foundation</a>). Knurl’s error red, Brass and Patina’s green sit almost on top of them. I hadn’t seen that chart when I picked those colors.</p>
+<h2>Every app on the desk</h2>
+<p>Each app gets the same four themes, so a string in Zed is the same blue as a string in Neovim, and a link in my notes looks like a link in the editor. Underneath, every theme reads one shared palette file, so they stay that way.</p>
+<p>Moving from the editor to the terminal to my notes, nothing changes but the words.</p>
+<h2>Where to get it</h2>
+<p>Knurl is free and MIT licensed. Install steps for each app are on <a href="/">the site</a>. The palette is at <a href="https://github.com/knurl-theme/palette">github.com/knurl-theme/palette</a>, with notes on adding an app.</p>
 <div class="knurl end wide" role="presentation"></div>
 </article>
 <dialog aria-label="Image"><img alt=""><p aria-live="polite"></p><button class="close" type="button" aria-label="Close">×</button><button class="prev" type="button" aria-label="Previous image">‹</button><button class="next" type="button" aria-label="Next image">›</button></dialog>
@@ -311,7 +285,7 @@ const show=()=>{
     if(source)source.srcset=s.srcset;
     img.srcset=s.srcset;img.src=s.src;img.alt=label(img,now);
   }
-  document.getElementById('nine-caption').textContent=`Knurl ${name(now.accent)} in all nine apps.`;
+  document.getElementById('nine-caption').textContent=`Knurl ${name(now.accent)} in every app.`;
 };
 const follow=()=>{document.getElementById(localStorage.mode||(dark.matches?'dark':'light')).checked=true;show()};
 (document.getElementById(localStorage.accent)||document.getElementById('poster')).checked=true;
