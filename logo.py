@@ -10,7 +10,8 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / 'logo'
+PUBLIC = HERE / 'public'
+OUT = PUBLIC / 'logo'
 PALETTE = json.loads((HERE.parent / 'palette/palette.json').read_text())
 GEIST = ('https://github.com/vercel/geist-font/releases/download/v1.10.0/geist-font-v1.10.0.zip',
          'geist-font/Geist/ttf/Geist-Medium.ttf')
@@ -166,9 +167,9 @@ def main():
             (OUT / f'lockup/{tag}.svg').write_text(lockup(font, name, mode))
             social(ttf, name, mode).save(OUT / f'social/{tag}.png')
     # this page's own icons, in the main accent
-    (HERE / 'favicon.svg').write_text(favicon(MAIN))
-    (HERE / 'favicon.ico').write_bytes((OUT / f'favicon/{MAIN}-light.ico').read_bytes())
-    Image.open(OUT / f'icon/{MAIN}-light-180.png').save(HERE / 'icon.png')
+    (PUBLIC / 'favicon.svg').write_text(favicon(MAIN))
+    (PUBLIC / 'favicon.ico').write_bytes((OUT / f'favicon/{MAIN}-light.ico').read_bytes())
+    Image.open(OUT / f'icon/{MAIN}-light-180.png').save(PUBLIC / 'icon.png')
 
 
 if __name__ == '__main__':

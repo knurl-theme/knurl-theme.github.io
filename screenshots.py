@@ -1,10 +1,12 @@
 """Builds every Knurl screenshot from the sources in each app's repository. See README.md."""
 import math
+from concurrent.futures import ProcessPoolExecutor
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageStat
 
 HERE = Path(__file__).resolve().parent
+PUBLIC = HERE / 'public'
 APPS = 'vscode ghostty obsidian zed thymer neovim raycast sublime jetbrains'.split()
 ACCENTS = 'poster brass enamel patina'.split()
 MODES = {'light': ('#e1e1e6', .8, (0, 0, 0, 80)), 'dark': ('#0f0f10', .55, (255, 255, 255, 80))}
@@ -72,15 +74,20 @@ def compose(app, theme, size, front, at):
     return im
 
 
-for app in sys.argv[1:] or APPS:
-    out, site = HERE.parent / app / 'docs/screenshots', HERE / app
-    check(out / 'source')
-    site.mkdir(exist_ok=True)
+# --site builds only this page's pictures, into public/: what the deploy workflow runs. Without it, the
+# app repositories' pictures are rebuilt too.
+SITE_ONLY = '--site' in sys.argv
+
+
+def build(app):
+    out, site = HERE.parent / app / 'docs/screenshots', PUBLIC / app
+    site.mkdir(parents=True, exist_ok=True)
     pair = []
     for accent in ACCENTS:
         for mode in MODES:
             theme = f'{accent}-{mode}'
-            picture(app, theme, (3200, 2000)).save(out / f'{theme}.webp', quality=90, method=6)
+            if not SITE_ONLY:
+                picture(app, theme, (3200, 2000)).save(out / f'{theme}.webp', quality=90, method=6)
             # For this page: the window at its captured pixels for the lightbox, lossless, then exact halves and
             # quarters for the grid (box filter: each pixel averages a whole block). The grid sizes are AVIF with
             # full chroma (4:4:4): a quarter of the lossless size, and colored text keeps its edges, unlike 4:2:0.
@@ -95,10 +102,20 @@ for app in sys.argv[1:] or APPS:
     readme.paste(pair[0], (0, 0))
     readme.paste(pair[1], (pair[0].width, 0))
     readme.save(site / 'readme.webp', lossless=True, method=6)  # Poster light | Poster dark, for the app's README
+    if SITE_ONLY:
+        return
     social = picture(app, 'poster-light', (2560, 1280), .82).resize((1280, 640), Image.LANCZOS)
     social.save(out / 'social.jpg', quality=92)
     if app == 'vscode':
-        social.save(HERE / 'social.jpg', quality=92)
+        social.save(PUBLIC / 'social.jpg', quality=92)
     if app in ('obsidian', 'thymer'):  # these apps' directories read a PNG from the top of the repository
         size = (1536, 864) if app == 'obsidian' else (1920, 1200)
         picture(app, 'poster-light', size, .82).save(out.parents[1] / 'screenshot.png', optimize=True)
+
+
+if __name__ == '__main__':
+    apps = [a for a in sys.argv[1:] if a != '--site'] or APPS
+    for app in apps:
+        check(HERE.parent / app / 'docs/screenshots/source')
+    with ProcessPoolExecutor() as pool:  # one app per core
+        list(pool.map(build, apps))

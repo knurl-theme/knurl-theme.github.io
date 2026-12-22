@@ -1,1 +1,8 @@
 __pycache__/
+node_modules/
+dist/
+dist-server/
+# Built by screenshots.py --site, here and in the deploy workflow
+public/*/
+!public/logo/
+!public/about/

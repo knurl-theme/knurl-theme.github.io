@@ -2,7 +2,19 @@
 
 The page at [knurl-theme.github.io](https://knurl-theme.github.io). It shows [Knurl](https://github.com/knurl-theme) in different apps, with a link to install each one.
 
-The page is one file, `index.html`. `screenshots.py` makes its pictures, and the ones in every app's repository. `logo.py` makes the logo.
+The site is built with [Vite](https://vite.dev), React and TypeScript, and every page is prerendered to plain HTML: it reads fine without JavaScript. The pages are components in `src/`: the home page in `src/home/`, the About page in `src/about/`. A small script, `src/theme-script.ts`, runs the theme picker and is inlined in each page. React and the lightbox ([Ramka](https://ramka.dev), on Preact's compat layer) load only when someone opens a picture.
+
+`screenshots.py` makes the pictures, and the ones in every app's repository. `logo.py` makes the logo. The app pictures aren't kept here: the [deploy workflow](.github/workflows/deploy.yml) builds them from the app repositories and publishes the site on every push to `main`.
+
+To work on the site, clone the app repositories next to this one, then:
+
+```sh
+uv run --with pillow screenshots.py --site   # the app pictures, into public/
+npm install
+npm run dev       # a live preview
+npm run build     # the site, in dist/
+npm run preview   # serves dist/
+```
 
 ## Screenshots
 
@@ -15,7 +27,7 @@ Clone the app repositories next to this one and run `uv run --with pillow screen
 
 - `docs/screenshots/<accent>-<light|dark>.webp` in the app's repository
 - `docs/screenshots/social.jpg`, for its social preview
-- `<app>/` here, for this page: `-full.webp`, the window at its captured pixels on a 16:10 picture built around it, lossless, for the lightbox; `.avif` and `-quarter.avif`, its exact half and quarter, for the grid; and `readme.webp`, Poster light and dark side by side at half size, for the app's README
+- `public/<app>/` here, for this site (only these with `--site`): `-full.webp`, the window at its captured pixels on a 16:10 picture built around it, lossless, for the lightbox; `.avif` and `-quarter.avif`, its exact half and quarter, for the grid; and `readme.webp`, Poster light and dark side by side at half size, for the app's README
 
 Text stays sharp because no window pixel is ever resampled by an odd factor: the lightbox shows `-full` one pixel per screen pixel, and the smaller sizes average whole 2×2 and 4×4 blocks. Nothing with text uses 4:2:0 chroma, which smears colored glyph edges: `-full` is lossless and the AVIFs are 4:4:4.
 
@@ -23,8 +35,8 @@ Text stays sharp because no window pixel is ever resampled by an odd factor: the
 
 1. Capture the app's own window in all eight themes, at retina size, without its shadow. Show the same content each time and nothing personal. If the window is see-through, put a plain white or `#1d1d1f` sheet behind it.
 2. Pick an [Unsplash](https://unsplash.com) photo of a mid-century object that no other app uses. Blur it and give it a fine texture in [ASCII Magic](https://www.ascii-magic.com), so that the window stands out. Add its credit below.
-3. Save both as sources, add the app to `APPS` in `screenshots.py` and run it.
-4. Add the app to `index.html` and to the [organization page](https://github.com/knurl-theme/.github/blob/main/profile/README.md).
+3. Save both as sources, add the app to `APPS` in `screenshots.py` and run it. Commit the app repository's new pictures there; this repository keeps none.
+4. Add the app to `src/home/apps.ts` and to the [organization page](https://github.com/knurl-theme/.github/blob/main/profile/README.md). Pushing to `main` publishes it.
 5. In the app's repository, show `https://knurl-theme.github.io/<app>/readme.webp` in the README with a link to `https://knurl-theme.github.io/#<app>`, set the website to this page, and upload `social.jpg` under **Settings**, **Social preview**.
 
 ## Logo
@@ -33,13 +45,13 @@ A knurled disc: a crosshatch with one diamond in the theme's main color. Poster 
 
 Clone the [palette](https://github.com/knurl-theme/palette) next to this repository and run `uv run --with pillow --with fonttools logo.py`. It takes every color from `palette.json`, outlines the name in Geist Medium, and writes, for each theme in light and dark:
 
-- `logo/mark/`, the mark in all three drawings, as SVG
-- `logo/icon/`, the mark on a transparent background at 1024, 512 and 180 px, for app icons and avatars
-- `logo/favicon/`, an `.ico`, and an SVG that follows the system's light or dark mode
-- `logo/lockup/`, the mark beside the name, as SVG
-- `logo/social/`, a 1280×640 card
+- `public/logo/mark/`, the mark in all three drawings, as SVG
+- `public/logo/icon/`, the mark on a transparent background at 1024, 512 and 180 px, for app icons and avatars
+- `public/logo/favicon/`, an `.ico`, and an SVG that follows the system's light or dark mode
+- `public/logo/lockup/`, the mark beside the name, as SVG
+- `public/logo/social/`, a 1280×640 card
 
-It also writes this page's `favicon.svg`, `favicon.ico` and `icon.png` in Poster.
+It also writes the site's `public/favicon.svg`, `favicon.ico` and `icon.png` in Poster.
 
 ## Credits
 
