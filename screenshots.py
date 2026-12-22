@@ -75,16 +75,15 @@ def compose(app, theme, size, front, at):
 
 
 def build(app):
-    out, site = HERE.parent / app / 'docs/screenshots', PUBLIC / app
+    site = PUBLIC / app
     site.mkdir(parents=True, exist_ok=True)
     pair = []
     for accent in ACCENTS:
         for mode in MODES:
             theme = f'{accent}-{mode}'
-            picture(app, theme, (3200, 2000)).save(out / f'{theme}.webp', quality=90, method=6)
-            # For this page: the window at its captured pixels for the lightbox, lossless, then exact halves and
-            # quarters for the grid (box filter: each pixel averages a whole block). The grid sizes are AVIF with
-            # full chroma (4:4:4): a quarter of the lossless size, and colored text keeps its edges, unlike 4:2:0.
+            # The window at its captured pixels for the lightbox, lossless, then exact halves and quarters for the
+            # grid (box filter: each pixel averages a whole block). The grid sizes are AVIF with full chroma (4:4:4):
+            # a quarter of the lossless size, and colored text keeps its edges, unlike 4:2:0.
             full = native(app, theme)
             half = full.reduce(2)
             full.save(site / f'{theme}-full.webp', lossless=True, method=6)
@@ -97,13 +96,12 @@ def build(app):
     readme.paste(pair[1], (pair[0].width, 0))
     readme.save(site / 'readme.webp', lossless=True, method=6)  # Poster light | Poster dark, for the app's README
     social = picture(app, 'poster-light', (2560, 1280), .82).resize((1280, 640), Image.LANCZOS)
-    social.save(out / 'social.jpg', quality=92)
+    social.save(site / 'social.jpg', quality=92)  # for the app repository's social preview
     if app == 'vscode':
         social.save(PUBLIC / 'social.jpg', quality=92)
-    if app in ('obsidian', 'thymer'):  # these apps' directories read a PNG from the top of the repository
+    if app in ('obsidian', 'thymer'):  # these apps' directories read a PNG from the top of the app's repository
         size = (1536, 864) if app == 'obsidian' else (1920, 1200)
-        picture(app, 'poster-light', size, .82).save(out.parents[1] / 'screenshot.png', optimize=True)
-
+        picture(app, 'poster-light', size, .82).save(site / 'screenshot.png', optimize=True)
 
 if __name__ == '__main__':
     apps = sys.argv[1:] or APPS
