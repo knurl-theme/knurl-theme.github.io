@@ -1,8 +1,8 @@
 import { apps } from '../home/apps';
 import { accents } from '../theme';
 
-/** The app figure, in the site's order: [app, the window it shows]. Its three columns are full, so pi is on the home page only. */
-export const nine = apps.filter((app) => app.id !== 'pi').map((app) => [app.id, app.shown ?? app.name]);
+/** The app figure, in the site's order: [app, the window it shows]. Its three columns are full, so kitty and pi are on the home page only. */
+export const nine = apps.filter((app) => !['kitty', 'pi'].includes(app.id)).map((app) => [app.id, app.shown ?? app.name]);
 
 /** Visual Studio Code in each accent. */
 export const four = accents;
