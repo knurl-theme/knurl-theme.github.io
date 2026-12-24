@@ -1,9 +1,10 @@
 """Builds every Knurl screenshot from the sources in each app's repository. See README.md."""
+import io
 import math
 from concurrent.futures import ProcessPoolExecutor
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter, ImageStat
+from PIL import Image, ImageCms, ImageDraw, ImageFilter, ImageStat
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE / 'public'
@@ -28,10 +29,14 @@ def window(app, source, theme, height=None):
 
 
 def check(source):
-    """Stops on a capture that is in the wrong mode or repeats another one."""
+    """Stops on a capture that isn't in sRGB, is in the wrong mode or repeats another one."""
     seen = {}
     for theme in (f'{accent}-{mode}' for accent in ACCENTS for mode in MODES):
-        im = Image.open(source / f'{theme}.webp').convert('RGB')
+        im = Image.open(source / f'{theme}.webp')
+        profile = im.info.get('icc_profile')
+        if not profile or 'sRGB' not in ImageCms.getProfileDescription(ImageCms.ImageCmsProfile(io.BytesIO(profile))):
+            sys.exit(f'{source / theme}.webp is not in sRGB, so its colors would be off')
+        im = im.convert('RGB')
         if (ImageStat.Stat(im.convert('L')).median[0] > 128) != theme.endswith('light'):
             sys.exit(f'{source / theme}.webp is in the wrong mode')
         if twin := seen.get(im.tobytes()):
