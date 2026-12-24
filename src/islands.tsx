@@ -59,10 +59,10 @@ function Picture(p: PictureProps & { imageRef: Ref<HTMLImageElement> }) {
   );
 }
 
-/** Every app, in the reader's accent. */
+/** Nine apps, in the reader's accent. */
 function Nine() {
   return (
-    <Gallery label="Knurl in every app" pictures={pictures.nine}>
+    <Gallery label="Knurl in nine apps" pictures={pictures.nine}>
       {nine.map(([app, title]) => (
         <Shot key={app} itemId={app}>
           {(imageRef) => (

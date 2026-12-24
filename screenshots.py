@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageStat
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE / 'public'
-APPS = 'vscode ghostty obsidian zed thymer neovim raycast sublime jetbrains'.split()
+APPS = 'vscode ghostty obsidian zed thymer neovim raycast sublime jetbrains pi'.split()
 ACCENTS = 'poster brass enamel patina'.split()
 MODES = {'light': ('#e1e1e6', .8, (0, 0, 0, 80)), 'dark': ('#0f0f10', .55, (255, 255, 255, 80))}
 SQUARE = {}  # captures with square corners, and the radius to round them to

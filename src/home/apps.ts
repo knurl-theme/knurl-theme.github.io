@@ -38,6 +38,7 @@ const list: App[] = [
     install: 'https://github.com/knurl-theme/jetbrains#install',
     label: 'for JetBrains IDEs',
   },
+  { id: 'pi', name: 'pi', about: 'A coding agent for the terminal.', install: 'https://github.com/knurl-theme/pi#install' },
 ];
 
 /** The apps in the order every list on the site shows them: by name, alphabetically, so a new app needs no placing. */
