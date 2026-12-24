@@ -20,10 +20,10 @@ npm run preview   # serves dist/
 
 Each app has eight, one for each accent in light and dark: a real window, centered on a quiet photo of a mid-century object. Their sources are in the app's repository, in `docs/screenshots/source`:
 
-- `<accent>-<light|dark>.webp`, eight captures of the window
+- `<accent>-<light|dark>.webp`, eight captures of the window, lossless, in sRGB with the profile embedded
 - `background.jpg`, the photo
 
-Clone the app repositories next to this one and run `uv run --with pillow screenshots.py`, or name the apps to build. It stops if a capture is in the wrong mode or repeats another one, and otherwise writes into `public/<app>/`, which the site publishes at `https://knurl-theme.github.io/<app>/`:
+Clone the app repositories next to this one and run `uv run --with pillow screenshots.py`, or name the apps to build. It stops if a capture isn't in sRGB, is in the wrong mode or repeats another one, and otherwise writes into `public/<app>/`, which the site publishes at `https://knurl-theme.github.io/<app>/`:
 
 - `<accent>-<light|dark>-full.webp`, the window at its captured pixels on a 16:10 picture built around it, lossless, for the lightbox; `.avif` and `-quarter.avif`, its exact half and quarter, for the grid
 - `readme.webp`, Poster light and dark side by side at half size, for the app's README
@@ -38,7 +38,7 @@ Text stays sharp because no window pixel is ever resampled by an odd factor: the
 
 1. Capture the app's own window in all eight themes, at retina size, without its shadow. Show the same content each time and nothing personal. If the window is see-through, put a plain white or `#1d1d1f` sheet behind it.
 2. Pick an [Unsplash](https://unsplash.com) photo of a mid-century object that no other app uses. Blur it and give it a fine texture in [ASCII Magic](https://www.ascii-magic.com), so that the window stands out. Add its credit below.
-3. Save both as sources in the app's repository, add the app to `APPS` in `screenshots.py` and run it to check the pictures. Commit only the sources; neither repository keeps what it builds.
+3. Save both as sources in the app's repository. A Mac captures a window in its display's own colors, so convert the captures from the profile in the PNG to sRGB first. Then add the app to `APPS` in `screenshots.py` and run it to check the pictures. Commit only the sources; neither repository keeps what it builds.
 4. Add the app to `src/home/apps.ts` and to the [organization page](https://github.com/knurl-theme/.github/blob/main/profile/README.md). Every list of apps on the site is sorted by name for you, so the new one can go anywhere in `apps.ts`; the organization page's list has to be in alphabetical order, which its checks enforce. Pushing to `main` publishes it.
 5. In the app's repository, show `https://knurl-theme.github.io/<app>/readme.webp` in the README with a link to `https://knurl-theme.github.io/#<app>`, set the website to this page, and, once the site is published, download `https://knurl-theme.github.io/<app>/social.jpg` and upload it under **Settings**, **Social preview**. Do the same whenever the app's sources change. For Obsidian and Thymer, also copy `public/<app>/screenshot.png` to the top of the app's repository then.
 
