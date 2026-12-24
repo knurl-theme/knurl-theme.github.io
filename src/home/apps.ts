@@ -39,6 +39,7 @@ const list: App[] = [
     label: 'for JetBrains IDEs',
   },
   { id: 'pi', name: 'pi', about: 'A coding agent for the terminal.', install: 'https://github.com/knurl-theme/pi#install' },
+  { id: 'helix', name: 'Helix', about: 'A text editor for the terminal, with selections first.', install: 'https://github.com/knurl-theme/helix#install' },
   { id: 'kitty', name: 'kitty', about: 'A terminal for Mac and Linux, with tabs and split windows.', install: 'https://github.com/knurl-theme/kitty#install' },
 ];
 
