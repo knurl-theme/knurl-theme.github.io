@@ -128,7 +128,7 @@ function Picker() {
   );
 }
 
-/** Every app, in the reader's accent. */
+/** Nine apps, in the reader's accent. */
 function Nine() {
   return (
     <figure className="wide">
